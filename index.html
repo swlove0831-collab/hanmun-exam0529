@@ -6,11 +6,11 @@
   <title>한문 기말고사 준비</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="한문 기말고사 준비">
-  <meta property="og:description" content="무한 실전 퀴즈 · 주관식 직접 입력 · 문법·한자 총정리 · 오답 노트">
-  <meta property="og:image" content="./thumbnail.jpg">
+  <meta property="og:description" content="무한 실전 퀴즈 · 주관식 직접 입력 · AI 튜터 질문 · 문법·한자 총정리 · 오답 노트">
+  <meta property="og:image" content="https://swlove0831-collab.github.io/hanmun-final/thumbnail.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="한문 기말고사 준비">
-  <meta name="twitter:image" content="./thumbnail.jpg">
+  <meta name="twitter:image" content="https://swlove0831-collab.github.io/hanmun-final/thumbnail.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231e3a5f'/%3E%3Crect x='6' y='6' width='52' height='52' rx='8' fill='none' stroke='%23d97706' stroke-width='2.5'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='serif' font-size='34' font-weight='bold' fill='%23ffffff'%3E%E6%BC%A2%3C/text%3E%3C/svg%3E">
   <style>
     :root {
@@ -99,7 +99,7 @@
     }
     main {
       max-width: 1040px;
-      margin: 18px auto 40px;
+      margin: 18px auto 80px;
       padding: 0 16px;
     }
     .panel { display: none; }
@@ -119,7 +119,7 @@
       align-items: center;
       margin-bottom: 14px;
     }
-    select, input[type="text"] {
+    select, input[type="text"], input[type="password"] {
       padding: 8px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -148,6 +148,7 @@
       border: 1px solid var(--primary);
     }
     .btn-outline:hover { background: var(--surface); }
+    .btn-sm { padding: 6px 12px; font-size: 0.84rem; }
     .progress-bar-wrap {
       width: 100%;
       height: 8px;
@@ -345,6 +346,9 @@
       border-radius: 10px;
       padding: 12px 14px;
       background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
     .dict-card .big {
       font-size: 1.55rem;
@@ -382,6 +386,137 @@
     }
     .order-cell .ch { font-size: 1.3rem; display: block; }
     .order-cell .ix { font-size: 0.78rem; color: var(--primary); font-weight: 800; }
+
+    /* AI 튜터 플로팅 버튼 & 모달 */
+    .ai-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      background: linear-gradient(135deg, var(--primary) 0%, #0f2744 100%);
+      color: #fff;
+      border: 2px solid var(--accent);
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ai-fab:hover { transform: translateY(-2px); }
+    .ai-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .ai-modal-backdrop.open { display: flex; }
+    .ai-modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      background: #fff;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
+    }
+    .ai-modal-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ai-modal-header h3 { margin: 0; font-size: 1.05rem; }
+    .ai-close-btn {
+      background: rgba(255,255,255,0.16);
+      border: none;
+      color: #fff;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .ai-key-bar {
+      background: var(--surface);
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .ai-key-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+    .ai-key-row input {
+      flex: 1;
+      min-width: 160px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+    }
+    .ai-chat-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8fafc;
+      min-height: 220px;
+    }
+    .ai-msg {
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      max-width: 90%;
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+    }
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ai-modal-footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ai-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .ai-input-row input { flex: 1; }
+    .ai-fallback-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     @media (max-width: 600px) {
       header h1 { font-size: 1.12rem; }
       .q-hanja-hero { font-size: 1.65rem; }
@@ -508,6 +643,43 @@
       </div>
     </section>
   </main>
+
+  <!-- 플로팅 AI 튜터 버튼 -->
+  <button type="button" class="ai-fab" id="btn-open-ai">✨ AI에게 질문하기</button>
+
+  <!-- AI 튜터 모달 -->
+  <div class="ai-modal-backdrop" id="ai-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+    <div class="ai-modal">
+      <div class="ai-modal-header">
+        <h3 id="ai-modal-title">✨ 한문 AI 튜터 (모르는 내용 바로 질문)</h3>
+        <button type="button" class="ai-close-btn" id="btn-close-ai">닫기 ✕</button>
+      </div>
+      <div class="ai-key-bar">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+          <span><strong>Gemini API 키</strong> <span id="ai-key-status" style="color:var(--muted);">(미등록 — 입력하면 화면 안에서 바로 답변)</span></span>
+          <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700;">무료 키 발급받기 ↗</a>
+        </div>
+        <div class="ai-key-row">
+          <input type="password" id="ai-api-key-input" placeholder="AIza... 로 시작하는 Gemini API 키 붙여넣기">
+          <button type="button" class="btn btn-primary btn-sm" id="btn-save-key">저장</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-clear-key">삭제</button>
+        </div>
+      </div>
+      <div class="ai-chat-body" id="ai-chat-body">
+        <div class="ai-msg bot">안녕하세요! 풀고 계신 한문 문제나 헷갈리는 한자·성어·문법을 물어보시면 바로 쉽게 설명해 드릴게요. (API 키가 없다면 아래 'Gemini에서 바로 묻기' 버튼을 눌러도 됩니다!)</div>
+      </div>
+      <div class="ai-modal-footer">
+        <div class="ai-input-row">
+          <input type="text" id="ai-question-input" placeholder="질문을 입력하세요 (예: 각주구검 속뜻과 시험 포인트 알려줘)">
+          <button type="button" class="btn btn-primary" id="btn-send-ai">전송</button>
+        </div>
+        <div class="ai-fallback-row">
+          <span>API 키 없이 쓰기:</span>
+          <button type="button" class="btn btn-accent btn-sm" id="btn-open-gemini-ext">🔗 질문 복사 후 Gemini 열기</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     // =========================================================================
@@ -1371,6 +1543,24 @@
       }
     }
 
+    function buildQuestionContextPrompt(q) {
+      const inputMode = document.getElementById('quiz-input-mode').value || 'choice';
+      const activePrompt = (inputMode === 'direct' && q.directPrompt) ? q.directPrompt : q.prompt;
+      const activeHero = (inputMode === 'direct' && q.directHero) ? q.directHero : q.hero;
+      const plainPrompt = activePrompt.replace(/<[^>]+>/g, '');
+      const parts = [
+        `미래엔 고등학교 한문 문제에 대해 더 자세히 알고 싶어요.`,
+        `[유형] ${q.tag}`,
+        `[문제] ${plainPrompt}`
+      ];
+      if (activeHero) parts.push(`[제시어] ${activeHero}`);
+      if (q.box) parts.push(`[상황/지문] ${q.box}`);
+      if (q.orderChars) parts.push(`[문장] ${q.orderChars.join('')}`);
+      if (q.exp) parts.push(`[해설] ${q.exp}`);
+      parts.push(`이 내용의 핵심 원리, 한자 뜻풀이, 시험에 자주 나오는 포인트를 고등학생 눈높이에서 쉽게 설명해 주세요.`);
+      return parts.join('\n');
+    }
+
     function renderQuizQuestion() {
       const stage = document.getElementById('quiz-stage');
       const total = quizState.questions.length;
@@ -1442,7 +1632,7 @@
             else if (i === quizState.selectedIdx) cls += ' wrong';
           }
           return `
-            <button type="button" class="${cls}" data-opt="${i}" ${quizState.answered && !isDirect ? 'disabled' : (isDirect ? 'disabled' : '')}>
+            <button type="button" class="${cls}" data-opt="${i}" ${quizState.answered || isDirect ? 'disabled' : ''}>
               <span class="opt-num">${circleNums[i]}</span>
               <span class="hanja-opt">${opt.text}</span>
             </button>
@@ -1473,7 +1663,8 @@
               <div class="feedback-title">${isCorrect ? '정답입니다!' : '틀렸습니다! 확인해 보세요.'}</div>
               ${!isCorrect ? `<div class="why-wrong"><strong>내가 입력한 답:</strong> ${quizState.userTextAnswer || '(빈 칸)'}</div>` : ''}
               <div class="why-right"><strong>정답(${displayAns}) 해설:</strong> ${q.exp}</div>
-              <div style="margin-top:12px; text-align:right;">
+              <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-ask-ai-q">✨ 이 문제 AI에게 물어보기</button>
                 <button type="button" class="btn btn-primary" id="btn-next-q">${quizState.isUnlimited || quizState.idx + 1 < total ? '다음 문제 →' : '결과 보기'}</button>
               </div>
             </div>
@@ -1486,7 +1677,8 @@
               <div class="feedback-title">${isCorrect ? '정답입니다!' : '틀렸습니다! 왜 틀렸는지 확인해 보세요.'}</div>
               ${!isCorrect ? `<div class="why-wrong"><strong>내가 고른 답(${chosen.text})이 틀린 이유:</strong> ${chosen.reason}</div>` : ''}
               <div class="why-right"><strong>정답(${correctOpt.text}) 해설:</strong> ${q.exp}</div>
-              <div style="margin-top:12px; text-align:right;">
+              <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" id="btn-ask-ai-q">✨ 이 문제 AI에게 물어보기</button>
                 <button type="button" class="btn btn-primary" id="btn-next-q">${quizState.isUnlimited || quizState.idx + 1 < total ? '다음 문제 →' : '결과 보기'}</button>
               </div>
             </div>
@@ -1495,16 +1687,28 @@
       }
 
       stage.innerHTML = `
-        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
-          <span class="q-tag">유형: ${q.tag}</span>
-          ${isDirect ? `<span class="q-tag" style="background:var(--accent-soft); color:#92400e;">직접 입력</span>` : ''}
-          ${q.sourceHint ? `<span style="font-size:0.82rem; color:var(--primary); background:#e0f2fe; padding:3px 10px; border-radius:999px; font-weight:600;">${q.sourceHint}</span>` : ''}
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+          <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+            <span class="q-tag">유형: ${q.tag}</span>
+            ${isDirect ? `<span class="q-tag" style="background:var(--accent-soft); color:#92400e;">직접 입력</span>` : ''}
+            ${q.sourceHint ? `<span style="font-size:0.82rem; color:var(--primary); background:#e0f2fe; padding:3px 10px; border-radius:999px; font-weight:600;">${q.sourceHint}</span>` : ''}
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-ask-ai-top">✨ AI 힌트·질문</button>
         </div>
         <div class="q-prompt">${activePrompt}</div>
         ${extraHtml}
         ${interactionHtml}
         ${feedbackHtml}
       `;
+
+      const topAiBtn = document.getElementById('btn-ask-ai-top');
+      if (topAiBtn) {
+        topAiBtn.addEventListener('click', () => openAiModalWithPrompt(buildQuestionContextPrompt(q)));
+      }
+      const fbAiBtn = document.getElementById('btn-ask-ai-q');
+      if (fbAiBtn) {
+        fbAiBtn.addEventListener('click', () => openAiModalWithPrompt(buildQuestionContextPrompt(q)));
+      }
 
       if (!isDirect) {
         stage.querySelectorAll('.opt-btn').forEach(btn => {
@@ -1672,9 +1876,12 @@
         countEl.textContent = `총 ${items.length}자 표시 중 (학습지 18쪽 수록)`;
         listEl.innerHTML = items.map(x => `
           <div class="dict-card">
-            <span class="unit-chip">${x.u}단원${x.s ? ' · ' + x.s : ''}</span>
-            <div class="big hanja">${x.c}</div>
-            <div><strong>${x.m} ${x.r}</strong></div>
+            <div>
+              <span class="unit-chip">${x.u}단원${x.s ? ' · ' + x.s : ''}</span>
+              <div class="big hanja">${x.c}</div>
+              <div><strong>${x.m} ${x.r}</strong></div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="한자 '${x.c}(${x.m} ${x.r})'의 부수, 짜임, 그리고 이 한자가 들어가는 자주 쓰이는 한자어를 쉽게 설명해 주세요.">✨ AI 질문</button>
           </div>
         `).join('') || '<p>검색 결과가 없습니다.</p>';
       } else if (mode === 'idioms') {
@@ -1685,10 +1892,13 @@
         countEl.textContent = `총 ${items.length}개 성어·어휘 표시 중`;
         listEl.innerHTML = items.map(x => `
           <div class="dict-card" style="grid-column: span 1;">
-            <span class="unit-chip">${x.u}단원</span>
-            <div class="big hanja">${x.w} <span style="font-size:0.95rem; font-weight:600; color:var(--muted);">(${x.r})</span></div>
-            <div class="sub"><strong>겉뜻:</strong> ${x.surf}</div>
-            <div class="sub" style="margin-top:4px; color:var(--text);"><strong>속뜻:</strong> ${x.inner}</div>
+            <div>
+              <span class="unit-chip">${x.u}단원</span>
+              <div class="big hanja">${x.w} <span style="font-size:0.95rem; font-weight:600; color:var(--muted);">(${x.r})</span></div>
+              <div class="sub"><strong>겉뜻:</strong> ${x.surf}</div>
+              <div class="sub" style="margin-top:4px; color:var(--text);"><strong>속뜻:</strong> ${x.inner}</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="성어/어휘 '${x.w}(${x.r})'의 겉뜻(${x.surf}), 속뜻, 유래, 시험 출제 포인트를 쉽게 설명해 주세요.">✨ AI 질문</button>
           </div>
         `).join('') || '<p>검색 결과가 없습니다.</p>';
       } else {
@@ -1698,13 +1908,20 @@
         countEl.textContent = `총 ${items.length}개 동음 그룹`;
         listEl.innerHTML = items.map(g => `
           <div class="dict-card">
-            <span class="unit-chip">음: ‘${g.r}’</span>
-            <div style="margin-top:4px;">
-              ${g.chars.map(ch => `<div style="margin-bottom:3px;"><span class="hanja" style="font-size:1.15rem; color:var(--primary);">${ch.c}</span> — ${ch.m} ${g.r}</div>`).join('')}
+            <div>
+              <span class="unit-chip">음: ‘${g.r}’</span>
+              <div style="margin-top:4px;">
+                ${g.chars.map(ch => `<div style="margin-bottom:3px;"><span class="hanja" style="font-size:1.15rem; color:var(--primary);">${ch.c}</span> — ${ch.m} ${g.r}</div>`).join('')}
+              </div>
             </div>
+            <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="음이 '${g.r}'로 같은 한자들(${g.chars.map(c => `${c.c}:${c.m}`).join(', ')})을 헷갈리지 않고 구분해서 외우는 법을 알려주세요.">✨ AI 질문</button>
           </div>
         `).join('');
       }
+
+      listEl.querySelectorAll('.dict-ai-btn').forEach(btn => {
+        btn.addEventListener('click', () => openAiModalWithPrompt(btn.getAttribute('data-ai-prompt')));
+      });
     }
 
     // =========================================================================
@@ -1734,6 +1951,128 @@
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
       if (name === 'wrong') renderWrongNotes();
     }
+
+    // =========================================================================
+    // 7. AI 튜터 (화면 내 Gemini API 호출 + 키 없을 때 외부 Gemini 열기)
+    // =========================================================================
+    const AI_KEY_STORAGE = 'hanmun_gemini_api_key_v1';
+    let aiApiKey = '';
+    try {
+      aiApiKey = localStorage.getItem(AI_KEY_STORAGE) || '';
+    } catch (e) { /* sandbox safe */ }
+
+    function updateAiKeyUi() {
+      const statusEl = document.getElementById('ai-key-status');
+      const keyInput = document.getElementById('ai-api-key-input');
+      if (aiApiKey) {
+        statusEl.textContent = '(저장됨 — 페이지 안에서 바로 답변 가능)';
+        statusEl.style.color = 'var(--ok)';
+        keyInput.value = aiApiKey;
+      } else {
+        statusEl.textContent = '(미등록 — 키를 넣거나 아래 Gemini 열기 버튼 이용)';
+        statusEl.style.color = 'var(--muted)';
+        keyInput.value = '';
+      }
+    }
+
+    function appendAiMsg(text, role) {
+      const body = document.getElementById('ai-chat-body');
+      const div = document.createElement('div');
+      div.className = `ai-msg ${role}`;
+      div.textContent = text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+      return div;
+    }
+
+    async function askAiInPage(questionText) {
+      const q = questionText.trim();
+      if (!q) return;
+      appendAiMsg(q, 'user');
+      document.getElementById('ai-question-input').value = '';
+
+      if (!aiApiKey) {
+        appendAiMsg('아직 Gemini API 키가 저장되지 않았습니다. 위 입력칸에 무료 API 키를 저장하거나, 아래 [🔗 질문 복사 후 Gemini 열기] 버튼을 눌러 바로 질문해 보세요!', 'bot');
+        return;
+      }
+
+      const loadingEl = appendAiMsg('생각 중...', 'bot');
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(aiApiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: {
+              parts: [{ text: '당신은 친절한 한국 고등학교 한문 선생님입니다. 학생이 한문 시험(미래엔 교과서 기준)을 준비하며 물어보는 한자, 성어, 단어의 짜임, 문장 풀이 순서, 어조사(之, 者, 而, 故, 則, 於, 自, 所, 不) 등에 대해 핵심만 명확하고 이해하기 쉽게 한국어로 설명해 주세요.' }]
+            },
+            contents: [{ role: 'user', parts: [{ text: q }] }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          const msg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
+          loadingEl.textContent = `오류가 발생했습니다: ${msg}\nAPI 키가 올바른지 확인해 주세요.`;
+          return;
+        }
+        const reply = data?.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '답변을 불러오지 못했습니다.';
+        loadingEl.textContent = reply;
+      } catch (err) {
+        loadingEl.textContent = '네트워크 오류로 답변을 가져오지 못했습니다. 잠시 후 다시 시도하거나 아래 Gemini 열기 버튼을 이용해 주세요.';
+      }
+    }
+
+    function openAiModalWithPrompt(prefill = '') {
+      document.getElementById('ai-modal-backdrop').classList.add('open');
+      const input = document.getElementById('ai-question-input');
+      if (prefill) {
+        input.value = prefill;
+      }
+      input.focus();
+    }
+
+    document.getElementById('btn-open-ai').addEventListener('click', () => openAiModalWithPrompt(''));
+    document.getElementById('btn-close-ai').addEventListener('click', () => {
+      document.getElementById('ai-modal-backdrop').classList.remove('open');
+    });
+    document.getElementById('ai-modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'ai-modal-backdrop') {
+        document.getElementById('ai-modal-backdrop').classList.remove('open');
+      }
+    });
+
+    document.getElementById('btn-save-key').addEventListener('click', () => {
+      const val = document.getElementById('ai-api-key-input').value.trim();
+      if (!val) return;
+      aiApiKey = val;
+      try { localStorage.setItem(AI_KEY_STORAGE, val); } catch (e) {}
+      updateAiKeyUi();
+      appendAiMsg('API 키가 저장되었습니다! 이제 여기에 바로 질문하시면 즉시 답변해 드릴게요.', 'bot');
+    });
+
+    document.getElementById('btn-clear-key').addEventListener('click', () => {
+      aiApiKey = '';
+      try { localStorage.removeItem(AI_KEY_STORAGE); } catch (e) {}
+      updateAiKeyUi();
+    });
+
+    document.getElementById('btn-send-ai').addEventListener('click', () => {
+      askAiInPage(document.getElementById('ai-question-input').value);
+    });
+    document.getElementById('ai-question-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        askAiInPage(e.target.value);
+      }
+    });
+
+    document.getElementById('btn-open-gemini-ext').addEventListener('click', async () => {
+      const q = document.getElementById('ai-question-input').value.trim() ||
+        (quizState.questions[quizState.idx] ? buildQuestionContextPrompt(quizState.questions[quizState.idx]) : '미래엔 고등학교 한문 기말고사 핵심 내용을 알려주세요.');
+      try {
+        await navigator.clipboard.writeText(q);
+      } catch (e) { /* clipboard optional */ }
+      window.open('https://gemini.google.com/app', '_blank', 'noopener');
+    });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
@@ -1781,6 +2120,7 @@
     });
 
     // 초기화
+    updateAiKeyUi();
     saveWrongNotes();
     renderGrammar('g-char');
     renderDict();
