@@ -546,7 +546,9 @@
           <label for="quiz-type"><strong>출제 유형:</strong></label>
           <select id="quiz-type">
             <option value="all">전체 유형 혼합 (추천)</option>
-            <option value="reading">한자 독음·뜻 맞히기</option>
+            <option value="reading">한자 독음·뜻 혼합</option>
+            <option value="reading_sound">한자 음만 맞히기</option>
+            <option value="reading_both">한자 음·뜻 둘 다 맞히기</option>
             <option value="homophone">음이 같은 한자 모음</option>
             <option value="char_struct">한자의 짜임 (상형·지사·회의·형성)</option>
             <option value="word_struct">단어의 짜임 (주술·수식·병렬·술목·술보)</option>
@@ -1187,11 +1189,13 @@
         .toLowerCase();
     }
 
-    function genReadingQuestion(diff) {
+    function genReadingQuestion(diff, forceMode = null) {
       const target = HANJA_DB[Math.floor(Math.random() * HANJA_DB.length)];
       const wrongCount = diff === 'hard' ? 4 : 3;
       const pool = shuffle(HANJA_DB.filter(x => x.c !== target.c && !(x.r === target.r && x.m === target.m))).slice(0, wrongCount);
-      const isAskMeaning = diff === 'hard' ? true : Math.random() < 0.5;
+      const isAskMeaning = forceMode === 'both'
+        ? true
+        : (forceMode === 'sound' ? false : (diff === 'hard' ? true : Math.random() < 0.5));
       const opts = shuffle([
         {
           text: isAskMeaning ? `${target.m} ${target.r}` : `${target.r}`,
@@ -1208,7 +1212,9 @@
       const uniqueOpts = opts.filter(o => { if (seen.has(o.text)) return false; seen.add(o.text); return true; });
       if (uniqueOpts.length < wrongCount + 1) return genReadingQuestion(diff);
       const acceptList = isAskMeaning
-        ? [ `${target.m} ${target.r}`, `${stripParens(target.m)} ${target.r}`, target.r ]
+        ? (forceMode === 'both'
+            ? [ `${target.m} ${target.r}`, `${stripParens(target.m)} ${target.r}` ]
+            : [ `${target.m} ${target.r}`, `${stripParens(target.m)} ${target.r}`, target.r ])
         : [ target.r ];
       return {
         type: 'reading',
@@ -1219,7 +1225,7 @@
         options: uniqueOpts,
         directPrompt: isAskMeaning ? '다음 한자의 뜻과 음을 직접 입력하시오. (예: 나무 목)' : '다음 한자의 독음(음)을 직접 입력하시오. (예: 목)',
         directAnswers: acceptList,
-        directHint: isAskMeaning ? '뜻과 음(예: 나무 목) 또는 음만 입력해도 정답 처리됩니다.' : '한글 독음 한 글자를 입력하세요.',
+        directHint: isAskMeaning ? (forceMode === 'both' ? '뜻과 음을 모두 입력하세요 (예: 나무 목).' : '뜻과 음(예: 나무 목) 또는 음만 입력해도 정답 처리됩니다.') : '한글 독음 한 글자를 입력하세요.',
         exp: `${target.u}단원 학습지에 수록된 '${target.c}'는 '${target.m} ${target.r}'입니다.`
       };
     }
@@ -1430,6 +1436,8 @@
     function generateSingleQuestion(typeFilter, diff, recentSigs = new Set()) {
       const generators = {
         reading: genReadingQuestion,
+        reading_sound: (d) => genReadingQuestion(d, 'sound'),
+        reading_both: (d) => genReadingQuestion(d, 'both'),
         homophone: genHomophoneQuestion,
         char_struct: genCharStructQuestion,
         word_struct: genWordStructQuestion,
@@ -1438,7 +1446,7 @@
         context_grammar: genContextGrammarQuestion,
         order: genOrderQuestion
       };
-      const keys = Object.keys(generators);
+      const keys = ['reading', 'homophone', 'char_struct', 'word_struct', 'idiom_meaning', 'situation', 'context_grammar', 'order'];
       let candidate = null;
       for (let tries = 0; tries < 15; tries++) {
         const k = typeFilter === 'all' ? keys[Math.floor(Math.random() * keys.length)] : typeFilter;
@@ -1698,6 +1706,7 @@
         <div class="q-prompt">${activePrompt}</div>
         ${extraHtml}
         ${interactionHtml}
+        ${!quizState.answered ? `<div style="margin-top:12px; display:flex; justify-content:flex-end;"><button type="button" class="btn btn-outline btn-sm" id="btn-skip-q">건너뛰기 (오답 노트에 저장) ⏭</button></div>` : ''}
         ${feedbackHtml}
       `;
 
@@ -1708,6 +1717,29 @@
       const fbAiBtn = document.getElementById('btn-ask-ai-q');
       if (fbAiBtn) {
         fbAiBtn.addEventListener('click', () => openAiModalWithPrompt(buildQuestionContextPrompt(q)));
+      }
+
+      const skipBtn = document.getElementById('btn-skip-q');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', () => {
+          if (quizState.answered) return;
+          quizState.answeredCount += 1;
+          recordWrongNote(q, '건너뜀', '문제를 건너뛰어 오답 노트에 저장되었습니다.');
+          if (quizState.isUnlimited) {
+            const typeFilter = document.getElementById('quiz-type').value;
+            const diff = document.getElementById('quiz-diff').value || 'normal';
+            if (quizState.recentSigs.size > 40) quizState.recentSigs.clear();
+            const nextItem = generateSingleQuestion(typeFilter, diff, quizState.recentSigs);
+            quizState.recentSigs.add(nextItem.sig);
+            quizState.questions.push(nextItem.q);
+          }
+          quizState.idx += 1;
+          quizState.answered = false;
+          quizState.selectedIdx = -1;
+          quizState.userTextAnswer = '';
+          quizState.userTextCorrect = false;
+          renderQuizQuestion();
+        });
       }
 
       if (!isDirect) {
