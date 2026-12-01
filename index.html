@@ -6,7 +6,7 @@
   <title>한문 기말고사 준비</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="한문 기말고사 준비">
-  <meta property="og:description" content="무한 실전 퀴즈 · 주관식 직접 입력 · AI 튜터 질문 · 문법·한자 총정리 · 오답 노트">
+  <meta property="og:description" content="단원별 맞춤 출제 · 무한 실전 퀴즈 · 주관식 직접 입력 · AI 튜터 질문 · 오답/다시 맞춤 노트">
   <meta property="og:image" content="https://swlove0831-collab.github.io/hanmun-final/thumbnail.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="한문 기말고사 준비">
@@ -99,7 +99,7 @@
     }
     main {
       max-width: 1040px;
-      margin: 18px auto 80px;
+      margin: 18px auto 84px;
       padding: 0 16px;
     }
     .panel { display: none; }
@@ -117,7 +117,38 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
+    }
+    .unit-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--surface);
+      border-radius: 10px;
+    }
+    .unit-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+    .unit-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .unit-pill.none-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
     select, input[type="text"], input[type="password"] {
       padding: 8px 12px;
@@ -142,12 +173,19 @@
     .btn-primary:hover { background: var(--primary-light); }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover { background: #b45309; }
+    .btn-ok { background: var(--ok); color: #fff; }
     .btn-outline {
       background: #fff;
       color: var(--primary);
       border: 1px solid var(--primary);
     }
     .btn-outline:hover { background: var(--surface); }
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--err);
+      border: 1px solid #fca5a5;
+    }
+    .btn-danger-outline:hover { background: var(--err-bg); }
     .btn-sm { padding: 6px 12px; font-size: 0.84rem; }
     .progress-bar-wrap {
       width: 100%;
@@ -199,7 +237,7 @@
       background: var(--surface);
       border-radius: 10px;
       margin: 10px 0 14px;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
     }
     .options-list {
       display: flex;
@@ -387,6 +425,24 @@
     .order-cell .ch { font-size: 1.3rem; display: block; }
     .order-cell .ix { font-size: 0.78rem; color: var(--primary); font-weight: 800; }
 
+    .wrong-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+    .wrong-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
     /* AI 튜터 플로팅 버튼 & 모달 */
     .ai-fab {
       position: fixed;
@@ -542,6 +598,17 @@
     <!-- 1. 무한 실전 퀴즈 -->
     <section id="tab-quiz" class="panel active">
       <div class="card">
+        <div class="unit-filter-row" id="unit-filter-bar">
+          <strong style="font-size:0.88rem; margin-right:4px;">단원 선택:</strong>
+          <button type="button" class="unit-pill none-pill active" data-unit="none">없음 (전체)</button>
+          <button type="button" class="unit-pill" data-unit="01">1단원</button>
+          <button type="button" class="unit-pill" data-unit="02">2단원</button>
+          <button type="button" class="unit-pill" data-unit="04">4단원</button>
+          <button type="button" class="unit-pill" data-unit="06">6단원</button>
+          <button type="button" class="unit-pill" data-unit="08">8단원</button>
+          <button type="button" class="unit-pill" data-unit="10">10단원</button>
+        </div>
+
         <div class="controls-row">
           <label for="quiz-type"><strong>출제 유형:</strong></label>
           <select id="quiz-type">
@@ -549,7 +616,9 @@
             <option value="reading">한자 독음·뜻 혼합</option>
             <option value="reading_sound">한자 음만 맞히기</option>
             <option value="reading_both">한자 음·뜻 둘 다 맞히기</option>
+            <option value="hanja_from_clue">음·뜻 보고 한자 맞히기</option>
             <option value="homophone">음이 같은 한자 모음</option>
+            <option value="similar_hanja">비슷한 한자 모음</option>
             <option value="char_struct">한자의 짜임 (상형·지사·회의·형성)</option>
             <option value="word_struct">단어의 짜임 (주술·수식·병렬·술목·술보)</option>
             <option value="idiom_meaning">성어·속담 겉뜻·속뜻·유래</option>
@@ -611,6 +680,7 @@
             <option value="hanja">개별 한자 전체 (음·뜻)</option>
             <option value="idioms">성어·어휘·속담·격언</option>
             <option value="homophones">음이 같은 한자 모음</option>
+            <option value="similar">비슷한 한자 모음</option>
           </select>
           <select id="dict-unit">
             <option value="all">전체 단원</option>
@@ -634,14 +704,25 @@
         <div class="controls-row" style="justify-content: space-between;">
           <div>
             <strong>오답 노트</strong>
-            <span style="font-size:0.88rem; color:var(--muted); margin-left:8px;">퀴즈에서 틀린 문제와 내가 고른 답이 틀린 이유가 자동으로 모입니다.</span>
+            <span style="font-size:0.88rem; color:var(--muted); margin-left:8px;">틀리거나 건너뛴 문제가 저장되며, 다시 풀어서 맞히면 <strong>다시 맞춘 문제</strong> 칸으로 이동합니다.</span>
           </div>
-          <div style="display:flex; gap:8px;">
-            <button type="button" class="btn btn-accent" id="btn-retry-wrong">틀린 문제만 다시 풀기</button>
-            <button type="button" class="btn btn-outline" id="btn-clear-wrong">오답 기록 비우기</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" id="btn-retry-all-notes">틀린 문제 다시 풀기 (오답+다시맞춤)</button>
+            <button type="button" class="btn btn-outline" id="btn-retry-wrong-only">아직 틀린 문제만 풀기</button>
           </div>
         </div>
+
+        <div class="wrong-section-head">
+          <h3 style="margin:0; font-size:1.02rem; color:var(--err);">틀린 문제 (<span id="wrong-count-num">0</span>)</h3>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btn-clear-wrong">오답 전체 비우기</button>
+        </div>
         <div id="wrong-list"></div>
+
+        <div class="wrong-section-head" style="margin-top:24px;">
+          <h3 style="margin:0; font-size:1.02rem; color:var(--ok);">다시 맞춘 문제 (<span id="recovered-count-num">0</span>)</h3>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-clear-recovered">다시 맞춘 문제 비우기</button>
+        </div>
+        <div id="recovered-list"></div>
       </div>
     </section>
   </main>
@@ -970,52 +1051,68 @@
     ];
 
     const HOMOPHONE_GROUPS = [
-      { r: '명', chars: [{ c: '明', m: '밝다' }, { c: '鳴', m: '울다' }, { c: '名', m: '이름' }] },
-      { r: '문', chars: [{ c: '問', m: '묻다' }, { c: '聞', m: '듣다' }, { c: '門', m: '문' }] },
-      { r: '기', chars: [{ c: '機', m: '틀' }, { c: '起', m: '일어나다' }, { c: '期', m: '기약하다' }, { c: '寄', m: '부치다' }, { c: '記', m: '기록하다' }, { c: '其', m: '그' }] },
-      { r: '상', chars: [{ c: '上', m: '위' }, { c: '相', m: '서로/얼굴' }, { c: '霜', m: '서리' }] },
-      { r: '장', chars: [{ c: '掌', m: '손바닥' }, { c: '腸', m: '창자' }, { c: '丈', m: '길이의 단위' }, { c: '長', m: '기르다/자라다' }] },
-      { r: '지', chars: [{ c: '之', m: '어조사/그것' }, { c: '知', m: '알다' }, { c: '地', m: '땅' }, { c: '止', m: '그치다' }, { c: '智', m: '지혜' }] },
-      { r: '수', chars: [{ c: '水', m: '물' }, { c: '手', m: '손' }, { c: '守', m: '지키다' }, { c: '首', m: '머리' }, { c: '隨', m: '따르다' }] },
-      { r: '조', chars: [{ c: '鳥', m: '새' }, { c: '朝', m: '아침' }, { c: '助', m: '돕다' }] },
-      { r: '구', chars: [{ c: '口', m: '입' }, { c: '狗', m: '개' }, { c: '求', m: '구하다' }, { c: '苟', m: '진실로' }] },
-      { r: '각', chars: [{ c: '脚', m: '다리' }, { c: '刻', m: '새기다' }, { c: '角', m: '뿔' }] },
-      { r: '비', chars: [{ c: '飛', m: '날다' }, { c: '比', m: '견주다' }, { c: '肥', m: '살찌다' }] },
-      { r: '고', chars: [{ c: '高', m: '높다' }, { c: '孤', m: '외롭다' }, { c: '故', m: '그러므로' }, { c: '稿', m: '초고' }, { c: '槁', m: '마르다' }] },
-      { r: '화', chars: [{ c: '花', m: '꽃' }, { c: '禍', m: '재앙' }, { c: '畫', m: '그림' }] }
+      { r: '명', chars: [{ c: '明', m: '밝다', u: '01' }, { c: '鳴', m: '울다', u: '01' }, { c: '名', m: '이름', u: '01' }] },
+      { r: '문', chars: [{ c: '問', m: '묻다', u: '01' }, { c: '聞', m: '듣다', u: '01' }, { c: '門', m: '문', u: '01' }] },
+      { r: '기', chars: [{ c: '機', m: '틀', u: '06' }, { c: '起', m: '일어나다', u: '04' }, { c: '期', m: '기약하다', u: '08' }, { c: '寄', m: '부치다', u: '08' }, { c: '記', m: '기록하다', u: '02' }, { c: '其', m: '그', u: '08' }] },
+      { r: '상', chars: [{ c: '上', m: '위', u: '01' }, { c: '相', m: '서로/얼굴', u: '01' }, { c: '霜', m: '서리', u: '01' }] },
+      { r: '장', chars: [{ c: '掌', m: '손바닥', u: '06' }, { c: '腸', m: '창자', u: '06' }, { c: '丈', m: '길이의 단위', u: '06' }, { c: '長', m: '기르다/자라다', u: '08' }] },
+      { r: '지', chars: [{ c: '之', m: '어조사/그것', u: '04' }, { c: '知', m: '알다', u: '06' }, { c: '地', m: '땅', u: '02' }, { c: '止', m: '그치다', u: '10' }, { c: '智', m: '지혜', u: '02' }] },
+      { r: '수', chars: [{ c: '水', m: '물', u: '01' }, { c: '手', m: '손', u: '02' }, { c: '守', m: '지키다', u: '04' }, { c: '首', m: '머리', u: '06' }, { c: '隨', m: '따르다', u: '06' }] },
+      { r: '조', chars: [{ c: '鳥', m: '새', u: '01' }, { c: '朝', m: '아침', u: '02' }, { c: '助', m: '돕다', u: '10' }] },
+      { r: '구', chars: [{ c: '口', m: '입', u: '01' }, { c: '狗', m: '개', u: '06' }, { c: '求', m: '구하다', u: '10' }, { c: '苟', m: '진실로', u: '08' }] },
+      { r: '각', chars: [{ c: '脚', m: '다리', u: '06' }, { c: '刻', m: '새기다', u: '10' }, { c: '角', m: '뿔', u: '04' }] },
+      { r: '비', chars: [{ c: '飛', m: '날다', u: '06' }, { c: '比', m: '견주다', u: '06' }, { c: '肥', m: '살찌다', u: '04' }] },
+      { r: '고', chars: [{ c: '高', m: '높다', u: '04' }, { c: '孤', m: '외롭다', u: '06' }, { c: '故', m: '그러므로', u: '08' }, { c: '稿', m: '초고', u: '08' }, { c: '槁', m: '마르다', u: '10' }] },
+      { r: '화', chars: [{ c: '花', m: '꽃', u: '01' }, { c: '禍', m: '재앙', u: '04' }, { c: '畫', m: '그림', u: '04' }] }
+    ];
+
+    const SIMILAR_HANJA_GROUPS = [
+      { title: '새 조(鳥) vs 까마귀 오(烏)', point: '鳥(새)에는 눈을 뜻하는 점(丶)이 있고, 烏(까마귀)는 눈이 검어 점이 빠져 있습니다.', units: ['01', '06'], chars: [{ c: '鳥', r: '조', m: '새' }, { c: '烏', r: '오', m: '까마귀' }] },
+      { title: '사람 인(人) vs 들다 입(入)', point: '人은 왼쪽 획이 길게 덮고, 入은 오른쪽 획이 위에서 내려옵니다.', units: ['01', '10'], chars: [{ c: '人', r: '인', m: '사람' }, { c: '入', r: '입', m: '들다' }] },
+      { title: '날 일(日) vs 말하다 왈(曰)', point: '日(해)은 세로로 길쭉하고, 曰(말하다)은 가로로 넓적합니다.', units: ['01', '10'], chars: [{ c: '日', r: '일', m: '해(날)' }, { c: '曰', r: '왈', m: '말하다' }] },
+      { title: '뿌리 본(本) vs 끝 말(末) vs 나무 목(木)', point: '木 아래에 선이 있으면 뿌리(本), 위에 긴 선이 있으면 끝(末)입니다.', units: ['01'], chars: [{ c: '木', r: '목', m: '나무' }, { c: '本', r: '본', m: '뿌리' }, { c: '末', r: '말', m: '끝' }] },
+      { title: '크다 대(大) vs 크다 태(太) vs 하늘 천(天)', point: '大 아래 점이 있으면 太(클 태), 大 위에 가로획이 있으면 天(하늘 천)입니다.', units: ['04', '08'], chars: [{ c: '大', r: '대', m: '크다' }, { c: '太', r: '태', m: '크다' }, { c: '天', r: '천', m: '하늘' }] },
+      { title: '문(門) 부수 4총사: 門·問·聞·間', point: '門 안에 口(입)가 있으면 묻다(問), 耳(귀)가 있으면 듣다(聞), 日(해)이 있으면 사이(間)입니다.', units: ['01'], chars: [{ c: '門', r: '문', m: '문' }, { c: '問', r: '문', m: '묻다' }, { c: '聞', r: '문', m: '듣다' }, { c: '間', r: '간', m: '사이' }] },
+      { title: '알다 지(知) vs 지혜 지(智)', point: '知 아래에 日(말/해)이 더해지면 지혜(智)가 됩니다.', units: ['02', '06'], chars: [{ c: '知', r: '지', m: '알다' }, { c: '智', r: '지', m: '지혜' }] },
+      { title: '보다 간(看) vs 보다 시(視)', point: '手(손)+目(눈)은 看(보다), 示+見은 視(보다)로 뜻이 비슷합니다.', units: ['02', '10'], chars: [{ c: '看', r: '간', m: '보다' }, { c: '視', r: '시', m: '보다' }] },
+      { title: '새기다 계(契) vs 새기다 각(刻)', point: '모두 10단원 《각주구검》에 나오는 ‘새기다’ 뜻의 한자입니다.', units: ['10'], chars: [{ c: '契', r: '계', m: '새기다' }, { c: '刻', r: '각', m: '새기다' }] },
+      { title: '공평하다 공(公) vs 공로 공(功)', point: '음은 모두 ‘공’이지만 公은 공평하다/우공, 功은 힘(力)을 들인 공로를 뜻합니다.', units: ['04', '06'], chars: [{ c: '公', r: '공', m: '공평하다' }, { c: '功', r: '공', m: '공(공로)' }] },
+      { title: '흙 토(土) vs 흙 양(壤)', point: '08단원 《태산불양토양》에 나란히 쓰인 ‘흙’을 뜻하는 비슷한 한자입니다.', units: ['08'], chars: [{ c: '土', r: '토', m: '흙' }, { c: '壤', r: '양', m: '흙' }] },
+      { title: '어조사 지(之) vs 가는 달릴 추(趨) / 지경 역(域)', point: '자주 헷갈리는 丈(길이의 단위)·長(기르다)·掌(손바닥)·腸(창자)는 음이 모두 ‘장’입니다.', units: ['06', '08'], chars: [{ c: '丈', r: '장', m: '길이의 단위' }, { c: '長', r: '장', m: '기르다(자라다)' }, { c: '掌', r: '장', m: '손바닥' }, { c: '腸', r: '장', m: '창자' }] }
     ];
 
     const WORD_STRUCT_ITEMS = [
-      { w: '烏飛', r: '오비', m: '까마귀가 날다', type: '주술 관계', desc: '주어(烏, 까마귀) + 서술어(飛, 날다)' },
-      { w: '梨落', r: '이락', m: '배가 떨어지다', type: '주술 관계', desc: '주어(梨, 배) + 서술어(落, 떨어지다)' },
-      { w: '舟止', r: '주지', m: '배가 멈추다', type: '주술 관계', desc: '주어(舟, 배) + 서술어(止, 멈추다)' },
-      { w: '天高', r: '천고', m: '하늘이 높다', type: '주술 관계', desc: '주어(天, 하늘) + 서술어(高, 높다)' },
-      { w: '馬肥', r: '마비', m: '말이 살찌다', type: '주술 관계', desc: '주어(馬, 말) + 서술어(肥, 살찌다)' },
-      { w: '水深', r: '수심', m: '물이 깊다', type: '주술 관계', desc: '주어(水, 물) + 서술어(深, 깊다)' },
-      { w: '細流', r: '세류', m: '가느다란 물줄기', type: '수식 관계', desc: '수식어(細, 가늘다)가 피수식어(流, 물줄기)를 꾸밈' },
-      { w: '蜜語', r: '밀어', m: '달콤한 말', type: '수식 관계', desc: '수식어(蜜, 꿀)가 피수식어(語, 말씀)를 꾸밈' },
-      { w: '潛龍', r: '잠룡', m: '숨어 있는 용', type: '수식 관계', desc: '수식어(潛, 잠기다)가 피수식어(龍, 용)를 꾸밈' },
-      { w: '芳名', r: '방명', m: '꽃다운 이름', type: '수식 관계', desc: '수식어(芳, 꽃답다)가 피수식어(名, 이름)를 꾸밈' },
-      { w: '草稿', r: '초고', m: '초벌로 쓴 원고', type: '수식 관계', desc: '수식어(草, 초벌/풀)가 피수식어(稿, 원고)를 꾸밈' },
-      { w: '智慧', r: '지혜', m: '지혜와 슬기', type: '병렬 관계', desc: '뜻이 비슷한 두 글자(智 + 慧)가 나란히 놓임' },
-      { w: '簡潔', r: '간결', m: '간단하고 깔끔함', type: '병렬 관계', desc: '뜻이 비슷한 두 글자(簡 + 潔)가 나란히 놓임' },
-      { w: '河海', r: '하해', m: '강과 바다', type: '병렬 관계', desc: '대등한 두 명사(河 + 海)가 나란히 놓임' },
-      { w: '本末', r: '본말', m: '근본과 끝', type: '병렬 관계', desc: '뜻이 반대되는 두 글자(本 + 末)가 나란히 놓임' },
-      { w: '上下', r: '상하', m: '위와 아래', type: '병렬 관계', desc: '뜻이 반대되는 두 글자(上 + 下)가 나란히 놓임' },
-      { w: '求劍', r: '구검', m: '칼을 찾다', type: '술목 관계', desc: '서술어(求, 찾다) + 목적어(劍, 칼)' },
-      { w: '殺牛', r: '살우', m: '소를 죽이다', type: '술목 관계', desc: '서술어(殺, 죽이다) + 목적어(牛, 소)' },
-      { w: '涉江', r: '섭강', m: '강을 건너다', type: '술목 관계', desc: '서술어(涉, 건너다) + 목적어(江, 강)' },
-      { w: '入水', r: '입수', m: '물에 들어가다', type: '술목/술보 관계', desc: '서술어(入) + 대상(水)' },
-      { w: '登龍門', r: '등용문', m: '용문에 오르다', type: '술목 관계', desc: '서술어(登, 오르다) + 목적어(龍門)' },
-      { w: '畫蛇', r: '화사', m: '뱀을 그리다', type: '술목 관계', desc: '서술어(畫, 그리다) + 목적어(蛇, 뱀)' },
-      { w: '添足', r: '첨족', m: '발을 더하다', type: '술목 관계', desc: '서술어(添, 더하다) + 목적어(足, 발)' },
-      { w: '切齒', r: '절치', m: '이를 갈다', type: '술목 관계', desc: '서술어(切, 끊다/갈다) + 목적어(齒, 이)' },
-      { w: '墜於水', r: '추어수', m: '물에 떨어지다', type: '술보 관계', desc: '서술어(墜, 떨어지다) + 보어(於水, 물에)' },
-      { w: '適江南', r: '적강남', m: '강남에 가다', type: '술보 관계', desc: '서술어(適, 가다) + 보어(江南, 강남에)' }
+      { w: '烏飛', r: '오비', m: '까마귀가 날다', u: '06', type: '주술 관계', desc: '주어(烏, 까마귀) + 서술어(飛, 날다)' },
+      { w: '梨落', r: '이락', m: '배가 떨어지다', u: '06', type: '주술 관계', desc: '주어(梨, 배) + 서술어(落, 떨어지다)' },
+      { w: '舟止', r: '주지', m: '배가 멈추다', u: '10', type: '주술 관계', desc: '주어(舟, 배) + 서술어(止, 멈추다)' },
+      { w: '天高', r: '천고', m: '하늘이 높다', u: '04', type: '주술 관계', desc: '주어(天, 하늘) + 서술어(高, 높다)' },
+      { w: '馬肥', r: '마비', m: '말이 살찌다', u: '04', type: '주술 관계', desc: '주어(馬, 말) + 서술어(肥, 살찌다)' },
+      { w: '水深', r: '수심', m: '물이 깊다', u: '06', type: '주술 관계', desc: '주어(水, 물) + 서술어(深, 깊다)' },
+      { w: '細流', r: '세류', m: '가느다란 물줄기', u: '08', type: '수식 관계', desc: '수식어(細, 가늘다)가 피수식어(流, 물줄기)를 꾸밈' },
+      { w: '蜜語', r: '밀어', m: '달콤한 말', u: '04', type: '수식 관계', desc: '수식어(蜜, 꿀)가 피수식어(語, 말씀)를 꾸밈' },
+      { w: '潛龍', r: '잠룡', m: '숨어 있는 용', u: '04', type: '수식 관계', desc: '수식어(潛, 잠기다)가 피수식어(龍, 용)를 꾸밈' },
+      { w: '芳名', r: '방명', m: '꽃다운 이름', u: '08', type: '수식 관계', desc: '수식어(芳, 꽃답다)가 피수식어(名, 이름)를 꾸밈' },
+      { w: '草稿', r: '초고', m: '초벌로 쓴 원고', u: '08', type: '수식 관계', desc: '수식어(草, 초벌/풀)가 피수식어(稿, 원고)를 꾸밈' },
+      { w: '智慧', r: '지혜', m: '지혜와 슬기', u: '02', type: '병렬 관계', desc: '뜻이 비슷한 두 글자(智 + 慧)가 나란히 놓임' },
+      { w: '簡潔', r: '간결', m: '간단하고 깔끔함', u: '02', type: '병렬 관계', desc: '뜻이 비슷한 두 글자(簡 + 潔)가 나란히 놓임' },
+      { w: '河海', r: '하해', m: '강과 바다', u: '08', type: '병렬 관계', desc: '대등한 두 명사(河 + 海)가 나란히 놓임' },
+      { w: '本末', r: '본말', m: '근본과 끝', u: '01', type: '병렬 관계', desc: '뜻이 반대되는 두 글자(本 + 末)가 나란히 놓임' },
+      { w: '上下', r: '상하', m: '위와 아래', u: '01', type: '병렬 관계', desc: '뜻이 반대되는 두 글자(上 + 下)가 나란히 놓임' },
+      { w: '求劍', r: '구검', m: '칼을 찾다', u: '10', type: '술목 관계', desc: '서술어(求, 찾다) + 목적어(劍, 칼)' },
+      { w: '殺牛', r: '살우', m: '소를 죽이다', u: '04', type: '술목 관계', desc: '서술어(殺, 죽이다) + 목적어(牛, 소)' },
+      { w: '涉江', r: '섭강', m: '강을 건너다', u: '10', type: '술목 관계', desc: '서술어(涉, 건너다) + 목적어(江, 강)' },
+      { w: '入水', r: '입수', m: '물에 들어가다', u: '10', type: '술목/술보 관계', desc: '서술어(入) + 대상(水)' },
+      { w: '登龍門', r: '등용문', m: '용문에 오르다', u: '04', type: '술목 관계', desc: '서술어(登, 오르다) + 목적어(龍門)' },
+      { w: '畫蛇', r: '화사', m: '뱀을 그리다', u: '04', type: '술목 관계', desc: '서술어(畫, 그리다) + 목적어(蛇, 뱀)' },
+      { w: '添足', r: '첨족', m: '발을 더하다', u: '04', type: '술목 관계', desc: '서술어(添, 더하다) + 목적어(足, 발)' },
+      { w: '切齒', r: '절치', m: '이를 갈다', u: '06', type: '술목 관계', desc: '서술어(切, 끊다/갈다) + 목적어(齒, 이)' },
+      { w: '墜於水', r: '추어수', m: '물에 떨어지다', u: '10', type: '술보 관계', desc: '서술어(墜, 떨어지다) + 보어(於水, 물에)' },
+      { w: '適江南', r: '적강남', m: '강남에 가다', u: '06', type: '술보 관계', desc: '서술어(適, 가다) + 보어(江南, 강남에)' }
     ];
 
     const ORDER_QUESTIONS = [
       {
+        u: '08',
         chars: ['學', '然', '後', '知', '不', '足'],
         meaning: '배운 뒤에야 부족함을 안다.',
         ans: '① → ② → ③ → ⑤ → ⑥ → ④',
@@ -1027,6 +1124,7 @@
         exp: '08단원 핵심 구절로, 술목 구조(知+不足) 때문에 목적어 不足(⑤→⑥)을 먼저 풀고 서술어 知(④)를 마지막에 풉니다.'
       },
       {
+        u: '08',
         chars: ['河', '海', '不', '擇', '細', '流'],
         meaning: '강과 바다는 작은 물줄기를 가리지 않는다.',
         ans: '① → ② → ⑤ → ⑥ → ③ → ④',
@@ -1038,6 +1136,7 @@
         exp: '08단원: 주어 河海(①→②) → 목적어 細流(⑤→⑥) → 서술어(부정어+동사) 不擇(③→④) 순서입니다.'
       },
       {
+        u: '06',
         chars: ['積', '功', '之', '塔', '不', '墮'],
         meaning: '공을 들여 쌓은 탑은 무너지지 않는다.',
         ans: '① → ② → ③ → ④ → ⑤ → ⑥',
@@ -1049,6 +1148,7 @@
         exp: '06단원: ‘공을 쌓은(①→②→③) 탑은(④) 무너지지 않는다(⑤→⑥)’ 순으로 글자 순서와 풀이 순서가 같습니다.'
       },
       {
+        u: '10',
         chars: ['從', '其', '所', '契', '者'],
         meaning: '그 새긴 곳을 따라',
         ans: '② → ④ → ③ → ⑤ → ①',
@@ -1060,6 +1160,7 @@
         exp: '10단원 《각주구검》: ‘그(②) 새긴(④) 바의(③) 곳(⑤)을 따라(①)’ 순서입니다.'
       },
       {
+        u: '06',
         chars: ['不', '知', '畏', '虎'],
         meaning: '범 무서운 줄을 모른다.',
         ans: '④ → ③ → ① → ②',
@@ -1071,6 +1172,7 @@
         exp: '06단원 《하루강아지 범 무서운 줄 모른다》: ‘범(④) 무서운(③) 줄을 알지 못한다(①→②)’ 순입니다.'
       },
       {
+        u: '08',
         chars: ['天', '不', '生', '無', '祿', '之', '人'],
         meaning: '하늘은 복 없는 사람을 내지 않는다.',
         ans: '① → ④ → ⑤ → ⑥ → ⑦ → ② → ③',
@@ -1085,6 +1187,7 @@
 
     const CONTEXT_QUESTIONS = [
       {
+        u: '10',
         q: '다음 중 밑줄 친 <strong>‘之’</strong>의 쓰임(뜻)이 나머지 셋과 <u>다른</u> 하나는?',
         options: [
           { text: '入水求<u>之</u>라. (물에 들어가 그것을 찾았다.)', isAns: true, reason: '정답! 목적어 자리에 쓰여 물에 빠진 칼을 가리키는 대명사(‘그것’)입니다.' },
@@ -1095,6 +1198,7 @@
         exp: '10단원 《각주구검》의 入水求之, 趨而往視之, 揠之者의 之는 대명사(‘그것’)이고, 명사 앞의 之는 관형격 어조사(‘~의/~하는’)입니다.'
       },
       {
+        u: '04',
         q: '다음 중 밑줄 친 <strong>‘相’</strong>의 뜻이 <u>‘얼굴(생김새)’</u>로 쓰인 것은?',
         options: [
           { text: '人<u>相</u>着衣 (사람의 생김새와 옷차림)', isAns: true, reason: '정답! 인상착의의 相은 ‘얼굴 상’입니다.' },
@@ -1105,6 +1209,7 @@
         exp: '같은 한자라도 단어에 따라 뜻이 달라집니다. 01단원에서는 ‘서로 상’, 04단원 人相着衣에서는 ‘얼굴 상’으로 쓰였습니다.'
       },
       {
+        u: '08',
         q: '다음 중 <strong>‘不’</strong>의 독음이 <u>‘부’</u>가 아니라 <strong>‘불’</strong>로 읽히는 것은?',
         options: [
           { text: '<u>不</u>讓土壤 (08단원)', isAns: true, reason: '정답! 讓(양)의 첫소리가 ㄷ·ㅈ이 아니므로 ‘불양’으로 읽습니다.' },
@@ -1115,6 +1220,7 @@
         exp: '不은 뒤에 오는 글자의 음 첫소리가 ‘ㄷ’이나 ‘ㅈ’일 때 ‘부’로 읽고(부족, 부지, 부장, 부당), 그 외에는 ‘불’로 읽습니다(불양, 불타, 불택).'
       },
       {
+        u: '08',
         q: '다음 중 밑줄 친 <strong>‘長’</strong>이 <u>‘기르다’</u>라는 뜻으로 쓰인 문장은?',
         options: [
           { text: '地不<u>長</u>無名之草니라 (08단원)', isAns: true, reason: '정답! 땅이 이름 없는 풀을 ‘기르지’ 않는다라는 타동사(‘기르다’)입니다.' },
@@ -1125,6 +1231,7 @@
         exp: '08단원 ‘地不長無名之草’의 長은 ‘기르다’, 10단원 《조장》의 長은 ‘자라다’로 쓰였습니다.'
       },
       {
+        u: '10',
         q: '다음 중 밑줄 친 <strong>‘者’</strong>의 뜻이 나머지 셋과 <u>다른</u> 하나는?',
         options: [
           { text: '從其所契<u>者</u>하여 (10단원: 그 새긴 곳에 따라)', isAns: true, reason: '정답! 여기의 者는 ‘사람’이 아니라 ‘곳(것)’을 가리킵니다.' },
@@ -1137,7 +1244,7 @@
     ];
 
     // =========================================================================
-    // 2. 유틸 & 동적 퀴즈 생성기 (매번 새로운 문제 & 오답 이유 자동 생성)
+    // 2. 유틸 & 단원 선택 & 동적 퀴즈 생성기
     // =========================================================================
     const UNIT_NAMES = {
       '01': '01과 한자의 짜임',
@@ -1147,6 +1254,13 @@
       '08': '08과 저마다의 가치(본문·어휘력)',
       '10': '10과 비유로 말하기(각주구검·조장)'
     };
+
+    let selectedUnits = []; // [] === '없음 (전체)'
+
+    function getActiveUnitPool(arr, unitGetter = x => [x.u]) {
+      if (!selectedUnits.length) return arr;
+      return arr.filter(item => unitGetter(item).some(u => selectedUnits.includes(u)));
+    }
 
     function findCharSources(ch) {
       const units = new Set();
@@ -1190,7 +1304,9 @@
     }
 
     function genReadingQuestion(diff, forceMode = null) {
-      const target = HANJA_DB[Math.floor(Math.random() * HANJA_DB.length)];
+      const unitPool = getActiveUnitPool(HANJA_DB);
+      const sourcePool = unitPool.length ? unitPool : HANJA_DB;
+      const target = sourcePool[Math.floor(Math.random() * sourcePool.length)];
       const wrongCount = diff === 'hard' ? 4 : 3;
       const pool = shuffle(HANJA_DB.filter(x => x.c !== target.c && !(x.r === target.r && x.m === target.m))).slice(0, wrongCount);
       const isAskMeaning = forceMode === 'both'
@@ -1210,15 +1326,15 @@
       ]);
       const seen = new Set();
       const uniqueOpts = opts.filter(o => { if (seen.has(o.text)) return false; seen.add(o.text); return true; });
-      if (uniqueOpts.length < wrongCount + 1) return genReadingQuestion(diff);
+      if (uniqueOpts.length < wrongCount + 1) return genReadingQuestion(diff, forceMode);
       const acceptList = isAskMeaning
         ? (forceMode === 'both'
             ? [ `${target.m} ${target.r}`, `${stripParens(target.m)} ${target.r}` ]
             : [ `${target.m} ${target.r}`, `${stripParens(target.m)} ${target.r}`, target.r ])
         : [ target.r ];
       return {
-        type: 'reading',
-        tag: diff === 'easy' ? `독음·뜻 · ${UNIT_NAMES[target.u] || target.u + '과'}` : '독음·뜻',
+        type: forceMode ? `reading_${forceMode}` : 'reading',
+        tag: diff === 'easy' ? `독음·뜻 · ${UNIT_NAMES[target.u] || target.u + '과'}` : (forceMode === 'sound' ? '음만 맞히기' : (forceMode === 'both' ? '음·뜻 둘 다' : '독음·뜻')),
         sourceHint: diff === 'easy' ? findCharSources(target.c) : null,
         prompt: isAskMeaning ? '다음 한자의 뜻과 음으로 바른 것은?' : '다음 한자의 독음(음)으로 바른 것은?',
         hero: target.c,
@@ -1230,10 +1346,40 @@
       };
     }
 
+    function genHanjaFromClueQuestion(diff) {
+      const unitPool = getActiveUnitPool(HANJA_DB);
+      const sourcePool = unitPool.length ? unitPool : HANJA_DB;
+      const target = sourcePool[Math.floor(Math.random() * sourcePool.length)];
+      const wrongCount = diff === 'hard' ? 4 : 3;
+      const pool = shuffle(HANJA_DB.filter(x => x.c !== target.c && !(x.r === target.r && x.m === target.m))).slice(0, wrongCount);
+      const clueMode = Math.random() < 0.5 ? 'both' : 'meaning';
+      const clueText = clueMode === 'both' ? `${target.m} ${target.r}` : `뜻: ${target.m} (음: ${target.r})`;
+      return {
+        type: 'hanja_from_clue',
+        tag: diff === 'easy' ? `음·뜻 → 한자 · ${UNIT_NAMES[target.u] || target.u + '과'}` : '음·뜻 → 한자',
+        sourceHint: diff === 'easy' ? findCharSources(target.c) : null,
+        prompt: '다음 뜻과 음에 해당하는 한자를 고르시오.',
+        hero: clueText,
+        options: shuffle([
+          { text: target.c, isAns: true, reason: `정답! '${target.m} ${target.r}'는 한자 ${target.c}입니다.` },
+          ...pool.map(p => ({
+            text: p.c,
+            isAns: false,
+            reason: `${p.c}는 '${p.m} ${p.r}'입니다. (${target.m} ${target.r} = ${target.c})`
+          }))
+        ]),
+        directPrompt: '다음 뜻과 음에 해당하는 한자를 직접 입력하시오.',
+        directAnswers: [target.c],
+        directHint: '한자 한 글자를 입력하거나 복사해 넣어 주세요.',
+        exp: `${target.u}단원 학습지의 '${target.m} ${target.r}'는 한자 '${target.c}'입니다.`
+      };
+    }
+
     function genHomophoneQuestion(diff) {
-      const g = HOMOPHONE_GROUPS[Math.floor(Math.random() * HOMOPHONE_GROUPS.length)];
-      const charCount = 3;
-      const ansChars = shuffle(g.chars).slice(0, charCount);
+      const unitPool = getActiveUnitPool(HOMOPHONE_GROUPS, g => g.chars.map(ch => ch.u));
+      const pool = unitPool.length ? unitPool : HOMOPHONE_GROUPS;
+      const g = pool[Math.floor(Math.random() * pool.length)];
+      const ansChars = shuffle(g.chars).slice(0, 3);
       const otherGroups = shuffle(HOMOPHONE_GROUPS.filter(x => x.r !== g.r));
       const wrongCount = diff === 'hard' ? 4 : 3;
       const wrongs = [];
@@ -1258,7 +1404,7 @@
         },
         ...wrongs
       ]);
-      const homoSources = ansChars.map(x => `${x.c}(${(HANJA_DB.find(h => h.c === x.c)?.u || '?')}과)`).join(', ');
+      const homoSources = ansChars.map(x => `${x.c}(${x.u}과)`).join(', ');
       return {
         type: 'homophone',
         tag: diff === 'easy' ? '동음 한자 모음 · 출처 단원 표시' : '동음 한자 모음',
@@ -1270,6 +1416,34 @@
         directAnswers: [g.r],
         directHint: '공통 독음(예: 명)을 한글로 입력하세요.',
         exp: `정답 한자들은 모두 음이 '${g.r}'입니다: ${ansChars.map(x => `${x.c}(${x.m} ${g.r})`).join(', ')}`
+      };
+    }
+
+    function genSimilarHanjaQuestion(diff) {
+      const unitPool = getActiveUnitPool(SIMILAR_HANJA_GROUPS, g => g.units);
+      const pool = unitPool.length ? unitPool : SIMILAR_HANJA_GROUPS;
+      const g = pool[Math.floor(Math.random() * pool.length)];
+      const target = g.chars[Math.floor(Math.random() * g.chars.length)];
+      const others = g.chars.filter(x => x.c !== target.c);
+      const distractors = shuffle([...others, ...HANJA_DB.filter(x => !g.chars.some(c => c.c === x.c))]).slice(0, diff === 'hard' ? 4 : 3);
+      return {
+        type: 'similar_hanja',
+        tag: diff === 'easy' ? `비슷한 한자 모음 · ${g.title}` : '비슷한 한자 모음',
+        sourceHint: diff === 'easy' ? g.point : null,
+        prompt: `비슷한 한자 중 '${target.m} ${target.r}'에 해당하는 한자는?`,
+        hero: g.chars.map(x => x.c).join('  vs  '),
+        options: shuffle([
+          { text: target.c, isAns: true, reason: `정답! ${target.c}가 '${target.m} ${target.r}'입니다.` },
+          ...distractors.map(d => ({
+            text: d.c,
+            isAns: false,
+            reason: `${d.c}는 '${d.m} ${d.r}'입니다. (${g.point})`
+          }))
+        ]),
+        directPrompt: `위 비슷한 한자들 중 '${target.m} ${target.r}'에 해당하는 한자를 입력하시오.`,
+        directAnswers: [target.c],
+        directHint: '정답 한자 한 글자를 입력하세요.',
+        exp: `${g.title}: ${g.point}`
       };
     }
 
@@ -1312,7 +1486,9 @@
     }
 
     function genWordStructQuestion(diff) {
-      const item = WORD_STRUCT_ITEMS[Math.floor(Math.random() * WORD_STRUCT_ITEMS.length)];
+      const unitPool = getActiveUnitPool(WORD_STRUCT_ITEMS);
+      const pool = unitPool.length ? unitPool : WORD_STRUCT_ITEMS;
+      const item = pool[Math.floor(Math.random() * pool.length)];
       const allTypes = ['주술 관계', '수식 관계', '병렬 관계', '술목 관계', '술보 관계'];
       const wrongCount = diff === 'hard' ? 4 : 3;
       const wrongTypes = shuffle(allTypes.filter(t => t !== item.type)).slice(0, wrongCount);
@@ -1342,7 +1518,9 @@
     }
 
     function genIdiomMeaningQuestion(diff) {
-      const item = IDIOMS_DB[Math.floor(Math.random() * IDIOMS_DB.length)];
+      const unitPool = getActiveUnitPool(IDIOMS_DB);
+      const pool = unitPool.length ? unitPool : IDIOMS_DB;
+      const item = pool[Math.floor(Math.random() * pool.length)];
       const wrongCount = diff === 'hard' ? 4 : 3;
       const wrongs = shuffle(IDIOMS_DB.filter(x => x.w !== item.w)).slice(0, wrongCount);
       const mode = Math.random() < 0.5 ? 'inner' : 'surf';
@@ -1369,7 +1547,9 @@
     }
 
     function genSituationQuestion(diff) {
-      const item = IDIOMS_DB[Math.floor(Math.random() * IDIOMS_DB.length)];
+      const unitPool = getActiveUnitPool(IDIOMS_DB);
+      const pool = unitPool.length ? unitPool : IDIOMS_DB;
+      const item = pool[Math.floor(Math.random() * pool.length)];
       const wrongCount = diff === 'hard' ? 4 : 3;
       const wrongs = shuffle(IDIOMS_DB.filter(x => x.w !== item.w)).slice(0, wrongCount);
       const fmt = x => diff === 'easy' ? `${x.w} (${x.r})` : x.w;
@@ -1395,7 +1575,9 @@
     }
 
     function genContextGrammarQuestion(diff) {
-      const q = CONTEXT_QUESTIONS[Math.floor(Math.random() * CONTEXT_QUESTIONS.length)];
+      const unitPool = getActiveUnitPool(CONTEXT_QUESTIONS);
+      const pool = unitPool.length ? unitPool : CONTEXT_QUESTIONS;
+      const q = pool[Math.floor(Math.random() * pool.length)];
       const cleanText = t => diff === 'easy' ? t : t.replace(/\s*\([^)]*\)/g, '');
       const shuffledOpts = shuffle(q.options.map(o => ({ ...o, text: cleanText(o.text) })));
       const ansNum = String(shuffledOpts.findIndex(o => o.isAns) + 1);
@@ -1414,7 +1596,9 @@
     }
 
     function genOrderQuestion(diff) {
-      const q = ORDER_QUESTIONS[Math.floor(Math.random() * ORDER_QUESTIONS.length)];
+      const unitPool = getActiveUnitPool(ORDER_QUESTIONS);
+      const pool = unitPool.length ? unitPool : ORDER_QUESTIONS;
+      const q = pool[Math.floor(Math.random() * pool.length)];
       return {
         type: 'order',
         tag: diff === 'easy' ? '한문 풀이 순서 · 학습지 본문' : '한문 풀이 순서',
@@ -1433,12 +1617,29 @@
       };
     }
 
+    function getAvailableAllTypesForSelectedUnits() {
+      if (!selectedUnits.length) {
+        return ['reading', 'hanja_from_clue', 'homophone', 'similar_hanja', 'char_struct', 'word_struct', 'idiom_meaning', 'situation', 'context_grammar', 'order'];
+      }
+      const list = ['reading', 'hanja_from_clue'];
+      if (getActiveUnitPool(HOMOPHONE_GROUPS, g => g.chars.map(ch => ch.u)).length) list.push('homophone');
+      if (getActiveUnitPool(SIMILAR_HANJA_GROUPS, g => g.units).length) list.push('similar_hanja');
+      if (selectedUnits.includes('01')) list.push('char_struct');
+      if (getActiveUnitPool(WORD_STRUCT_ITEMS).length) list.push('word_struct');
+      if (getActiveUnitPool(IDIOMS_DB).length) { list.push('idiom_meaning'); list.push('situation'); }
+      if (getActiveUnitPool(CONTEXT_QUESTIONS).length) list.push('context_grammar');
+      if (getActiveUnitPool(ORDER_QUESTIONS).length) list.push('order');
+      return list;
+    }
+
     function generateSingleQuestion(typeFilter, diff, recentSigs = new Set()) {
       const generators = {
         reading: genReadingQuestion,
         reading_sound: (d) => genReadingQuestion(d, 'sound'),
         reading_both: (d) => genReadingQuestion(d, 'both'),
+        hanja_from_clue: genHanjaFromClueQuestion,
         homophone: genHomophoneQuestion,
+        similar_hanja: genSimilarHanjaQuestion,
         char_struct: genCharStructQuestion,
         word_struct: genWordStructQuestion,
         idiom_meaning: genIdiomMeaningQuestion,
@@ -1446,7 +1647,7 @@
         context_grammar: genContextGrammarQuestion,
         order: genOrderQuestion
       };
-      const keys = ['reading', 'homophone', 'char_struct', 'word_struct', 'idiom_meaning', 'situation', 'context_grammar', 'order'];
+      const keys = getAvailableAllTypesForSelectedUnits();
       let candidate = null;
       for (let tries = 0; tries < 15; tries++) {
         const k = typeFilter === 'all' ? keys[Math.floor(Math.random() * keys.length)] : typeFilter;
@@ -1473,7 +1674,7 @@
     }
 
     // =========================================================================
-    // 3. 상태 관리 및 UI 렌더링
+    // 3. 상태 관리 및 오답/다시 맞춤 저장소
     // =========================================================================
     let quizState = {
       questions: [],
@@ -1485,24 +1686,56 @@
       userTextAnswer: '',
       userTextCorrect: false,
       isUnlimited: false,
+      isRetryMode: false,
       finishedEarly: false,
       recentSigs: new Set()
     };
 
     let wrongNotes = [];
+    let recoveredNotes = [];
     try {
-      const saved = localStorage.getItem('hanmun_wrong_notes_v1');
-      if (saved) wrongNotes = JSON.parse(saved);
+      const savedW = localStorage.getItem('hanmun_wrong_notes_v1');
+      if (savedW) wrongNotes = JSON.parse(savedW);
+      const savedR = localStorage.getItem('hanmun_recovered_notes_v1');
+      if (savedR) recoveredNotes = JSON.parse(savedR);
     } catch (e) { /* sandbox safe */ }
 
-    function saveWrongNotes() {
+    function saveAllNotes() {
       try {
         localStorage.setItem('hanmun_wrong_notes_v1', JSON.stringify(wrongNotes));
+        localStorage.setItem('hanmun_recovered_notes_v1', JSON.stringify(recoveredNotes));
       } catch (e) { /* sandbox safe */ }
       document.getElementById('wrong-badge').textContent = String(wrongNotes.length);
     }
 
-    function startQuiz(customQuestions = null) {
+    function getQuestionSig(q) {
+      return `${q.prompt}|${q.hero || ''}|${q.box || ''}|${(q.orderChars || []).join('')}`;
+    }
+
+    function recordWrongNote(q, chosenText, chosenReason) {
+      const sig = getQuestionSig(q);
+      // 만약 다시 맞춘 문제에 있었는데 또 틀렸으면 다시 틀린 문제로 이동
+      recoveredNotes = recoveredNotes.filter(r => r.sig !== sig);
+      const existing = wrongNotes.findIndex(w => w.sig === sig);
+      const entry = { sig, q, chosenText, chosenReason };
+      if (existing >= 0) wrongNotes[existing] = entry;
+      else wrongNotes.unshift(entry);
+      saveAllNotes();
+    }
+
+    function markQuestionRecovered(q) {
+      const sig = getQuestionSig(q);
+      const idx = wrongNotes.findIndex(w => w.sig === sig);
+      if (idx >= 0) {
+        const item = wrongNotes.splice(idx, 1)[0];
+        if (!recoveredNotes.some(r => r.sig === sig)) {
+          recoveredNotes.unshift(item);
+        }
+        saveAllNotes();
+      }
+    }
+
+    function startQuiz(customQuestions = null, isRetryMode = false) {
       const typeFilter = document.getElementById('quiz-type').value;
       const countVal = document.getElementById('quiz-count').value;
       const diff = document.getElementById('quiz-diff').value || 'normal';
@@ -1531,24 +1764,12 @@
         userTextAnswer: '',
         userTextCorrect: false,
         isUnlimited,
+        isRetryMode,
         finishedEarly: false,
         recentSigs
       };
       document.getElementById('btn-finish-unlimited').style.display = isUnlimited ? 'inline-block' : 'none';
       renderQuizQuestion();
-    }
-
-    function recordWrongNote(q, chosenText, chosenReason) {
-      const sig = `${q.prompt}|${q.hero || ''}|${q.box || ''}`;
-      if (!wrongNotes.some(w => w.sig === sig)) {
-        wrongNotes.unshift({
-          sig,
-          q,
-          chosenText,
-          chosenReason
-        });
-        saveWrongNotes();
-      }
     }
 
     function buildQuestionContextPrompt(q) {
@@ -1591,7 +1812,7 @@
           <div style="text-align:center; padding: 16px 8px;">
             <h2 style="margin:0 0 8px; color:var(--primary);">퀴즈 완료!</h2>
             <p style="font-size:1.35rem; font-weight:800; margin:6px 0;">점수: ${quizState.score} / ${solved} (${pct}%)</p>
-            <p style="color:var(--muted); margin-bottom:18px;">틀린 문제는 자동으로 <strong>오답 노트</strong>에 저장되었습니다.</p>
+            <p style="color:var(--muted); margin-bottom:18px;">틀리거나 건너뛴 문제는 <strong>오답 노트</strong>에 저장되고, 다시 맞춘 문제는 <strong>다시 맞춘 문제</strong> 칸으로 이동합니다.</p>
             <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
               <button type="button" class="btn btn-primary" id="btn-restart-new">새 문제 세트로 다시 풀기</button>
               <button type="button" class="btn btn-accent" id="btn-go-wrong">오답 노트 확인하기 (${wrongNotes.length})</button>
@@ -1609,7 +1830,7 @@
         document.getElementById('quiz-score-text').textContent = `현재 정답: ${quizState.score} / ${quizState.answeredCount}`;
         document.getElementById('quiz-progress-bar').style.width = '100%';
       } else {
-        document.getElementById('quiz-progress-text').textContent = `문제 ${quizState.idx + 1} / ${total}`;
+        document.getElementById('quiz-progress-text').textContent = `${quizState.isRetryMode ? '[오답 복습] ' : ''}문제 ${quizState.idx + 1} / ${total}`;
         document.getElementById('quiz-score-text').textContent = `현재 정답: ${quizState.score}개`;
         document.getElementById('quiz-progress-bar').style.width = `${Math.round((quizState.idx / total) * 100)}%`;
       }
@@ -1753,6 +1974,7 @@
             const chosen = q.options[sel];
             if (chosen.isAns) {
               quizState.score += 1;
+              markQuestionRecovered(q);
             } else {
               recordWrongNote(q, chosen.text, chosen.reason);
             }
@@ -1778,6 +2000,7 @@
           quizState.userTextCorrect = isOk;
           if (isOk) {
             quizState.score += 1;
+            markQuestionRecovered(q);
           } else {
             recordWrongNote(q, `직접 입력: ${raw}`, `정답은 '${(q.directAnswers && q.directAnswers[0]) || correctOpt.text}'입니다.`);
           }
@@ -1933,7 +2156,7 @@
             <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="성어/어휘 '${x.w}(${x.r})'의 겉뜻(${x.surf}), 속뜻, 유래, 시험 출제 포인트를 쉽게 설명해 주세요.">✨ AI 질문</button>
           </div>
         `).join('') || '<p>검색 결과가 없습니다.</p>';
-      } else {
+      } else if (mode === 'homophones') {
         const items = HOMOPHONE_GROUPS.filter(g =>
           !q || g.r.includes(q) || g.chars.some(ch => ch.c.includes(q) || ch.m.includes(q))
         );
@@ -1949,6 +2172,25 @@
             <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="음이 '${g.r}'로 같은 한자들(${g.chars.map(c => `${c.c}:${c.m}`).join(', ')})을 헷갈리지 않고 구분해서 외우는 법을 알려주세요.">✨ AI 질문</button>
           </div>
         `).join('');
+      } else {
+        const items = SIMILAR_HANJA_GROUPS.filter(g =>
+          (unit === 'all' || g.units.includes(unit)) &&
+          (!q || g.title.includes(q) || g.point.includes(q) || g.chars.some(ch => ch.c.includes(q) || ch.m.includes(q) || ch.r.includes(q)))
+        );
+        countEl.textContent = `총 ${items.length}개 비슷한 한자 그룹`;
+        listEl.innerHTML = items.map(g => `
+          <div class="dict-card">
+            <div>
+              <span class="unit-chip">${g.units.join('·')}단원</span>
+              <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">${g.title}</div>
+              <div style="margin-bottom:6px;">
+                ${g.chars.map(ch => `<div style="margin-bottom:3px;"><span class="hanja" style="font-size:1.15rem; color:var(--primary);">${ch.c}</span> — ${ch.m} ${ch.r}</div>`).join('')}
+              </div>
+              <div class="sub">${g.point}</div>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="${g.title} 한자들을 시험에서 헷갈리지 않고 구분하는 핵심 포인트를 쉽게 알려주세요.">✨ AI 질문</button>
+          </div>
+        `).join('') || '<p>검색 결과가 없습니다.</p>';
       }
 
       listEl.querySelectorAll('.dict-ai-btn').forEach(btn => {
@@ -1957,25 +2199,68 @@
     }
 
     // =========================================================================
-    // 6. 오답 노트 렌더링 & 탭 전환
+    // 6. 오답 노트 & 다시 맞춘 문제 렌더링
     // =========================================================================
     function renderWrongNotes() {
-      const box = document.getElementById('wrong-list');
+      document.getElementById('wrong-count-num').textContent = String(wrongNotes.length);
+      document.getElementById('recovered-count-num').textContent = String(recoveredNotes.length);
+
+      const wrongBox = document.getElementById('wrong-list');
       if (wrongNotes.length === 0) {
-        box.innerHTML = '<p style="color:var(--muted); padding: 14px 0;">아직 틀린 문제가 없습니다. 퀴즈를 풀다 틀리면 여기에 오답과 이유가 자동으로 저장됩니다.</p>';
-        return;
+        wrongBox.innerHTML = '<p style="color:var(--muted); padding: 10px 0;">아직 틀리거나 건너뛴 문제가 없습니다.</p>';
+      } else {
+        wrongBox.innerHTML = wrongNotes.map((item, idx) => {
+          const correctOpt = item.q.options.find(o => o.isAns);
+          return `
+            <div class="card" style="margin-bottom:12px; background:var(--surface);">
+              <div class="wrong-card-head">
+                <div style="font-size:0.82rem; color:var(--primary); font-weight:700;">#${idx + 1} · ${item.q.tag}</div>
+                <button type="button" class="btn btn-danger-outline btn-sm btn-del-wrong" data-idx="${idx}">비우기 ✕</button>
+              </div>
+              <div style="font-weight:700; margin:4px 0;">${item.q.prompt} ${item.q.hero ? `<span class="hanja">(${item.q.hero})</span>` : ''}</div>
+              <div class="why-wrong"><strong>내 기록(${item.chosenText}):</strong> ${item.chosenReason}</div>
+              <div class="why-right"><strong>정답(${correctOpt.text}):</strong> ${item.q.exp}</div>
+            </div>
+          `;
+        }).join('');
       }
-      box.innerHTML = wrongNotes.map((item, idx) => {
-        const correctOpt = item.q.options.find(o => o.isAns);
-        return `
-          <div class="card" style="margin-bottom:12px; background:var(--surface);">
-            <div style="font-size:0.82rem; color:var(--primary); font-weight:700;">#${idx + 1} · ${item.q.tag}</div>
-            <div style="font-weight:700; margin:4px 0;">${item.q.prompt} ${item.q.hero ? `<span class="hanja">(${item.q.hero})</span>` : ''}</div>
-            <div class="why-wrong"><strong>내가 고른 오답(${item.chosenText}):</strong> ${item.chosenReason}</div>
-            <div class="why-right"><strong>정답(${correctOpt.text}):</strong> ${item.q.exp}</div>
-          </div>
-        `;
-      }).join('');
+
+      const recBox = document.getElementById('recovered-list');
+      if (recoveredNotes.length === 0) {
+        recBox.innerHTML = '<p style="color:var(--muted); padding: 10px 0;">오답 노트에서 다시 풀어 맞춘 문제가 여기에 자동으로 모입니다.</p>';
+      } else {
+        recBox.innerHTML = recoveredNotes.map((item, idx) => {
+          const correctOpt = item.q.options.find(o => o.isAns);
+          return `
+            <div class="card" style="margin-bottom:12px; background:#f0fdf4; border-color:#86efac;">
+              <div class="wrong-card-head">
+                <div style="font-size:0.82rem; color:var(--ok); font-weight:700;">✓ 다시 맞춤 #${idx + 1} · ${item.q.tag}</div>
+                <button type="button" class="btn btn-outline btn-sm btn-del-recovered" data-idx="${idx}">비우기 ✕</button>
+              </div>
+              <div style="font-weight:700; margin:4px 0;">${item.q.prompt} ${item.q.hero ? `<span class="hanja">(${item.q.hero})</span>` : ''}</div>
+              <div class="why-right"><strong>정답(${correctOpt.text}):</strong> ${item.q.exp}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      wrongBox.querySelectorAll('.btn-del-wrong').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-idx'), 10);
+          wrongNotes.splice(idx, 1);
+          saveAllNotes();
+          renderWrongNotes();
+        });
+      });
+
+      recBox.querySelectorAll('.btn-del-recovered').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = parseInt(btn.getAttribute('data-idx'), 10);
+          recoveredNotes.splice(idx, 1);
+          saveAllNotes();
+          renderWrongNotes();
+        });
+      });
     }
 
     function switchTab(name) {
@@ -1985,7 +2270,41 @@
     }
 
     // =========================================================================
-    // 7. AI 튜터 (화면 내 Gemini API 호출 + 키 없을 때 외부 Gemini 열기)
+    // 7. 단원 복수 선택 UI 로직 ('없음'과 개별 단원 상호 배타 처리)
+    // =========================================================================
+    function syncUnitFilterUI() {
+      const pills = document.querySelectorAll('#unit-filter-bar .unit-pill');
+      pills.forEach(p => {
+        const u = p.getAttribute('data-unit');
+        if (u === 'none') {
+          p.classList.toggle('active', selectedUnits.length === 0);
+        } else {
+          p.classList.toggle('active', selectedUnits.includes(u));
+        }
+      });
+    }
+
+    document.querySelectorAll('#unit-filter-bar .unit-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const u = pill.getAttribute('data-unit');
+        if (u === 'none') {
+          // 없음을 누르면 전부 해제(=전체 출제)
+          selectedUnits = [];
+        } else {
+          // 개별 단원 복수 선택 시 '없음'은 자동 해제
+          if (selectedUnits.includes(u)) {
+            selectedUnits = selectedUnits.filter(x => x !== u);
+          } else {
+            selectedUnits.push(u);
+          }
+        }
+        syncUnitFilterUI();
+        startQuiz();
+      });
+    });
+
+    // =========================================================================
+    // 8. AI 튜터 (화면 내 Gemini API 호출 + 키 없을 때 외부 Gemini 열기)
     // =========================================================================
     const AI_KEY_STORAGE = 'hanmun_gemini_api_key_v1';
     let aiApiKey = '';
@@ -2138,22 +2457,37 @@
     document.getElementById('dict-unit').addEventListener('change', renderDict);
     document.getElementById('dict-search').addEventListener('input', renderDict);
 
-    document.getElementById('btn-retry-wrong').addEventListener('click', () => {
+    document.getElementById('btn-retry-all-notes').addEventListener('click', () => {
+      const combined = [...wrongNotes, ...recoveredNotes];
+      if (combined.length === 0) return;
+      const qs = combined.map(w => ({ ...w.q, options: shuffle(w.q.options) }));
+      switchTab('quiz');
+      startQuiz(qs, true);
+    });
+
+    document.getElementById('btn-retry-wrong-only').addEventListener('click', () => {
       if (wrongNotes.length === 0) return;
       const qs = wrongNotes.map(w => ({ ...w.q, options: shuffle(w.q.options) }));
       switchTab('quiz');
-      startQuiz(qs);
+      startQuiz(qs, true);
     });
 
     document.getElementById('btn-clear-wrong').addEventListener('click', () => {
       wrongNotes = [];
-      saveWrongNotes();
+      saveAllNotes();
+      renderWrongNotes();
+    });
+
+    document.getElementById('btn-clear-recovered').addEventListener('click', () => {
+      recoveredNotes = [];
+      saveAllNotes();
       renderWrongNotes();
     });
 
     // 초기화
     updateAiKeyUi();
-    saveWrongNotes();
+    saveAllNotes();
+    syncUnitFilterUI();
     renderGrammar('g-char');
     renderDict();
     startQuiz();
