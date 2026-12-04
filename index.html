@@ -3528,16 +3528,25 @@
     const REPORT_LOGS_STORAGE = 'hanmun_bug_reports_v1';
     const LOCK_UNTIL_STORAGE = 'hanmun_profanity_lock_until_v1';
     const BAD_WORDS = [
-      '시발', '씨발', '씨팔', '시팔', 'ㅅㅂ', 'ㅆㅂ', 'ㅂㅅ', '병신', '븅신',
-      '지랄', 'ㅈㄹ', '미친', 'ㅁㅊ', '개새끼', '새끼', 'ㅅㄲ', '꺼져', 'ㄲㅈ',
-      '닥쳐', 'ㄷㅊ', '존나', 'ㅈㄴ', '졸라', '느금', 'ㄴㄱㅁ', '엄창', '애미',
-      '창녀', '걸레', '썅', '엿먹', '호로', '쌍년', '쌍놈', '개년', '개놈',
-      '뒤져', '뒈져', '죽어라', 'fuck', 'shit', 'bitch', 'asshole'
+      '시발', '씨발', '씨팔', '시팔', '씨바', '시바', '씨빨', '시빨', '씨뻘', '시뻘',
+      'ㅅㅂ', 'ㅆㅂ', 'ㅅㅍ', 'ㅆㅍ', '병신', '븅신', '빙신', 'ㅂㅅ', 'ㅃㅅ',
+      '지랄', 'ㅈㄹ', '찌랄', '미친', 'ㅁㅊ', '개새끼', '개새', '개색', '새끼', '새키', '세끼', 'ㅅㄲ', 'ㅆㄲ',
+      '꺼져', 'ㄲㅈ', '닥쳐', 'ㄷㅊ', '존나', 'ㅈㄴ', '졸라', '느금', 'ㄴㄱㅁ', '니애미', '니엄마', '엄창', '애미', '애비',
+      '창녀', '창년', '걸레', '썅', '쌍년', '쌍놈', '개년', '개놈', '개소리', '개같', '엿먹', '호로', '후레',
+      '뒤져', '뒈져', '죽어라', '보지', '자지', 'ㅂㅈ', 'ㅈㅈ', '섹스', '따먹', '등신', 'ㄷㅅ', '십새', '십할', '십팔', '18년', '18놈',
+      'fuck', 'fuk', 'fuq', 'fck', 'shit', 'bitch', 'asshole', 'bastard', 'dick', 'cock', 'pussy', 'cunt',
+      'whore', 'slut', 'retard', 'nigger', 'nigga', 'motherfucker', 'stfu', 'wtf', 'kys', 'suckmy', 'idiot', 'moron'
     ];
 
     function containsProfanity(text) {
-      const cleaned = String(text || '').toLowerCase().replace(/[\s\d.,!?~@#$%^&*()_+=\-]/g, '');
-      return BAD_WORDS.some(w => cleaned.includes(w));
+      const raw = String(text || '');
+      if (/[ㅗ凸🖕]/.test(raw)) return true;
+      const cleaned = raw
+        .toLowerCase()
+        .replace(/[\s.,!?~@#$%^&*()_+=\-\[\]{}|\\;:'"<>\/`]/g, '')
+        .replace(/0/g, 'o').replace(/1/g, 'i').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's');
+      const rawLowerNoSpace = raw.toLowerCase().replace(/\s+/g, '');
+      return BAD_WORDS.some(w => cleaned.includes(w) || rawLowerNoSpace.includes(w));
     }
 
     let lockIntervalId = null;
