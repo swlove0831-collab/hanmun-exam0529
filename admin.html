@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>운영자 전용 관리 페이지 — 한문 기말고사 준비</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --accent: #d97706;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --surface: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok: #15803d;
+      --err: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Noto Sans CJK KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, var(--primary) 100%);
+      color: #fff;
+      padding: 18px 20px;
+    }
+    .inner { max-width: 960px; margin: 0 auto; }
+    header h1 { margin: 0 0 4px; font-size: 1.3rem; }
+    header p { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+    main { max-width: 960px; margin: 20px auto 60px; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    input[type="text"], input[type="password"] {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      flex: 1;
+      min-width: 220px;
+    }
+    .btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: var(--primary); color: #fff; }
+    tr:nth-child(even) td { background: var(--surface); }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+      <div>
+        <h1>🔐 운영자 전용 페이지</h1>
+        <p>방문자 기록(Google Sheets 연동) 및 학습 현황 관리</p>
+      </div>
+      <a href="./index.html" class="btn btn-accent" style="text-decoration:none;">학습 사이트로 이동 ↗</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 로그인 잠금 화면 -->
+    <section id="login-card" class="card">
+      <h2 style="margin-top:0;">운영자 비밀번호 확인</h2>
+      <p style="color:var(--muted); font-size:0.9rem;">기본 비밀번호는 <code>hanmun2026</code> 입니다. 로그인 후 원하는 비밀번호로 변경할 수 있습니다.</p>
+      <div class="row">
+        <input type="password" id="admin-pw-input" placeholder="운영자 비밀번호 입력">
+        <button type="button" class="btn btn-primary" id="btn-admin-login">들어가기</button>
+      </div>
+      <p id="login-err" style="color:var(--err); font-size:0.86rem; margin-top:8px;"></p>
+    </section>
+
+    <!-- 운영자 대시보드 -->
+    <section id="admin-dashboard" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">1. 구글 시트(Google Apps Script) 연동 설정</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">다른 친구들이 폰이나 PC에서 접속한 이름과 시간을 확인하려면 아래 구글 시트 웹 앱 URL을 연결하세요.</p>
+        <div class="row">
+          <input type="text" id="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec">
+          <button type="button" class="btn btn-primary" id="btn-save-sheet">연동 URL 저장</button>
+          <button type="button" class="btn btn-accent" id="btn-refresh-sheet">시트에서 불러오기</button>
+        </div>
+        <p id="sheet-status" style="font-size:0.85rem; color:var(--muted); margin:8px 0 0;"></p>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h3 style="margin:0;">2. 방문자 목록 (<span id="visitor-total">0</span>명)</h3>
+          <button type="button" class="btn btn-outline" id="btn-clear-local-logs">이 기기 기록 비우기</button>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>이름(별명)</th><th>접속 시간</th><th>기기</th><th>출처</th></tr></thead>
+          <tbody id="visitor-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">3. 구글 시트 무료 연동 방법 (3단계)</h3>
+        <ol style="font-size:0.9rem; padding-left:20px; margin-bottom:12px;">
+          <li><a href="https://sheets.new" target="_blank" rel="noopener">새 구글 시트(sheets.new)</a>를 만들고, 상단 메뉴 <strong>확장 프로그램 → Apps Script</strong>를 엽니다.</li>
+          <li>아래 코드를 전부 복사해서 붙여넣고 저장한 뒤, 오른쪽 위 <strong>배포 → 새 배포 → 웹 앱</strong>을 선택합니다. (실행 주체: <strong>나</strong>, 액세스 권한: <strong>모든 사용자</strong>)</li>
+          <li>배포 완료 후 나오는 <strong>웹 앱 URL</strong>(`/exec`로 끝나는 주소)을 위 1번 칸에 붙여넣으면 됩니다! (모든 방문자가 시트에 기록되려면 <code>index.html</code>의 <code>DEFAULT_SHEET_WEBHOOK_URL</code>에도 같은 주소를 넣어 주세요.)</li>
+        </ol>
+        <div class="row" style="justify-content:flex-end; margin-bottom:6px;">
+          <button type="button" class="btn btn-outline" id="btn-copy-gas">Apps Script 코드 복사</button>
+        </div>
+        <pre id="gas-code">function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var data = JSON.parse(e.postData.contents);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["이름", "접속시간", "기기", "ISO"]);
+  }
+  sheet.appendRow([data.name, data.time, data.device, data.iso]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet() {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var rows = sheet.getDataRange().getValues();
+  var list = [];
+  for (var i = rows.length - 1; i >= 1; i--) {
+    list.push({ name: rows[i][0], time: rows[i][1], device: rows[i][2] });
+  }
+  return ContentService.createTextOutput(JSON.stringify(list))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0;">4. 운영자 비밀번호 변경</h3>
+        <div class="row">
+          <input type="password" id="new-pw-input" placeholder="새 비밀번호 입력">
+          <button type="button" class="btn btn-outline" id="btn-change-pw">비밀번호 변경</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PW_STORAGE = 'hanmun_admin_pw_v1';
+    const SHEET_URL_STORAGE = 'hanmun_sheet_webhook_url_v1';
+    const VISITOR_LOGS_STORAGE = 'hanmun_visitor_logs_v1';
+
+    function getAdminPw() {
+      try { return localStorage.getItem(PW_STORAGE) || 'hanmun2026'; } catch (e) { return 'hanmun2026'; }
+    }
+
+    function renderLocalVisitors(remoteList = []) {
+      let localList = [];
+      try { localList = JSON.parse(localStorage.getItem(VISITOR_LOGS_STORAGE) || '[]'); } catch (e) {}
+      const combined = [
+        ...remoteList.map(x => ({ ...x, src: '구글 시트' })),
+        ...localList.map(x => ({ ...x, src: '이 기기' }))
+      ];
+      document.getElementById('visitor-total').textContent = String(combined.length);
+      const tbody = document.getElementById('visitor-tbody');
+      if (combined.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">아직 기록된 방문자가 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = combined.map((v, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${v.name || '익명'}</strong></td>
+          <td>${v.time || '-'}</td>
+          <td>${v.device || '-'}</td>
+          <td>${v.src}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadFromSheet() {
+      const url = document.getElementById('sheet-url-input').value.trim();
+      const status = document.getElementById('sheet-status');
+      if (!url) { renderLocalVisitors([]); return; }
+      status.textContent = '구글 시트에서 방문자 기록을 불러오는 중...';
+      try {
+        const res = await fetch(url);
+        const list = await res.json();
+        status.textContent = `구글 시트에서 ${list.length}건의 기록을 불러왔습니다.`;
+        status.style.color = 'var(--ok)';
+        renderLocalVisitors(Array.isArray(list) ? list : []);
+      } catch (e) {
+        status.textContent = '시트 불러오기에 실패했습니다. Apps Script 배포 권한이 "모든 사용자"인지 확인해 주세요.';
+        status.style.color = 'var(--err)';
+        renderLocalVisitors([]);
+      }
+    }
+
+    function openDashboard() {
+      document.getElementById('login-card').classList.add('hidden');
+      document.getElementById('admin-dashboard').classList.remove('hidden');
+      let savedUrl = '';
+      try { savedUrl = localStorage.getItem(SHEET_URL_STORAGE) || ''; } catch (e) {}
+      document.getElementById('sheet-url-input').value = savedUrl;
+      loadFromSheet();
+    }
+
+    document.getElementById('btn-admin-login').addEventListener('click', () => {
+      const val = document.getElementById('admin-pw-input').value;
+      if (val === getAdminPw()) {
+        openDashboard();
+      } else {
+        document.getElementById('login-err').textContent = '비밀번호가 일치하지 않습니다.';
+      }
+    });
+    document.getElementById('admin-pw-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btn-admin-login').click();
+    });
+
+    document.getElementById('btn-save-sheet').addEventListener('click', () => {
+      const url = document.getElementById('sheet-url-input').value.trim();
+      try { localStorage.setItem(SHEET_URL_STORAGE, url); } catch (e) {}
+      document.getElementById('sheet-status').textContent = '연동 URL이 저장되었습니다.';
+      loadFromSheet();
+    });
+    document.getElementById('btn-refresh-sheet').addEventListener('click', loadFromSheet);
+
+    document.getElementById('btn-clear-local-logs').addEventListener('click', () => {
+      try { localStorage.removeItem(VISITOR_LOGS_STORAGE); } catch (e) {}
+      renderLocalVisitors([]);
+    });
+
+    document.getElementById('btn-copy-gas').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById('gas-code').textContent);
+        alert('Apps Script 코드가 복사되었습니다!');
+      } catch (e) {}
+    });
+
+    document.getElementById('btn-change-pw').addEventListener('click', () => {
+      const npw = document.getElementById('new-pw-input').value.trim();
+      if (!npw) return;
+      try { localStorage.setItem(PW_STORAGE, npw); } catch (e) {}
+      alert('운영자 비밀번호가 변경되었습니다.');
+      document.getElementById('new-pw-input').value = '';
+    });
+  </script>
+</body>
+</html>

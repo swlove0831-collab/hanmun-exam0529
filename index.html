@@ -6,7 +6,7 @@
   <title>한문 기말고사 준비</title>
   <meta property="og:type" content="website">
   <meta property="og:title" content="한문 기말고사 준비">
-  <meta property="og:description" content="단원별 맞춤 출제 · 무한 실전 퀴즈 · 주관식 직접 입력 · AI 튜터 질문 · 오답/다시 맞춤 노트">
+  <meta property="og:description" content="단원별 맞춤 출제 · 무한 실전 퀴즈 · 주관식 직접 입력 · 즐겨찾기 · AI 튜터 · 오답/다시 맞춤 노트">
   <meta property="og:image" content="https://swlove0831-collab.github.io/hanmun-final/thumbnail.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="한문 기말고사 준비">
@@ -48,9 +48,13 @@
       padding: 18px 20px 14px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.12);
     }
-    .header-inner {
-      max-width: 1040px;
-      margin: 0 auto;
+    .header-inner { max-width: 1040px; margin: 0 auto; }
+    .header-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     header h1 {
       margin: 0 0 4px;
@@ -58,10 +62,16 @@
       font-weight: 800;
       letter-spacing: -0.02em;
     }
-    header p {
-      margin: 0;
-      font-size: 0.88rem;
-      color: #cbd5e1;
+    header p { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+    .visitor-chip {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
     }
     nav.tabs {
       display: flex;
@@ -97,11 +107,7 @@
       border-radius: 999px;
       margin-left: 4px;
     }
-    main {
-      max-width: 1040px;
-      margin: 18px auto 84px;
-      padding: 0 16px;
-    }
+    main { max-width: 1040px; margin: 18px auto 88px; padding: 0 16px; }
     .panel { display: none; }
     .panel.active { display: block; }
     .card {
@@ -140,16 +146,8 @@
       cursor: pointer;
       transition: all 0.12s ease;
     }
-    .unit-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .unit-pill.none-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .unit-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .unit-pill.none-pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     select, input[type="text"], input[type="password"] {
       padding: 8px 12px;
       border: 1px solid var(--border);
@@ -173,20 +171,29 @@
     .btn-primary:hover { background: var(--primary-light); }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-accent:hover { background: #b45309; }
-    .btn-ok { background: var(--ok); color: #fff; }
-    .btn-outline {
-      background: #fff;
-      color: var(--primary);
-      border: 1px solid var(--primary);
-    }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
     .btn-outline:hover { background: var(--surface); }
-    .btn-danger-outline {
-      background: #fff;
-      color: var(--err);
-      border: 1px solid #fca5a5;
-    }
+    .btn-danger-outline { background: #fff; color: var(--err); border: 1px solid #fca5a5; }
     .btn-danger-outline:hover { background: var(--err-bg); }
     .btn-sm { padding: 6px 12px; font-size: 0.84rem; }
+    .star-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      color: #94a3b8;
+      line-height: 1.2;
+      transition: all 0.12s ease;
+    }
+    .star-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .star-btn.starred {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #b45309;
+      font-weight: 800;
+    }
     .progress-bar-wrap {
       width: 100%;
       height: 8px;
@@ -195,11 +202,7 @@
       overflow: hidden;
       margin: 10px 0 14px;
     }
-    .progress-bar {
-      height: 100%;
-      background: var(--primary);
-      transition: width 0.25s ease;
-    }
+    .progress-bar { height: 100%; background: var(--primary); transition: width 0.25s ease; }
     .q-meta {
       display: flex;
       justify-content: space-between;
@@ -217,11 +220,7 @@
       font-weight: 700;
       font-size: 0.8rem;
     }
-    .q-prompt {
-      font-size: 1.12rem;
-      font-weight: 700;
-      margin: 12px 0;
-    }
+    .q-prompt { font-size: 1.12rem; font-weight: 700; margin: 12px 0; }
     .q-box {
       background: var(--surface);
       border-left: 4px solid var(--primary);
@@ -239,11 +238,7 @@
       margin: 10px 0 14px;
       letter-spacing: 0.08em;
     }
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
     .opt-btn {
       text-align: left;
       padding: 12px 15px;
@@ -258,37 +253,12 @@
       align-items: flex-start;
       gap: 10px;
     }
-    .opt-btn:hover:not(:disabled) {
-      border-color: var(--primary);
-      background: #f8fafc;
-    }
-    .opt-btn.correct {
-      border-color: var(--ok);
-      background: var(--ok-bg);
-      color: #14532d;
-      font-weight: 700;
-    }
-    .opt-btn.wrong {
-      border-color: var(--err);
-      background: var(--err-bg);
-      color: #7f1d1d;
-    }
-    .opt-num {
-      font-weight: 800;
-      color: var(--primary);
-      min-width: 22px;
-    }
-    .direct-input-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .direct-input-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: #7f1d1d; }
+    .opt-num { font-weight: 800; color: var(--primary); min-width: 22px; }
+    .direct-input-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+    .direct-input-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .direct-input-row input[type="text"] {
       flex: 1;
       min-width: 220px;
@@ -302,10 +272,7 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.12);
     }
-    .direct-hint {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
+    .direct-hint { font-size: 0.85rem; color: var(--muted); }
     .feedback-box {
       margin-top: 16px;
       padding: 14px 16px;
@@ -314,11 +281,7 @@
     }
     .feedback-box.ok { background: #f0fdf4; border-color: #86efac; }
     .feedback-box.err { background: #fef2f2; border-color: #fca5a5; }
-    .feedback-title {
-      font-weight: 800;
-      font-size: 1rem;
-      margin-bottom: 6px;
-    }
+    .feedback-title { font-weight: 800; font-size: 1rem; margin-bottom: 6px; }
     .why-wrong {
       background: #fff;
       border-left: 3px solid var(--err);
@@ -335,12 +298,7 @@
       border-radius: 0 6px 6px 0;
       font-size: 0.92rem;
     }
-    .grammar-nav {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .grammar-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .sub-pill {
       padding: 6px 12px;
       border-radius: 999px;
@@ -351,34 +309,17 @@
       cursor: pointer;
       color: var(--muted);
     }
-    .sub-pill.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    table.g-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 10px 0 14px;
-      font-size: 0.92rem;
-    }
+    .sub-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    table.g-table { width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 0.92rem; }
     table.g-table th, table.g-table td {
       border: 1px solid var(--border);
       padding: 8px 10px;
       text-align: left;
       vertical-align: top;
     }
-    table.g-table th {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-    }
+    table.g-table th { background: var(--primary); color: #fff; font-weight: 700; }
     table.g-table tr:nth-child(even) td { background: var(--surface); }
-    .dict-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px;
-    }
+    .dict-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
     .dict-card {
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -388,15 +329,15 @@
       flex-direction: column;
       justify-content: space-between;
     }
-    .dict-card .big {
-      font-size: 1.55rem;
-      color: var(--primary);
+    .dict-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
       margin-bottom: 4px;
     }
-    .dict-card .sub {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
+    .dict-card .big { font-size: 1.55rem; color: var(--primary); margin-bottom: 4px; }
+    .dict-card .sub { font-size: 0.86rem; color: var(--muted); }
     .unit-chip {
       display: inline-block;
       font-size: 0.75rem;
@@ -405,15 +346,8 @@
       padding: 2px 7px;
       border-radius: 6px;
       font-weight: 700;
-      margin-bottom: 5px;
     }
-    .order-chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      justify-content: center;
-      margin: 10px 0;
-    }
+    .order-chip-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0; }
     .order-cell {
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -424,7 +358,6 @@
     }
     .order-cell .ch { font-size: 1.3rem; display: block; }
     .order-cell .ix { font-size: 0.78rem; color: var(--primary); font-weight: 800; }
-
     .wrong-section-head {
       display: flex;
       justify-content: space-between;
@@ -435,15 +368,9 @@
       padding-bottom: 6px;
       border-bottom: 2px solid var(--border);
     }
-    .wrong-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
+    .wrong-card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
 
-    /* AI 튜터 플로팅 버튼 & 모달 */
+    /* 플로팅 AI & 모달 */
     .ai-fab {
       position: fixed;
       right: 18px;
@@ -462,18 +389,17 @@
       align-items: center;
       gap: 6px;
     }
-    .ai-fab:hover { transform: translateY(-2px); }
-    .ai-modal-backdrop {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.52);
+      background: rgba(15, 23, 42, 0.56);
       z-index: 1000;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
     }
-    .ai-modal-backdrop.open { display: flex; }
+    .modal-backdrop.open { display: flex; }
     .ai-modal {
       width: 100%;
       max-width: 560px;
@@ -503,24 +429,9 @@
       font-size: 0.9rem;
       cursor: pointer;
     }
-    .ai-key-bar {
-      background: var(--surface);
-      padding: 10px 16px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.84rem;
-    }
-    .ai-key-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 6px;
-      flex-wrap: wrap;
-    }
-    .ai-key-row input {
-      flex: 1;
-      min-width: 160px;
-      padding: 6px 10px;
-      font-size: 0.85rem;
-    }
+    .ai-key-bar { background: var(--surface); padding: 10px 16px; border-bottom: 1px solid var(--border); font-size: 0.84rem; }
+    .ai-key-row { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .ai-key-row input { flex: 1; min-width: 160px; padding: 6px 10px; font-size: 0.85rem; }
     .ai-chat-body {
       flex: 1;
       overflow-y: auto;
@@ -531,46 +442,67 @@
       background: #f8fafc;
       min-height: 220px;
     }
-    .ai-msg {
-      padding: 10px 13px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      line-height: 1.5;
-      white-space: pre-wrap;
-      max-width: 90%;
-    }
-    .ai-msg.user {
-      align-self: flex-end;
-      background: var(--primary);
-      color: #fff;
-    }
-    .ai-msg.bot {
-      align-self: flex-start;
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-    .ai-modal-footer {
-      padding: 12px 16px;
-      border-top: 1px solid var(--border);
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .ai-input-row {
-      display: flex;
-      gap: 8px;
-    }
+    .ai-msg { padding: 10px 13px; border-radius: 12px; font-size: 0.92rem; line-height: 1.5; white-space: pre-wrap; max-width: 90%; }
+    .ai-msg.user { align-self: flex-end; background: var(--primary); color: #fff; }
+    .ai-msg.bot { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .ai-modal-footer { padding: 12px 16px; border-top: 1px solid var(--border); background: #fff; display: flex; flex-direction: column; gap: 8px; }
+    .ai-input-row { display: flex; gap: 8px; }
     .ai-input-row input { flex: 1; }
-    .ai-fallback-row {
+    .ai-fallback-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; color: var(--muted); }
+
+
+    /* 실전 시험지 스타일 */
+    .exam-paper {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .exam-header-box {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .exam-q-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      background: #fff;
+    }
+    .exam-q-item.graded-ok { border-color: #86efac; background: #f0fdf4; }
+    .exam-q-item.graded-err { border-color: #fca5a5; background: #fef2f2; }
+    .exam-q-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.8rem;
-      color: var(--muted);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .exam-q-num { font-size: 1.05rem; font-weight: 800; color: var(--primary); }
+    .diff-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .diff-easy { background: #dcfce7; color: #166534; }
+    .diff-normal { background: #e0f2fe; color: #075985; }
+    .diff-hard { background: #fef3c7; color: #92400e; }
+    .exam-score-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #0f2744 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      text-align: center;
     }
 
     @media (max-width: 600px) {
@@ -583,12 +515,19 @@
 <body>
   <header>
     <div class="header-inner">
-      <h1>미래엔 고등학교 한문 마스터 (학습지 18쪽 100% 연동)</h1>
-      <p>첨부된 학습지(01·02·04·06·08·10단원)에 나온 한자·성어·문장만 사용한 무한 변형 퀴즈 &amp; 문법 총정리</p>
+      <div class="header-top-row">
+        <div>
+          <h1>미래엔 고등학교 한문 마스터 (학습지 18쪽 100% 연동)</h1>
+          <p>01·02·04·06·08·10단원 한자·성어·속담·어휘력 무한 변형 퀴즈 &amp; 문법 총정리</p>
+        </div>
+        <button type="button" class="visitor-chip" id="btn-change-name">방문자: 이름 입력</button>
+      </div>
       <nav class="tabs" role="tablist">
         <button type="button" class="tab-btn active" data-tab="quiz">무한 실전 퀴즈</button>
+        <button type="button" class="tab-btn" data-tab="exam">실전 시험지 (100점)</button>
         <button type="button" class="tab-btn" data-tab="grammar">문법·핵심 총정리</button>
         <button type="button" class="tab-btn" data-tab="dict">한자·성어 사전</button>
+        <button type="button" class="tab-btn" data-tab="fav">즐겨찾기 <span class="badge-count" id="fav-badge">0</span></button>
         <button type="button" class="tab-btn" data-tab="wrong">오답 노트 <span class="badge-count" id="wrong-badge">0</span></button>
       </nav>
     </div>
@@ -616,15 +555,20 @@
             <option value="reading">한자 독음·뜻 혼합</option>
             <option value="reading_sound">한자 음만 맞히기</option>
             <option value="reading_both">한자 음·뜻 둘 다 맞히기</option>
+            <option value="hanja_from_sound">음만 보고 한자 맞히기</option>
             <option value="hanja_from_clue">음·뜻 보고 한자 맞히기</option>
+            <option value="same_sound_or_meaning">음이나 뜻이 같은 한자 찾기</option>
             <option value="homophone">음이 같은 한자 모음</option>
             <option value="similar_hanja">비슷한 한자 모음</option>
             <option value="char_struct">한자의 짜임 (상형·지사·회의·형성)</option>
             <option value="word_struct">단어의 짜임 (주술·수식·병렬·술목·술보)</option>
             <option value="idiom_meaning">성어·속담 겉뜻·속뜻·유래</option>
+            <option value="idiom_proverb">고사성어 ↔ 같은 뜻 속담 연결</option>
+            <option value="idiom_person">고사성어 유래 인물 ↔ 성어 맞히기</option>
+            <option value="hanja_situation">한자 다의어 &amp; 상황별 적절한 쓰임</option>
             <option value="situation">상황별 성어 &amp; 빈칸 추론</option>
             <option value="context_grammar">문맥상 한자 뜻·문법 (之·者·不·相·長)</option>
-            <option value="order">한문 문장 풀이 순서</option>
+            <option value="order">문장 &amp; 사자성어 풀이 순서</option>
           </select>
           <label for="quiz-diff"><strong>난이도:</strong></label>
           <select id="quiz-diff">
@@ -656,6 +600,28 @@
       </div>
 
       <div class="card" id="quiz-stage"></div>
+    </section>
+
+
+    <!-- 1-2. 실전 시험지 (100점 만점) -->
+    <section id="tab-exam" class="panel">
+      <div class="card">
+        <div class="controls-row" style="justify-content:space-between;">
+          <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+            <label for="exam-count"><strong>시험지 문항 수:</strong></label>
+            <select id="exam-count">
+              <option value="10" selected>10문제 (100점 만점)</option>
+              <option value="20">20문제 (100점 만점)</option>
+            </select>
+            <span style="font-size:0.86rem; color:var(--muted);">※ 쉬움(30%)·보통(40%)·어려운 응용(30%) 자동 혼합 출제</span>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+            <span id="exam-timer" style="font-weight:700; color:var(--primary); font-size:0.92rem;">경과 시간: 00:00</span>
+            <button type="button" class="btn btn-primary" id="btn-new-exam">새 시험지 생성</button>
+          </div>
+        </div>
+      </div>
+      <div id="exam-paper-wrap"></div>
     </section>
 
     <!-- 2. 문법·핵심 총정리 -->
@@ -691,14 +657,32 @@
             <option value="08">08. 저마다의 가치</option>
             <option value="10">10. 비유로 말하기</option>
           </select>
-          <input type="text" id="dict-search" placeholder="한자, 음, 뜻, 속뜻 검색 (예: 龜, 귀감, 배, 나무)...">
+          <input type="text" id="dict-search" placeholder="한자, 음, 뜻, 속뜻 검색 (예: 龜, 귀감, 배, 이심전심)...">
         </div>
         <div id="dict-count" style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;"></div>
         <div class="dict-grid" id="dict-list"></div>
       </div>
     </section>
 
-    <!-- 4. 오답 노트 -->
+    <!-- 4. 즐겨찾기 -->
+    <section id="tab-fav" class="panel">
+      <div class="card">
+        <div class="controls-row" style="justify-content: space-between;">
+          <div>
+            <strong>즐겨찾기 한자·성어</strong>
+            <span style="font-size:0.88rem; color:var(--muted); margin-left:8px;">별표(★)를 눌러 저장한 한자와 성어를 모아보고, 즐겨찾기 문제만 따로 풀 수 있어요.</span>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" id="btn-quiz-fav">★ 즐겨찾기 문제만 풀기</button>
+            <button type="button" class="btn btn-danger-outline" id="btn-clear-fav">즐겨찾기 전체 비우기</button>
+          </div>
+        </div>
+        <div id="fav-count" style="font-size:0.86rem; color:var(--muted); margin-bottom:10px;"></div>
+        <div class="dict-grid" id="fav-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. 오답 노트 -->
     <section id="tab-wrong" class="panel">
       <div class="card">
         <div class="controls-row" style="justify-content: space-between;">
@@ -727,11 +711,25 @@
     </section>
   </main>
 
+  <!-- 방문자 이름 입력 모달 -->
+  <div class="modal-backdrop" id="visitor-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="ai-modal" style="max-width:420px;">
+      <div class="ai-modal-header">
+        <h3>환영합니다! 이름을 입력해 주세요</h3>
+      </div>
+      <div style="padding:18px 20px;">
+        <p style="margin:0 0 12px; font-size:0.93rem; color:var(--muted);">학습 시작 전 이름(또는 별명)을 입력하면 방문 기록이 남고 바로 문제를 풀 수 있어요.</p>
+        <input type="text" id="visitor-name-input" placeholder="이름 또는 별명 입력 (예: 홍길동)" style="width:100%; margin-bottom:12px;">
+        <button type="button" class="btn btn-primary" id="btn-save-visitor" style="width:100%;">학습 시작하기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 플로팅 AI 튜터 버튼 -->
   <button type="button" class="ai-fab" id="btn-open-ai">✨ AI에게 질문하기</button>
 
   <!-- AI 튜터 모달 -->
-  <div class="ai-modal-backdrop" id="ai-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
+  <div class="modal-backdrop" id="ai-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ai-modal-title">
     <div class="ai-modal">
       <div class="ai-modal-header">
         <h3 id="ai-modal-title">✨ 한문 AI 튜터 (모르는 내용 바로 질문)</h3>
@@ -766,7 +764,47 @@
 
   <script>
     // =========================================================================
-    // 1. 18장 학습지 100% 기반 데이터베이스 (외부 한자 절대 없음)
+    // 0. 구글 시트(Apps Script) 연동 URL 설정 (운영자 페이지에서 설정한 값 또는 기본값)
+    // =========================================================================
+    const DEFAULT_SHEET_WEBHOOK_URL = '';
+    const SHEET_URL_STORAGE = 'hanmun_sheet_webhook_url_v1';
+    const VISITOR_NAME_STORAGE = 'hanmun_visitor_name_v1';
+    const VISITOR_LOGS_STORAGE = 'hanmun_visitor_logs_v1';
+
+    function getSheetWebhookUrl() {
+      try {
+        return localStorage.getItem(SHEET_URL_STORAGE) || DEFAULT_SHEET_WEBHOOK_URL;
+      } catch (e) { return DEFAULT_SHEET_WEBHOOK_URL; }
+    }
+
+    function sendVisitLog(name) {
+      const entry = {
+        name: name || '익명',
+        time: new Date().toLocaleString('ko-KR'),
+        iso: new Date().toISOString(),
+        device: /Mobile|Android|iPhone|iPad/i.test(navigator.userAgent) ? '모바일' : 'PC'
+      };
+      try {
+        const prev = JSON.parse(localStorage.getItem(VISITOR_LOGS_STORAGE) || '[]');
+        prev.unshift(entry);
+        localStorage.setItem(VISITOR_LOGS_STORAGE, JSON.stringify(prev.slice(0, 200)));
+      } catch (e) {}
+
+      const webhook = getSheetWebhookUrl();
+      if (webhook) {
+        try {
+          fetch(webhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(entry)
+          }).catch(() => {});
+        } catch (e) {}
+      }
+    }
+
+    // =========================================================================
+    // 1. 18장 학습지 + 10단원 어휘력 키우기(이미지) 100% 기반 데이터베이스
     // =========================================================================
     const HANJA_DB = [
       // 01단원
@@ -859,7 +897,7 @@
       { c: '添', r: '첨', m: '더하다', u: '04' },
       { c: '足', r: '족', m: '발', u: '04' },
       { c: '群', r: '군', m: '무리', u: '04' },
-      { c: '雞', r: '계', m: '닭', u: '04' },
+      { c: '鷄', r: '계', m: '닭', u: '04' },
       { c: '鶴', r: '학', m: '학', u: '04' },
       { c: '樓', r: '루', m: '다락', u: '04' },
       { c: '專', r: '전', m: '오로지', u: '04' },
@@ -942,7 +980,7 @@
       { c: '者', r: '자', m: '~하는 것(사람)', u: '08' },
       { c: '生', r: '생', m: '나다(낳다/살다)', u: '08' },
       { c: '祿', r: '록', m: '복', u: '08' },
-      { c: '長', r: '장', m: '기르다(자라다)', u: '08' },
+      { c: '長', r: '장', m: '기르다(자라다/길다/우두머리)', u: '08' },
       { c: '草', r: '초', m: '풀', u: '08' },
       { c: '太', r: '태', m: '크다', u: '08' },
       { c: '讓', r: '양', m: '사양하다', u: '08' },
@@ -985,7 +1023,7 @@
       { c: '稿', r: '고', m: '초고', u: '08' },
       { c: '創', r: '창', m: '비롯하다', u: '08' },
       { c: '期', r: '기', m: '기약하다', u: '08' },
-      // 10단원
+      // 10단원 (본문 + 어휘력 키우기)
       { c: '楚', r: '초', m: '나라이름', u: '10' },
       { c: '有', r: '유', m: '있다', u: '10' },
       { c: '涉', r: '섭', m: '건너다', u: '10' },
@@ -1023,26 +1061,55 @@
       { c: '往', r: '왕', m: '가다', u: '10' },
       { c: '視', r: '시', m: '보다', u: '10' },
       { c: '則', r: '즉', m: '곧', u: '10' },
-      { c: '槁', r: '고', m: '마르다', u: '10' }
+      { c: '槁', r: '고', m: '마르다', u: '10' },
+      { c: '延', r: '연', m: '늘이다(끌다)', u: '10' },
+      { c: '短', r: '단', m: '짧다', u: '10' },
+      { c: '校', r: '교', m: '학교', u: '10' },
+      { c: '班', r: '반', m: '나누다(반)', u: '10' },
+      { c: '情', r: '정', m: '뜻(감정)', u: '10' },
+      { c: '緖', r: '서', m: '실마리', u: '10' },
+      { c: '象', r: '상', m: '모양(코끼리)', u: '10' },
+      { c: '徵', r: '징', m: '징조(부르다)', u: '10' },
+      { c: '倒', r: '도', m: '넘어지다(거꾸로)', u: '10' },
+      { c: '置', r: '치', m: '두다', u: '10' },
+      { c: '詠', r: '영', m: '읊다', u: '10' },
+      { c: '歎', r: '탄', m: '탄식하다(감탄하다)', u: '10' },
+      { c: '漸', r: '점', m: '점점', u: '10' },
+      { c: '層', r: '층', m: '층', u: '10' },
+      { c: '以', r: '이', m: '써', u: '10' },
+      { c: '傳', r: '전', m: '전하다', u: '10' }
     ];
 
     const IDIOMS_DB = [
-      { w: '登龍門', r: '등용문', u: '04', surf: '용문에 오름', inner: '어려운 관문을 통과하여 크게 출세함 (유래: 후한서 이응전)', sit: '힘든 시험이나 관문을 통과해 크게 성공하고 출세하는 상황' },
-      { w: '守株待兔', r: '수주대토', u: '04', surf: '그루터기를 지키며 토끼를 기다림', inner: '한 번의 우연한 성공에 집착해 같은 방식만 고집하며 발전하지 못하는 어리석은 태도 (유래: 한비자 오두편)', sit: '시대가 변했는데도 옛날의 우연한 성공 방식만 고집하며 요행을 바라는 상황' },
-      { w: '塞翁之馬', r: '새옹지마', u: '04', surf: '변방 늙은이의 말', inner: '인생의 길흉화복은 변화가 많아 예측하기 어려움 (유래: 회남자 인간훈)', sit: '나쁜 일이 생겼다가 오히려 좋은 결과로 이어지거나, 복과 화가 돌고 도는 상황' },
-      { w: '愚公移山', r: '우공이산', u: '04', surf: '우공이 산을 옮김', inner: '어떤 일이든 끊임없이 노력하면 반드시 이루어짐 (유래: 열자 탕문편)', sit: '불가능해 보이는 목표라도 포기하지 않고 꾸준히 노력해 마침내 이루어 내는 상황' },
-      { w: '畫蛇添足', r: '화사첨족', u: '04', surf: '뱀 그림에 발을 더하다', inner: '쓸데없는 것을 덧붙여 도리어 일을 그르치게 됨 (유래: 전국책)', sit: '이미 잘 끝난 일에 불필요한 것을 덧붙이다가 오히려 망쳐 버린 상황' },
-      { w: '群雞一鶴', r: '군계일학', u: '04', surf: '닭의 무리 가운데 한 마리의 학', inner: '많은 사람 가운데서 뛰어난 인물 (유래: 진서 혜소전)', sit: '평범한 여러 사람 속에서 실력이나 품격이 단연 돋보이는 인물을 가리키는 상황' },
-      { w: '矯角殺牛', r: '교각살우', u: '04', surf: '소의 뿔을 바로잡으려다가 소를 죽인다', inner: '잘못된 점을 고치려다가 방법이나 정도가 지나쳐 오히려 일을 그르침', sit: '사소한 결점을 고치려다 지나친 조치로 본체까지 망가뜨린 상황' },
+      { w: '登龍門', r: '등용문', u: '04', surf: '용문에 오름', inner: '어려운 관문을 통과하여 크게 출세함 (유래: 후한서 이응전)', proverb: '개천에서 용 난다 (어려운 환경을 딛고 크게 출세)', person: '이응(李膺) — 후한의 명신으로 그에게 인정받으면 용문에 오른 것과 같았다 함', sit: '힘든 시험이나 관문을 통과해 크게 성공하고 출세하는 상황' },
+      { w: '守株待兔', r: '수주대토', u: '04', surf: '그루터기를 지키며 토끼를 기다림', inner: '한 번의 우연한 성공에 집착해 같은 방식만 고집하며 발전하지 못하는 어리석은 태도 (유래: 한비자 오두편)', proverb: '감나무 밑에서 입 벌리고 기다린다', person: '송나라 농부(그루터기를 지킨 농부) — 우연히 토끼를 잡은 뒤 밭 갈기를 멈춤', sit: '시대가 변했는데도 옛날의 우연한 성공 방식만 고집하며 요행을 바라는 상황' },
+      { w: '塞翁之馬', r: '새옹지마', u: '04', surf: '변방 늙은이의 말', inner: '인생의 길흉화복은 변화가 많아 예측하기 어려움 (유래: 회남자 인간훈)', proverb: '쥐구멍에도 볕 들 날 있다 / 고생 끝에 낙이 온다', person: '새옹(변방의 늙은이) — 말의 득실과 아들의 다리 부상을 두고 복과 화를 예단하지 않음', sit: '나쁜 일이 생겼다가 오히려 좋은 결과로 이어지거나, 복과 화가 돌고 도는 상황' },
+      { w: '愚公移山', r: '우공이산', u: '04', surf: '우공이 산을 옮김', inner: '어떤 일이든 끊임없이 노력하면 반드시 이루어짐 (유래: 열자 탕문편)', proverb: '티끌 모아 태산 / 낙숫물이 댓돌을 뚫는다', person: '우공(愚公) — 90세 노인이 집 앞의 태행산과 왕옥산을 자손 대대로 옮기려 함', sit: '불가능해 보이는 목표라도 포기하지 않고 꾸준히 노력해 마침내 이루어 내는 상황' },
+      { w: '畫蛇添足', r: '화사첨족', u: '04', surf: '뱀 그림에 발을 더하다', inner: '쓸데없는 것을 덧붙여 도리어 일을 그르치게 됨 (유래: 전국책)', proverb: '혹 떼러 갔다가 혹 붙인다', person: '초나라 문객(술 내기에서 뱀을 제일 먼저 그린 사람) — 발을 그리다 술을 빼앗김', sit: '이미 잘 끝난 일에 불필요한 것을 덧붙이다가 오히려 망쳐 버린 상황' },
+      { w: '群鷄一鶴', r: '군계일학', u: '04', surf: '닭의 무리 가운데 한 마리의 학', inner: '많은 사람 가운데서 뛰어난 인물 (유래: 진서 혜소전)', proverb: '진흙 속의 연꽃 / 뭇 별 가운데 돋보이는 큰 별', person: '혜소(嵆紹) — 진나라 때 뭇 관리들 속에서 유독 기품이 돋보였던 인물', sit: '평범한 여러 사람 속에서 실력이나 품격이 단연 돋보이는 인물을 가리키는 상황' },
+      { w: '矯角殺牛', r: '교각살우', u: '04', surf: '소의 뿔을 바로잡으려다가 소를 죽인다', inner: '잘못된 점을 고치려다가 방법이나 정도가 지나쳐 오히려 일을 그르침', proverb: '빈대 잡으려다 초가삼간 태운다', sit: '사소한 결점을 고치려다 지나친 조치로 본체까지 망가뜨린 상황' },
       { w: '門前薄待', r: '문전박대', u: '04', surf: '문 앞에서 얇게 대함', inner: '문 앞에서 내쫓을 정도로 야박하게 대함', sit: '찾아온 손님을 반기지 않고 문 앞에서 차갑게 내쫓는 상황' },
       { w: '滅門之禍', r: '멸문지화', u: '04', surf: '집안이 멸망하는 재앙', inner: '한 집안이 죽임을 당하는 끔찍한 재앙', sit: '집안 전체가 몰락할 정도의 큰 재난을 당한 상황' },
-      { w: '烏飛梨落', r: '오비이락', u: '06', surf: '까마귀가 날고 배가 떨어진다', inner: '아무 관계도 없는 일이 우연히 동시에 일어나 남의 의심을 받게 됨 (속담: 까마귀 날자 배 떨어진다)', sit: '우연한 타이밍이 겹쳐 억울하게 오해나 의심을 받게 된 상황' },
-      { w: '孤掌難鳴', r: '고장난명', u: '06', surf: '한쪽 손바닥은 울리기 어렵다', inner: '혼자의 힘만으로는 어떤 일을 이루기 어려움 (속담: 외손뼉이 소리 날까)', sit: '혼자서는 도저히 해결하기 어렵고 남과 힘을 합쳐야 이룰 수 있는 상황' },
+      { w: '烏飛梨落', r: '오비이락', u: '06', surf: '까마귀가 날고 배가 떨어진다', inner: '아무 관계도 없는 일이 우연히 동시에 일어나 남의 의심을 받게 됨', proverb: '까마귀 날자 배 떨어진다', sit: '우연한 타이밍이 겹쳐 억울하게 오해나 의심을 받게 된 상황' },
+      { w: '孤掌難鳴', r: '고장난명', u: '06', surf: '한쪽 손바닥은 울리기 어렵다', inner: '혼자의 힘만으로는 어떤 일을 이루기 어려움', proverb: '외손뼉이 소리 날까 (백지장도 맞들면 낫다)', sit: '혼자서는 도저히 해결하기 어렵고 남과 힘을 합쳐야 이룰 수 있는 상황' },
       { w: '切齒腐心', r: '절치부심', u: '06', surf: '이를 끊고 마음을 썩이다', inner: '몹시 분하여 이를 갈며 마음을 썩임', sit: '패배나 억울함에 몹시 분노하며 속을 태우고 복수나 만회를 다짐하는 상황' },
-      { w: '如反掌', r: '여반장', u: '06', surf: '손바닥을 뒤집는 것과 같다', inner: '일이 매우 쉬움을 이르는 말', sit: '어려워 보이지만 실제로는 손바닥 뒤집기처럼 아주 쉬운 일인 상황' },
+      { w: '如反掌', r: '여반장', u: '06', surf: '손바닥을 뒤집는 것과 같다', inner: '일이 매우 쉬움을 이르는 말', proverb: '식은 죽 먹기 / 누워서 떡 먹기', sit: '어려워 보이지만 실제로는 손바닥 뒤집기처럼 아주 쉬운 일인 상황' },
       { w: '束手無策', r: '속수무책', u: '06', surf: '손을 묶은 것처럼 꾀가 없다', inner: '어찌할 도리가 없어 꼼짝 못 함', sit: '갑작스러운 위기 앞에서 아무런 대책도 세우지 못하고 손 놓고 있는 상황' },
       { w: '角者無齒', r: '각자무치', u: '08', surf: '뿔이 달린 것은 이가 없다', inner: '한 사람이 여러 가지 복이나 재주를 한꺼번에 다 가질 수는 없음', sit: '모든 장점을 다 갖춘 사람은 없으니 각자의 강점을 인정해야 하는 상황' },
-      { w: '刻舟求劍', r: '각주구검', u: '10', surf: '배에 새기고 칼을 찾는다', inner: '시대의 변화에 따르지 못하고 낡은 관습이나 생각만 고집하는 어리석음', sit: '상황이 이미 달라졌는데도 예전 기준만 고집하며 해결책을 찾는 어리석은 상황' },
+      { w: '刻舟求劍', r: '각주구검', u: '10', surf: '배에 새기고 칼을 찾는다', inner: '시대의 변화에 따르지 못하고 낡은 관습이나 생각만 고집하는 어리석음 (유래: 여씨춘추)', proverb: '우물 안 개구리처럼 변한 세상을 모르고 옛 기준만 고집함', person: '초나라 사람(강을 건너다 칼을 떨어뜨린 사람) — 배가 간 줄 모르고 뱃전에 표시만 함', sit: '상황이 이미 달라졌는데도 예전 기준만 고집하며 해결책을 찾는 어리석은 상황' },
+      { w: '助長', r: '조장', u: '10', surf: '자라는 것을 돕다', inner: '무리하게 힘을 써서 도우려다 도리어 해침 (유래: 맹자 공손추상)', person: '송나라 농부(싹을 뽑아 올린 사람) — 벼가 빨리 자라길 바라며 싹을 뽑았다가 말려 죽임', sit: '순리를 거스르고 억지로 서두르다가 오히려 일을 망치는 상황' },
+      { w: '以心傳心', r: '이심전심', u: '10', surf: '마음으로써 마음을 전함', inner: '말이나 글로 표현하지 않아도 서로의 마음과 뜻이 통함', proverb: '눈빛만 보아도 통한다', sit: '굳이 말로 설명하지 않아도 서로의 생각을 척척 알아차리는 상황' },
+      { w: '成長', r: '성장', u: '10', surf: '이루어 자람', inner: '사람이나 동식물이 자라서 커짐 (長: 자라다)', sit: '식물이나 학생이 시간과 함께 쑥쑥 자라나는 상황' },
+      { w: '延長', r: '연장', u: '10', surf: '늘여서 길게 함', inner: '시간이나 거리, 기한 등을 본래보다 더 길게 늘림 (長: 길다)', sit: '경기 시간이 끝나지 않아 추가 시간을 더 늘려 주는 상황' },
+      { w: '長短', r: '장단', u: '10', surf: '길고 짧음', inner: '길이(장단) 또는 좋은 점과 나쁜 점(장점과 단점)', sit: '어떤 물건의 길이를 재거나 장점과 단점을 비교하는 상황' },
+      { w: '校長', r: '교장', u: '10', surf: '학교의 우두머리', inner: '학교 전체를 대표하고 통솔하는 우두머리 (長: 우두머리)', sit: '학교 입학식이나 졸업식에서 축사를 하시는 학교의 대표' },
+      { w: '班長', r: '반장', u: '10', surf: '반의 우두머리', inner: '한 학급이나 모둠을 대표하는 우두머리 (長: 우두머리)', sit: '학급 회의를 이끌고 반 친구들을 대표하는 학생' },
+      { w: '情緒', r: '정서', u: '10', surf: '감정의 실마리', inner: '사람의 마음에 일어나는 여러 가지 감정의 실마리', sit: '시나 작품을 읽으며 느끼는 슬픔이나 그리움 같은 내면의 감정' },
+      { w: '象徵', r: '상징', u: '10', surf: '모양으로 나타냄', inner: '추상적인 개념이나 사물을 구체적인 사물로 나타냄', sit: '비둘기로 평화를, 촛불로 희생을 비유해 나타내는 상황' },
+      { w: '含蓄', r: '함축', u: '10', surf: '속에 머금고 쌓음', inner: '겉으로 드러내지 않고 속에 깊고 넓은 뜻을 품고 쌓아 둠', sit: '짧은 시 한 줄 속에 깊고 다양한 의미가 담겨 있는 상황' },
+      { w: '倒置', r: '도치', u: '10', surf: '거꾸로 둠', inner: '문장의 어순이나 차례, 위치를 거꾸로 바꾸어 놓음', sit: '감정을 강조하려고 ‘먹었다, 밥을’처럼 말의 순서를 바꾸어 표현한 상황' },
+      { w: '詠歎', r: '영탄', u: '10', surf: '읊으며 탄식함', inner: '감동이나 슬픔 등을 느껴 목소리를 길게 빼며 감탄함', sit: '아름다운 풍경을 보고 감탄사를 섞어 벅찬 감정을 읊조리는 상황' },
+      { w: '漸層', r: '점층', u: '10', surf: '점점 층을 쌓음', inner: '말이나 뜻의 강도를 점점 더 크고 강하게 높여 가는 표현법', sit: '‘나에서 가족으로, 가족에서 나라로, 나라에서 세계로’처럼 범위를 넓혀 가는 상황' },
       { w: '腹案', r: '복안', u: '06', surf: '배 속의 책상(생각)', inner: '드러내지 않고 배(마음) 속에 품고 있는 생각', sit: '겉으로 말하지 않고 마음속에 미리 세워 둔 계획' },
       { w: '龜鑑', r: '귀감', u: '04', surf: '거북과 거울', inner: '거울로 삼아 본받을 만한 모범', sit: '다른 사람들에게 모범이 되어 본받을 만한 대상' },
       { w: '馬脚', r: '마각', u: '06', surf: '말의 다리', inner: '거짓으로 꾸며 숨긴 본성이나 참모습', sit: '숨겨 왔던 거짓이나 본성이 겉으로 드러난 상황' },
@@ -1054,8 +1121,8 @@
       { r: '명', chars: [{ c: '明', m: '밝다', u: '01' }, { c: '鳴', m: '울다', u: '01' }, { c: '名', m: '이름', u: '01' }] },
       { r: '문', chars: [{ c: '問', m: '묻다', u: '01' }, { c: '聞', m: '듣다', u: '01' }, { c: '門', m: '문', u: '01' }] },
       { r: '기', chars: [{ c: '機', m: '틀', u: '06' }, { c: '起', m: '일어나다', u: '04' }, { c: '期', m: '기약하다', u: '08' }, { c: '寄', m: '부치다', u: '08' }, { c: '記', m: '기록하다', u: '02' }, { c: '其', m: '그', u: '08' }] },
-      { r: '상', chars: [{ c: '上', m: '위', u: '01' }, { c: '相', m: '서로/얼굴', u: '01' }, { c: '霜', m: '서리', u: '01' }] },
-      { r: '장', chars: [{ c: '掌', m: '손바닥', u: '06' }, { c: '腸', m: '창자', u: '06' }, { c: '丈', m: '길이의 단위', u: '06' }, { c: '長', m: '기르다/자라다', u: '08' }] },
+      { r: '상', chars: [{ c: '上', m: '위', u: '01' }, { c: '相', m: '서로/얼굴', u: '01' }, { c: '霜', m: '서리', u: '01' }, { c: '象', m: '모양', u: '10' }] },
+      { r: '장', chars: [{ c: '掌', m: '손바닥', u: '06' }, { c: '腸', m: '창자', u: '06' }, { c: '丈', m: '길이의 단위', u: '06' }, { c: '長', m: '기르다/자라다/길다', u: '08' }] },
       { r: '지', chars: [{ c: '之', m: '어조사/그것', u: '04' }, { c: '知', m: '알다', u: '06' }, { c: '地', m: '땅', u: '02' }, { c: '止', m: '그치다', u: '10' }, { c: '智', m: '지혜', u: '02' }] },
       { r: '수', chars: [{ c: '水', m: '물', u: '01' }, { c: '手', m: '손', u: '02' }, { c: '守', m: '지키다', u: '04' }, { c: '首', m: '머리', u: '06' }, { c: '隨', m: '따르다', u: '06' }] },
       { r: '조', chars: [{ c: '鳥', m: '새', u: '01' }, { c: '朝', m: '아침', u: '02' }, { c: '助', m: '돕다', u: '10' }] },
@@ -1063,7 +1130,21 @@
       { r: '각', chars: [{ c: '脚', m: '다리', u: '06' }, { c: '刻', m: '새기다', u: '10' }, { c: '角', m: '뿔', u: '04' }] },
       { r: '비', chars: [{ c: '飛', m: '날다', u: '06' }, { c: '比', m: '견주다', u: '06' }, { c: '肥', m: '살찌다', u: '04' }] },
       { r: '고', chars: [{ c: '高', m: '높다', u: '04' }, { c: '孤', m: '외롭다', u: '06' }, { c: '故', m: '그러므로', u: '08' }, { c: '稿', m: '초고', u: '08' }, { c: '槁', m: '마르다', u: '10' }] },
-      { r: '화', chars: [{ c: '花', m: '꽃', u: '01' }, { c: '禍', m: '재앙', u: '04' }, { c: '畫', m: '그림', u: '04' }] }
+      { r: '화', chars: [{ c: '花', m: '꽃', u: '01' }, { c: '禍', m: '재앙', u: '04' }, { c: '畫', m: '그림', u: '04' }] },
+      { r: '전', chars: [{ c: '前', m: '앞', u: '04' }, { c: '專', m: '오로지', u: '04' }, { c: '傳', m: '전하다', u: '10' }] }
+    ];
+
+    const SYNONYM_PAIRS = [
+      { meaning: '강', u: '01', a: { c: '江', r: '강', m: '강' }, b: { c: '河', r: '하', m: '강' } },
+      { meaning: '지혜', u: '02', a: { c: '智', r: '지', m: '지혜' }, b: { c: '慧', r: '혜', m: '지혜' } },
+      { meaning: '기록하다', u: '02', a: { c: '記', r: '기', m: '기록하다' }, b: { c: '錄', r: '록', m: '기록하다' } },
+      { meaning: '보다', u: '02', a: { c: '看', r: '간', m: '보다' }, b: { c: '視', r: '시', m: '보다' } },
+      { meaning: '가다', u: '06', a: { c: '適', r: '적', m: '가다' }, b: { c: '行', r: '행', m: '가다' } },
+      { meaning: '흙', u: '08', a: { c: '土', r: '토', m: '흙' }, b: { c: '壤', r: '양', m: '흙' } },
+      { meaning: '크다', u: '08', a: { c: '大', r: '대', m: '크다' }, b: { c: '太', r: '태', m: '크다' } },
+      { meaning: '번성하다', u: '08', a: { c: '繁', r: '번', m: '번성하다' }, b: { c: '殖', r: '식', m: '번성하다' } },
+      { meaning: '새기다', u: '10', a: { c: '契', r: '계', m: '새기다' }, b: { c: '刻', r: '각', m: '새기다' } },
+      { meaning: '말하다', u: '10', a: { c: '曰', r: '왈', m: '말하다' }, b: { c: '謂', r: '위', m: '말하다' } }
     ];
 
     const SIMILAR_HANJA_GROUPS = [
@@ -1078,7 +1159,7 @@
       { title: '새기다 계(契) vs 새기다 각(刻)', point: '모두 10단원 《각주구검》에 나오는 ‘새기다’ 뜻의 한자입니다.', units: ['10'], chars: [{ c: '契', r: '계', m: '새기다' }, { c: '刻', r: '각', m: '새기다' }] },
       { title: '공평하다 공(公) vs 공로 공(功)', point: '음은 모두 ‘공’이지만 公은 공평하다/우공, 功은 힘(力)을 들인 공로를 뜻합니다.', units: ['04', '06'], chars: [{ c: '公', r: '공', m: '공평하다' }, { c: '功', r: '공', m: '공(공로)' }] },
       { title: '흙 토(土) vs 흙 양(壤)', point: '08단원 《태산불양토양》에 나란히 쓰인 ‘흙’을 뜻하는 비슷한 한자입니다.', units: ['08'], chars: [{ c: '土', r: '토', m: '흙' }, { c: '壤', r: '양', m: '흙' }] },
-      { title: '어조사 지(之) vs 가는 달릴 추(趨) / 지경 역(域)', point: '자주 헷갈리는 丈(길이의 단위)·長(기르다)·掌(손바닥)·腸(창자)는 음이 모두 ‘장’입니다.', units: ['06', '08'], chars: [{ c: '丈', r: '장', m: '길이의 단위' }, { c: '長', r: '장', m: '기르다(자라다)' }, { c: '掌', r: '장', m: '손바닥' }, { c: '腸', r: '장', m: '창자' }] }
+      { title: '장(長) · 장(掌) · 장(腸) · 장(丈)', point: '자주 헷갈리는 丈(길이의 단위)·長(기르다/길다/우두머리)·掌(손바닥)·腸(창자)는 음이 모두 ‘장’입니다.', units: ['06', '08', '10'], chars: [{ c: '丈', r: '장', m: '길이의 단위' }, { c: '長', r: '장', m: '기르다(자라다/길다)' }, { c: '掌', r: '장', m: '손바닥' }, { c: '腸', r: '장', m: '창자' }] }
     ];
 
     const WORD_STRUCT_ITEMS = [
@@ -1093,9 +1174,14 @@
       { w: '潛龍', r: '잠룡', m: '숨어 있는 용', u: '04', type: '수식 관계', desc: '수식어(潛, 잠기다)가 피수식어(龍, 용)를 꾸밈' },
       { w: '芳名', r: '방명', m: '꽃다운 이름', u: '08', type: '수식 관계', desc: '수식어(芳, 꽃답다)가 피수식어(名, 이름)를 꾸밈' },
       { w: '草稿', r: '초고', m: '초벌로 쓴 원고', u: '08', type: '수식 관계', desc: '수식어(草, 초벌/풀)가 피수식어(稿, 원고)를 꾸밈' },
+      { w: '校長', r: '교장', m: '학교의 우두머리', u: '10', type: '수식 관계', desc: '수식어(校, 학교)가 피수식어(長, 우두머리)를 꾸밈' },
+      { w: '班長', r: '반장', m: '반의 우두머리', u: '10', type: '수식 관계', desc: '수식어(班, 반)가 피수식어(長, 우두머리)를 꾸밈' },
       { w: '智慧', r: '지혜', m: '지혜와 슬기', u: '02', type: '병렬 관계', desc: '뜻이 비슷한 두 글자(智 + 慧)가 나란히 놓임' },
       { w: '簡潔', r: '간결', m: '간단하고 깔끔함', u: '02', type: '병렬 관계', desc: '뜻이 비슷한 두 글자(簡 + 潔)가 나란히 놓임' },
       { w: '河海', r: '하해', m: '강과 바다', u: '08', type: '병렬 관계', desc: '대등한 두 명사(河 + 海)가 나란히 놓임' },
+      { w: '長短', r: '장단', m: '길고 짧음', u: '10', type: '병렬 관계', desc: '뜻이 반대되는 두 글자(長 + 短)가 나란히 놓임' },
+      { w: '含蓄', r: '함축', m: '머금고 쌓아 둠', u: '10', type: '병렬 관계', desc: '뜻이 비슷한 두 글자(含 + 蓄)가 나란히 놓임' },
+      { w: '詠歎', r: '영탄', m: '읊고 탄식함', u: '10', type: '병렬 관계', desc: '대등한 두 동사(詠 + 歎)가 나란히 놓임' },
       { w: '本末', r: '본말', m: '근본과 끝', u: '01', type: '병렬 관계', desc: '뜻이 반대되는 두 글자(本 + 末)가 나란히 놓임' },
       { w: '上下', r: '상하', m: '위와 아래', u: '01', type: '병렬 관계', desc: '뜻이 반대되는 두 글자(上 + 下)가 나란히 놓임' },
       { w: '求劍', r: '구검', m: '칼을 찾다', u: '10', type: '술목 관계', desc: '서술어(求, 찾다) + 목적어(劍, 칼)' },
@@ -1106,6 +1192,7 @@
       { w: '畫蛇', r: '화사', m: '뱀을 그리다', u: '04', type: '술목 관계', desc: '서술어(畫, 그리다) + 목적어(蛇, 뱀)' },
       { w: '添足', r: '첨족', m: '발을 더하다', u: '04', type: '술목 관계', desc: '서술어(添, 더하다) + 목적어(足, 발)' },
       { w: '切齒', r: '절치', m: '이를 갈다', u: '06', type: '술목 관계', desc: '서술어(切, 끊다/갈다) + 목적어(齒, 이)' },
+      { w: '助長', r: '조장', m: '자람을 돕다', u: '10', type: '술목 관계', desc: '서술어(助, 돕다) + 목적어(長, 자라남)' },
       { w: '墜於水', r: '추어수', m: '물에 떨어지다', u: '10', type: '술보 관계', desc: '서술어(墜, 떨어지다) + 보어(於水, 물에)' },
       { w: '適江南', r: '적강남', m: '강남에 가다', u: '06', type: '술보 관계', desc: '서술어(適, 가다) + 보어(江南, 강남에)' }
     ];
@@ -1182,6 +1269,79 @@
           { text: '④ → ⑤ → ⑥ → ⑦ → ① → ② → ③', why: '주어인 天(하늘은, ①)을 가장 먼저 풀이해야 합니다.' }
         ],
         exp: '08단원: 주어 天(①) → 목적어 無祿之人(④→⑤→⑥→⑦) → 서술어 不生(②→③) 순서입니다.'
+      },
+      // 사자성어 / 고사성어 풀이 순서
+      {
+        u: '04',
+        chars: ['畫', '蛇', '添', '足'],
+        meaning: '뱀을 그리고 발을 더하다',
+        ans: '② → ① → ④ → ③',
+        wrongs: [
+          { text: '① → ② → ③ → ④', why: '畫蛇(서술어+목적어)와 添足(서술어+목적어)이므로 목적어인 蛇(②)와 足(④)을 서술어보다 먼저 풀어야 합니다.' },
+          { text: '② → ④ → ① → ③', why: '먼저 ‘뱀을(②) 그리고(①)’를 푼 뒤 ‘발을(④) 더하다(③)’ 순으로 풀어야 합니다.' },
+          { text: '① → ③ → ② → ④', why: '한자 독음 순서는 ①→②→③→④이지만, 뜻풀이 순서는 술목 구조 때문에 ②→①→④→③입니다.' }
+        ],
+        exp: '04단원 고사성어 《화사첨족》: 술목(畫+蛇) + 술목(添+足) 구조이므로 ‘뱀을(②) 그리고(①) 발을(④) 더하다(③)’ 순입니다.'
+      },
+      {
+        u: '04',
+        chars: ['守', '株', '待', '兔'],
+        meaning: '그루터기를 지키며 토끼를 기다리다',
+        ans: '② → ① → ④ → ③',
+        wrongs: [
+          { text: '① → ② → ③ → ④', why: '守株(지키다+그루터기)와 待兔(기다리다+토끼) 모두 술목 구조이므로 목적어를 먼저 풉니다.' },
+          { text: '① → ④ → ② → ③', why: '그루터기(②)를 지키며(①) 토끼(④)를 기다리는(③) 순서입니다.' },
+          { text: '④ → ③ → ② → ①', why: '앞의 행위(守株)를 먼저 풀고 뒤의 행위(待兔)를 풀어야 합니다.' }
+        ],
+        exp: '04단원 고사성어 《수주대토》: 술목(守+株) + 술목(待+兔) 구조로 ② → ① → ④ → ③ 순서입니다.'
+      },
+      {
+        u: '04',
+        chars: ['矯', '角', '殺', '牛'],
+        meaning: '뿔을 바로잡으려다 소를 죽이다',
+        ans: '② → ① → ④ → ③',
+        wrongs: [
+          { text: '① → ② → ③ → ④', why: '矯角(바로잡다+뿔)과 殺牛(죽이다+소)가 모두 술목 구조이므로 목적어(②, ④)가 먼저 풀이됩니다.' },
+          { text: '④ → ③ → ② → ①', why: '원인인 ‘뿔을 바로잡으려다(②→①)’가 먼저이고 결과인 ‘소를 죽이다(④→③)’가 뒤입니다.' },
+          { text: '② → ① → ③ → ④', why: '殺牛는 ‘소를(④) 죽이다(③)’ 순서입니다.' }
+        ],
+        exp: '04단원 성어 《교각살우》: 술목 + 술목 구조로 ‘뿔을(②) 바로잡다(①) 소를(④) 죽이다(③)’ 순입니다.'
+      },
+      {
+        u: '10',
+        chars: ['刻', '舟', '求', '劍'],
+        meaning: '배에 새기고 칼을 찾다',
+        ans: '② → ① → ④ → ③',
+        wrongs: [
+          { text: '① → ② → ③ → ④', why: '刻舟(새기다+배)와 求劍(찾다+칼) 모두 서술어가 목적어·보어 앞에 온 구조입니다.' },
+          { text: '④ → ③ → ② → ①', why: '먼저 배에 새기고(②→①), 나중에 칼을 찾는(④→③) 순서입니다.' },
+          { text: '② → ④ → ① → ③', why: '刻舟(②→①)를 먼저 한 덩어리로 풀고 求劍(④→③)을 풉니다.' }
+        ],
+        exp: '10단원 고사성어 《각주구검》: ‘배에(②) 새기고(①) 칼을(④) 찾다(③)’ 순서입니다.'
+      },
+      {
+        u: '06',
+        chars: ['孤', '掌', '難', '鳴'],
+        meaning: '외로운 손바닥은 울리기 어렵다',
+        ans: '① → ② → ④ → ③',
+        wrongs: [
+          { text: '① → ② → ③ → ④', why: '難鳴은 ‘울리기(④) 어렵다(③)’ 순서이므로 ④가 ③보다 먼저 풀이됩니다.' },
+          { text: '② → ① → ③ → ④', why: '孤掌은 수식어 孤(외로운, ①)가 掌(손바닥, ②)을 꾸미므로 ①→② 순입니다.' },
+          { text: '④ → ③ → ① → ②', why: '주어부인 孤掌(①→②)을 먼저 풀이해야 합니다.' }
+        ],
+        exp: '06단원 성어 《고장난명》: ‘외로운(①) 손바닥은(②) 울리기(④) 어렵다(③)’ 순서입니다.'
+      },
+      {
+        u: '06',
+        chars: ['切', '齒', '腐', '心'],
+        meaning: '이를 갈고 마음을 썩이다',
+        ans: '② → ① → ④ → ③',
+        wrongs: [
+          { text: '① → ② → ③ → ④', why: '切齒(갈다+이)와 腐心(썩이다+마음) 모두 술목 구조이므로 목적어(②, ④)를 먼저 풉니다.' },
+          { text: '① → ② → ④ → ③', why: '切齒 역시 목적어 齒(이, ②)를 서술어 切(끊다/갈다, ①)보다 먼저 풉니다.' },
+          { text: '④ → ③ → ② → ①', why: '앞부분인 切齒(②→①)를 먼저 풀어야 합니다.' }
+        ],
+        exp: '06단원 성어 《절치부심》: 술목(切+齒) + 술목(腐+心) 구조로 ② → ① → ④ → ③ 순서입니다.'
       }
     ];
 
@@ -1243,6 +1403,83 @@
       }
     ];
 
+    const HANJA_SITUATION_QUESTIONS = [
+      // (A) 다의어 한자 뜻-어휘 연결
+      {
+        u: '10',
+        hero: '長 (장)',
+        q: '한자 <strong>‘長’</strong>이 다음 중 <u>‘자라다’</u>라는 뜻으로 쓰인 어휘 묶음은?',
+        options: [
+          { text: '成長(성장), 助長(조장)', isAns: true, reason: '정답! 成長(자라나서 큼)과 助長(자람을 도움)의 長은 ‘자라다’입니다.' },
+          { text: '延長(연장), 長短(장단)', isAns: false, reason: '延長과 長短의 長은 ‘길다’라는 뜻입니다.' },
+          { text: '校長(교장), 班長(반장)', isAns: false, reason: '校長과 班長의 長은 ‘우두머리’라는 뜻입니다.' },
+          { text: '手掌(수장), 斷腸(단장)', isAns: false, reason: '여기 쓰인 글자는 長이 아니라 掌(손바닥), 腸(창자)입니다.' }
+        ],
+        exp: '10단원 어휘력 키우기: 長은 ① 자라다(成長, 助長), ② 길다(延長, 長短), ③ 우두머리(校長, 班長) 세 가지 뜻으로 쓰입니다.'
+      },
+      {
+        u: '10',
+        hero: '長 (장)',
+        q: '한자 <strong>‘長’</strong>이 다음 중 <u>‘길다’</u>라는 뜻으로 쓰인 어휘 묶음은?',
+        options: [
+          { text: '延長(연장), 長短(장단)', isAns: true, reason: '정답! 延長(길게 늘임)과 長短(길고 짧음)의 長은 ‘길다’입니다.' },
+          { text: '成長(성장), 助長(조장)', isAns: false, reason: '成長과 助長의 長은 ‘자라다’입니다.' },
+          { text: '校長(교장), 班長(반장)', isAns: false, reason: '校長과 班長의 長은 ‘우두머리’입니다.' },
+          { text: '天高馬肥(천고마비)', isAns: false, reason: '여기에는 長이 쓰이지 않았습니다.' }
+        ],
+        exp: '10단원 어휘력 키우기: 延長(시간·길이를 늘임), 長短(길고 짧음)의 長은 ‘길다’입니다.'
+      },
+      {
+        u: '10',
+        hero: '長 (장)',
+        q: '한자 <strong>‘長’</strong>이 다음 중 <u>‘우두머리’</u>라는 뜻으로 쓰인 어휘 묶음은?',
+        options: [
+          { text: '校長(교장), 班長(반장)', isAns: true, reason: '정답! 校長(학교의 우두머리), 班長(반의 우두머리)의 長은 ‘우두머리’입니다.' },
+          { text: '成長(성장), 助長(조장)', isAns: false, reason: '成長과 助長의 長은 ‘자라다’입니다.' },
+          { text: '延長(연장), 長短(장단)', isAns: false, reason: '延長과 長短의 長은 ‘길다’입니다.' },
+          { text: '助長(조장), 延長(연장)', isAns: false, reason: '각각 ‘자라다’, ‘길다’의 뜻으로 쓰였습니다.' }
+        ],
+        exp: '10단원 어휘력 키우기: 校長과 班長의 長은 ‘우두머리’입니다.'
+      },
+      // (B) 제시된 한자/어휘가 상황에 적절히 쓰인 문장 고르기
+      {
+        u: '10',
+        hero: '含蓄 (함축)',
+        q: '다음 중 제시된 한자어 <strong>‘含蓄(함축)’</strong>이 상황에 가장 적절하게 쓰인 것은?',
+        options: [
+          { text: '이 시는 짧은 구절 안에 이별의 슬픔과 그리움을 깊이 담아내고 있다.', isAns: true, reason: '정답! 겉으로 드러내지 않고 속에 깊은 뜻을 품고 쌓아 두는 것이 含蓄입니다.' },
+          { text: '강조하고 싶은 말을 문장의 맨 앞으로 끌어와 말의 순서를 거꾸로 바꾸었다.', isAns: false, reason: '말의 순서를 바꾸는 것은 倒置(도치)에 해당합니다.' },
+          { text: '아름다운 산을 바라보며 감탄사를 터뜨리며 시를 읊었다.', isAns: false, reason: '읊으며 감탄하는 것은 詠歎(영탄)에 해당합니다.' },
+          { text: '나에서 가족으로, 가족에서 사회로 대상을 점점 넓혀 갔다.', isAns: false, reason: '점점 강도나 범위를 높여 가는 것은 漸層(점층)에 해당합니다.' }
+        ],
+        exp: '10단원 마음과 표현: 含蓄(함축)은 겉으로 드러내지 않고 속에 품고 쌓아 두는 표현을 뜻합니다.'
+      },
+      {
+        u: '10',
+        hero: '以心傳心 (이심전심)',
+        q: '다음 중 제시된 한자 성어 <strong>‘以心傳心’</strong>의 뜻이 가장 적절하게 쓰인 상황은?',
+        options: [
+          { text: '오랜 친구와 말 한마디 나누지 않고 눈빛만 보아도 서로의 생각을 알아차렸다.', isAns: true, reason: '정답! 말이나 글 없이도 마음에서 마음으로 뜻이 통하는 상황이 以心傳心입니다.' },
+          { text: '한 번 우연히 성공한 뒤 그 방법만 고집하다가 뒤처지고 말았다.', isAns: false, reason: '옛 방식만 고집하는 것은 守株待兔(수주대토)나 刻舟求劍(각주구검)입니다.' },
+          { text: '이미 다 끝난 일에 불필요한 것을 덧붙이다가 일을 망쳐 버렸다.', isAns: false, reason: '쓸데없는 것을 더해 일을 그르치는 것은 畫蛇添足(화사첨족)입니다.' },
+          { text: '혼자 힘으로는 도저히 어려워 친구들과 힘을 합쳐 해결했다.', isAns: false, reason: '혼자 힘으로 이루기 어려움을 뜻하는 것은 孤掌難鳴(고장난명)입니다.' }
+        ],
+        exp: '10단원 마음과 표현: 以心傳心은 마음으로써 마음을 전한다는 뜻으로 말없이도 서로 통할 때 쓰입니다.'
+      },
+      {
+        u: '04',
+        hero: '龜鑑 (귀감)',
+        q: '다음 중 한자어 <strong>‘龜鑑(귀감)’</strong>이 상황에 맞게 쓰인 문장은?',
+        options: [
+          { text: '어려운 이웃을 묵묵히 도운 선생님의 삶은 우리 모두에게 본받을 만한 모범이 되었다.', isAns: true, reason: '정답! 거북과 거울처럼 본받을 만한 모범을 龜鑑이라고 합니다.' },
+          { text: '친구가 나를 도와줄 거라고 믿고 마음속에 미리 세워 둔 계획을 꺼냈다.', isAns: false, reason: '마음속에 품은 계획은 腹案(복안)입니다.' },
+          { text: '거짓말을 계속하던 사람의 참모습이 결국 모두에게 드러나고 말았다.', isAns: false, reason: '숨긴 본성이 드러나는 것은 馬脚(마각)이 드러난다고 합니다.' },
+          { text: '전시회에 찾아온 기념으로 입구 공책에 이름을 적고 나왔다.', isAns: false, reason: '방문 기념으로 이름을 적는 책은 芳名錄(방명록)입니다.' }
+        ],
+        exp: '04단원 어휘력: 龜鑑(귀감)은 본받을 만한 모범을 뜻합니다.'
+      }
+    ];
+
     // =========================================================================
     // 2. 유틸 & 단원 선택 & 동적 퀴즈 생성기
     // =========================================================================
@@ -1252,7 +1489,7 @@
       '04': '04과 재미있는 이야기(성어·어휘력)',
       '06': '06과 생활의 지혜(속담·어휘력)',
       '08': '08과 저마다의 가치(본문·어휘력)',
-      '10': '10과 비유로 말하기(각주구검·조장)'
+      '10': '10과 비유로 말하기(각주구검·조장·어휘력)'
     };
 
     let selectedUnits = []; // [] === '없음 (전체)'
@@ -1336,6 +1573,7 @@
         type: forceMode ? `reading_${forceMode}` : 'reading',
         tag: diff === 'easy' ? `독음·뜻 · ${UNIT_NAMES[target.u] || target.u + '과'}` : (forceMode === 'sound' ? '음만 맞히기' : (forceMode === 'both' ? '음·뜻 둘 다' : '독음·뜻')),
         sourceHint: diff === 'easy' ? findCharSources(target.c) : null,
+        favKey: `hanja:${target.c}`,
         prompt: isAskMeaning ? '다음 한자의 뜻과 음으로 바른 것은?' : '다음 한자의 독음(음)으로 바른 것은?',
         hero: target.c,
         options: uniqueOpts,
@@ -1343,6 +1581,35 @@
         directAnswers: acceptList,
         directHint: isAskMeaning ? (forceMode === 'both' ? '뜻과 음을 모두 입력하세요 (예: 나무 목).' : '뜻과 음(예: 나무 목) 또는 음만 입력해도 정답 처리됩니다.') : '한글 독음 한 글자를 입력하세요.',
         exp: `${target.u}단원 학습지에 수록된 '${target.c}'는 '${target.m} ${target.r}'입니다.`
+      };
+    }
+
+    function genHanjaFromSoundQuestion(diff) {
+      const unitPool = getActiveUnitPool(HANJA_DB);
+      const sourcePool = unitPool.length ? unitPool : HANJA_DB;
+      const target = sourcePool[Math.floor(Math.random() * sourcePool.length)];
+      const wrongCount = diff === 'hard' ? 4 : 3;
+      const sameSoundChars = HANJA_DB.filter(x => x.r === target.r).map(x => x.c);
+      const wrongs = shuffle(HANJA_DB.filter(x => x.r !== target.r)).slice(0, wrongCount);
+      return {
+        type: 'hanja_from_sound',
+        tag: diff === 'easy' ? `음 → 한자 · ${UNIT_NAMES[target.u] || target.u + '과'}` : '음만 보고 한자 맞히기',
+        sourceHint: diff === 'easy' ? `힌트: '${target.m}'와 관련된 글자 (${UNIT_NAMES[target.u]})` : null,
+        favKey: `hanja:${target.c}`,
+        prompt: '다음 음(독음)에 해당하는 한자를 고르시오.',
+        hero: `음: ‘${target.r}’`,
+        options: shuffle([
+          { text: target.c, isAns: true, reason: `정답! ${target.c}의 음은 '${target.r}'(${target.m})입니다.` },
+          ...wrongs.map(p => ({
+            text: p.c,
+            isAns: false,
+            reason: `${p.c}의 음은 '${target.r}'가 아니라 '${p.r}'(${p.m})입니다.`
+          }))
+        ]),
+        directPrompt: `음(독음)이 ‘${target.r}’인 학습지 수록 한자를 직접 입력하시오.`,
+        directAnswers: sameSoundChars,
+        directHint: `학습지에 나온 ‘${target.r}’ 음의 한자(${sameSoundChars.join(', ')}) 중 하나를 입력하세요.`,
+        exp: `'${target.c}'는 '${target.m} ${target.r}'입니다.`
       };
     }
 
@@ -1358,6 +1625,7 @@
         type: 'hanja_from_clue',
         tag: diff === 'easy' ? `음·뜻 → 한자 · ${UNIT_NAMES[target.u] || target.u + '과'}` : '음·뜻 → 한자',
         sourceHint: diff === 'easy' ? findCharSources(target.c) : null,
+        favKey: `hanja:${target.c}`,
         prompt: '다음 뜻과 음에 해당하는 한자를 고르시오.',
         hero: clueText,
         options: shuffle([
@@ -1373,6 +1641,70 @@
         directHint: '한자 한 글자를 입력하거나 복사해 넣어 주세요.',
         exp: `${target.u}단원 학습지의 '${target.m} ${target.r}'는 한자 '${target.c}'입니다.`
       };
+    }
+
+    function genSameSoundOrMeaningQuestion(diff) {
+      const useMeaning = Math.random() < 0.5;
+      if (useMeaning) {
+        const unitPool = getActiveUnitPool(SYNONYM_PAIRS);
+        const pool = unitPool.length ? unitPool : SYNONYM_PAIRS;
+        const pair = pool[Math.floor(Math.random() * pool.length)];
+        const flip = Math.random() < 0.5;
+        const base = flip ? pair.a : pair.b;
+        const ans = flip ? pair.b : pair.a;
+        const wrongs = shuffle(HANJA_DB.filter(x => x.c !== base.c && x.c !== ans.c && !x.m.includes(pair.meaning))).slice(0, diff === 'hard' ? 4 : 3);
+        const fmt = x => diff === 'hard' ? x.c : `${x.c} (${x.r})`;
+        return {
+          type: 'same_sound_or_meaning',
+          tag: diff === 'easy' ? `같은 뜻 한자 · ${UNIT_NAMES[pair.u]}` : '음·뜻이 같은 한자 찾기',
+          sourceHint: diff === 'easy' ? `힌트: '${pair.meaning}'이라는 뜻을 가진 한자입니다.` : null,
+          favKey: `hanja:${base.c}`,
+          prompt: `다음 한자와 <strong>뜻</strong>이 같은(또는 비슷한) 한자는?`,
+          hero: diff === 'hard' ? base.c : `${base.c} (${base.m} ${base.r})`,
+          options: shuffle([
+            { text: fmt(ans), isAns: true, reason: `정답! ${base.c}(${base.m})와 ${ans.c}(${ans.m})는 뜻이 같습니다.` },
+            ...wrongs.map(w => ({
+              text: fmt(w),
+              isAns: false,
+              reason: `${w.c}는 '${w.m} ${w.r}'이므로 '${pair.meaning}' 뜻이 아닙니다.`
+            }))
+          ]),
+          directPrompt: `${base.c}(${base.m} ${base.r})와 뜻이 같은 학습지 한자를 직접 입력하시오.`,
+          directAnswers: [ans.c],
+          directHint: `'${pair.meaning}' 뜻을 가진 다른 한자(${ans.c})를 입력하세요.`,
+          exp: `${base.c}(${base.m} ${base.r})와 ${ans.c}(${ans.m} ${ans.r})는 모두 '${pair.meaning}'을 뜻합니다.`
+        };
+      } else {
+        const unitPool = getActiveUnitPool(HOMOPHONE_GROUPS, g => g.chars.map(ch => ch.u));
+        const pool = unitPool.length ? unitPool : HOMOPHONE_GROUPS;
+        const g = pool[Math.floor(Math.random() * pool.length)];
+        const picked = shuffle(g.chars).slice(0, 2);
+        const base = picked[0];
+        const ans = picked[1];
+        const wrongs = shuffle(HANJA_DB.filter(x => x.r !== g.r)).slice(0, diff === 'hard' ? 4 : 3);
+        const fmt = x => diff === 'hard' ? x.c : `${x.c} (${x.m})`;
+        const validAns = g.chars.filter(x => x.c !== base.c).map(x => x.c);
+        return {
+          type: 'same_sound_or_meaning',
+          tag: diff === 'easy' ? `같은 음 한자 · 음 '${g.r}'` : '음·뜻이 같은 한자 찾기',
+          sourceHint: diff === 'easy' ? `힌트: 음이 '${g.r}'인 한자를 고르세요.` : null,
+          favKey: `hanja:${base.c}`,
+          prompt: `다음 한자와 <strong>음(독음)</strong>이 같은 한자는?`,
+          hero: diff === 'hard' ? base.c : `${base.c} (${base.m} ${g.r})`,
+          options: shuffle([
+            { text: fmt(ans), isAns: true, reason: `정답! ${base.c}와 ${ans.c} 모두 음이 '${g.r}'로 같습니다.` },
+            ...wrongs.map(w => ({
+              text: fmt(w),
+              isAns: false,
+              reason: `${w.c}(${w.m})의 음은 '${w.r}'이므로 '${g.r}'와 다릅니다.`
+            }))
+          ]),
+          directPrompt: `${base.c}(${g.r})와 음이 같은 다른 한자를 직접 입력하시오.`,
+          directAnswers: validAns,
+          directHint: `음이 '${g.r}'인 다른 한자(${validAns.join(', ')})를 입력하세요.`,
+          exp: `${base.c}와 ${ans.c}는 모두 음이 '${g.r}'입니다.`
+        };
+      }
     }
 
     function genHomophoneQuestion(diff) {
@@ -1430,6 +1762,7 @@
         type: 'similar_hanja',
         tag: diff === 'easy' ? `비슷한 한자 모음 · ${g.title}` : '비슷한 한자 모음',
         sourceHint: diff === 'easy' ? g.point : null,
+        favKey: `hanja:${target.c}`,
         prompt: `비슷한 한자 중 '${target.m} ${target.r}'에 해당하는 한자는?`,
         hero: g.chars.map(x => x.c).join('  vs  '),
         options: shuffle([
@@ -1466,6 +1799,7 @@
         type: 'char_struct',
         tag: diff === 'easy' ? '한자의 짜임 · 01과 한자의 짜임 (1~2쪽)' : '한자의 짜임',
         sourceHint: diff === 'easy' ? `정답 한자 수록: ${UNIT_NAMES['01']} 학습지` : null,
+        favKey: `hanja:${ans.c}`,
         prompt: diff === 'easy'
           ? `다음 중 '${targetStruct}(${descMap[targetStruct]})'의 원리로 만들어진 한자는?`
           : `다음 중 '${targetStruct}'의 원리로 만들어진 한자는?`,
@@ -1528,6 +1862,7 @@
         type: 'idiom_meaning',
         tag: diff === 'easy' ? `성어·어휘 · ${UNIT_NAMES[item.u] || item.u + '과'}` : '성어·어휘',
         sourceHint: diff === 'easy' ? `수록 위치: ${UNIT_NAMES[item.u] || item.u + '과'}` : null,
+        favKey: `idiom:${item.w}`,
         prompt: mode === 'inner' ? '다음 성어(어휘)의 속뜻(의미)으로 바른 것은?' : '다음 성어(어휘)의 겉뜻(직역)으로 바른 것은?',
         hero: diff === 'hard' ? item.w : `${item.w} (${item.r})`,
         options: shuffle([
@@ -1546,6 +1881,132 @@
       };
     }
 
+    function genIdiomProverbQuestion(diff) {
+      const unitPool = getActiveUnitPool(IDIOMS_DB.filter(x => x.proverb));
+      const pool = unitPool.length ? unitPool : IDIOMS_DB.filter(x => x.proverb);
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      const wrongs = shuffle(IDIOMS_DB.filter(x => x.proverb && x.w !== item.w)).slice(0, diff === 'hard' ? 4 : 3);
+      const askProverb = Math.random() < 0.5;
+      if (askProverb) {
+        return {
+          type: 'idiom_proverb',
+          tag: diff === 'easy' ? `성어 ↔ 속담 · ${UNIT_NAMES[item.u]}` : '성어 ↔ 같은 뜻 속담',
+          sourceHint: diff === 'easy' ? `속뜻: ${item.inner}` : null,
+          favKey: `idiom:${item.w}`,
+          prompt: '다음 고사성어(한자성어)와 뜻이 통하는 속담(또는 관용구)은?',
+          hero: diff === 'hard' ? item.w : `${item.w} (${item.r})`,
+          options: shuffle([
+            { text: item.proverb, isAns: true, reason: `정답! '${item.w}(${item.r})'는 ‘${item.proverb}’와 뜻이 통합니다.` },
+            ...wrongs.map(w => ({
+              text: w.proverb,
+              isAns: false,
+              reason: `‘${w.proverb}’는 ${w.w}(${w.r})에 해당하는 속담입니다.`
+            }))
+          ]),
+          directPrompt: `‘${item.proverb}’와 뜻이 통하는 한자성어의 독음(예: 오비이락)을 입력하시오.`,
+          directAnswers: [item.r, item.w],
+          directHint: '한자성어의 한글 독음 또는 한자를 입력하세요.',
+          exp: `${item.w}(${item.r}) ↔ ${item.proverb}`
+        };
+      } else {
+        const fmt = x => diff === 'easy' ? `${x.w} (${x.r})` : x.w;
+        return {
+          type: 'idiom_proverb',
+          tag: diff === 'easy' ? `속담 → 성어 · ${UNIT_NAMES[item.u]}` : '성어 ↔ 같은 뜻 속담',
+          sourceHint: diff === 'easy' ? `속뜻: ${item.inner}` : null,
+          favKey: `idiom:${item.w}`,
+          prompt: '다음 속담(표현)과 뜻이 같은 고사성어(한자성어)는?',
+          box: item.proverb,
+          options: shuffle([
+            { text: fmt(item), isAns: true, reason: `정답! ‘${item.proverb}’에 해당하는 성어는 ${item.w}(${item.r})입니다.` },
+            ...wrongs.map(w => ({
+              text: fmt(w),
+              isAns: false,
+              reason: `${w.w}(${w.r})는 ‘${w.proverb}’와 관련 있습니다.`
+            }))
+          ]),
+          directPrompt: '위 속담과 뜻이 같은 한자성어를 직접 입력하시오.',
+          directAnswers: [item.r, item.w],
+          directHint: '한글 독음(예: 오비이락) 또는 한자를 입력하세요.',
+          exp: `‘${item.proverb}’ ↔ ${item.w}(${item.r}): ${item.inner}`
+        };
+      }
+    }
+
+    function genIdiomPersonQuestion(diff) {
+      const unitPool = getActiveUnitPool(IDIOMS_DB.filter(x => x.person));
+      const pool = unitPool.length ? unitPool : IDIOMS_DB.filter(x => x.person);
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      const wrongs = shuffle(IDIOMS_DB.filter(x => x.person && x.w !== item.w)).slice(0, diff === 'hard' ? 4 : 3);
+      const askPerson = Math.random() < 0.5;
+      const shortPerson = x => x.person.split(' — ')[0];
+      if (askPerson) {
+        return {
+          type: 'idiom_person',
+          tag: diff === 'easy' ? `성어 유래 인물 · ${UNIT_NAMES[item.u]}` : '고사성어 유래 인물',
+          sourceHint: diff === 'easy' ? `속뜻: ${item.inner}` : null,
+          favKey: `idiom:${item.w}`,
+          prompt: '다음 고사성어의 유래가 된 인물(주인공)은?',
+          hero: diff === 'hard' ? item.w : `${item.w} (${item.r})`,
+          options: shuffle([
+            { text: shortPerson(item), isAns: true, reason: `정답! ${item.person}` },
+            ...wrongs.map(w => ({
+              text: shortPerson(w),
+              isAns: false,
+              reason: `${shortPerson(w)}은(는) ${w.w}(${w.r})의 유래 인물입니다.`
+            }))
+          ]),
+          directPrompt: `'${item.w}(${item.r})'에서 유래된 인물(주인공) 이름을 입력하시오.`,
+          directAnswers: [shortPerson(item), shortPerson(item).replace(/\([^)]*\)/g, '').trim()],
+          directHint: '인물 이름 또는 주인공 명칭(예: 우공, 이응, 새옹)을 입력하세요.',
+          exp: `${item.w}(${item.r}) 유래 인물: ${item.person}`
+        };
+      } else {
+        const fmt = x => diff === 'easy' ? `${x.w} (${x.r})` : x.w;
+        return {
+          type: 'idiom_person',
+          tag: diff === 'easy' ? `인물 → 고사성어 · ${UNIT_NAMES[item.u]}` : '인물 관련 고사성어',
+          sourceHint: diff === 'easy' ? `단원: ${UNIT_NAMES[item.u]}` : null,
+          favKey: `idiom:${item.w}`,
+          prompt: '다음 인물(이야기)과 관련된 고사성어는?',
+          box: item.person,
+          options: shuffle([
+            { text: fmt(item), isAns: true, reason: `정답! 위 인물에서 유래한 성어는 ${item.w}(${item.r})입니다.` },
+            ...wrongs.map(w => ({
+              text: fmt(w),
+              isAns: false,
+              reason: `${w.w}(${w.r})는 ${shortPerson(w)} 이야기에서 유래했습니다.`
+            }))
+          ]),
+          directPrompt: '위 인물과 관련된 고사성어를 직접 입력하시오.',
+          directAnswers: [item.r, item.w],
+          directHint: '한글 독음(예: 우공이산) 또는 한자를 입력하세요.',
+          exp: `${item.person} → ${item.w}(${item.r})`
+        };
+      }
+    }
+
+    function genHanjaSituationQuestion(diff) {
+      const unitPool = getActiveUnitPool(HANJA_SITUATION_QUESTIONS);
+      const pool = unitPool.length ? unitPool : HANJA_SITUATION_QUESTIONS;
+      const item = pool[Math.floor(Math.random() * pool.length)];
+      const shuffledOpts = shuffle(item.options);
+      const ansNum = String(shuffledOpts.findIndex(o => o.isAns) + 1);
+      return {
+        type: 'hanja_situation',
+        tag: diff === 'easy' ? `한자 쓰임·상황 · ${UNIT_NAMES[item.u]}` : '한자 다의어 & 상황 쓰임',
+        sourceHint: diff === 'easy' ? `참고: ${item.exp}` : null,
+        prompt: item.q,
+        hero: item.hero,
+        options: shuffledOpts,
+        showOptionsInDirect: true,
+        directPrompt: item.q + ' (정답 번호 입력)',
+        directAnswers: [ansNum],
+        directHint: '1~4 중 정답 번호 하나를 입력하세요.',
+        exp: item.exp
+      };
+    }
+
     function genSituationQuestion(diff) {
       const unitPool = getActiveUnitPool(IDIOMS_DB);
       const pool = unitPool.length ? unitPool : IDIOMS_DB;
@@ -1557,6 +2018,7 @@
         type: 'situation',
         tag: diff === 'easy' ? `상황별 성어·어휘 · ${UNIT_NAMES[item.u] || item.u + '과'}` : '상황별 성어·어휘',
         sourceHint: diff === 'easy' ? `수록 위치: ${UNIT_NAMES[item.u] || item.u + '과'}` : null,
+        favKey: `idiom:${item.w}`,
         prompt: '다음 상황에 가장 잘 어울리는 성어(또는 한자어)는?',
         box: item.sit,
         options: shuffle([
@@ -1601,16 +2063,16 @@
       const q = pool[Math.floor(Math.random() * pool.length)];
       return {
         type: 'order',
-        tag: diff === 'easy' ? '한문 풀이 순서 · 학습지 본문' : '한문 풀이 순서',
+        tag: diff === 'easy' ? `풀이 순서 · ${UNIT_NAMES[q.u]}` : '문장 & 사자성어 풀이 순서',
         sourceHint: diff === 'easy' ? `수록 위치: ${q.exp.split(':')[0]}` : null,
-        prompt: '다음 한문 문장의 올바른 풀이 순서를 고르시오.',
+        prompt: '다음 한문(또는 성어)의 올바른 풀이 순서를 고르시오.',
         orderChars: q.chars,
         orderMeaning: diff === 'easy' ? q.meaning : null,
         options: shuffle([
           { text: q.ans, isAns: true, reason: `정답! '${q.meaning}' 순서에 정확히 맞습니다.` },
           ...q.wrongs.map(w => ({ text: w.text, isAns: false, reason: w.why }))
         ]),
-        directPrompt: '다음 한문 문장의 올바른 풀이 순서를 숫자로 직접 입력하시오.',
+        directPrompt: '다음 한문(또는 성어)의 올바른 풀이 순서를 숫자로 직접 입력하시오.',
         directAnswers: [q.ans],
         directHint: `원문자 아래 숫자 순서만 이어서 입력하세요 (예: ${q.chars.map((_, i) => i + 1).join('')}).`,
         exp: q.exp
@@ -1619,14 +2081,18 @@
 
     function getAvailableAllTypesForSelectedUnits() {
       if (!selectedUnits.length) {
-        return ['reading', 'hanja_from_clue', 'homophone', 'similar_hanja', 'char_struct', 'word_struct', 'idiom_meaning', 'situation', 'context_grammar', 'order'];
+        return ['reading', 'hanja_from_sound', 'hanja_from_clue', 'same_sound_or_meaning', 'homophone', 'similar_hanja', 'char_struct', 'word_struct', 'idiom_meaning', 'idiom_proverb', 'idiom_person', 'hanja_situation', 'situation', 'context_grammar', 'order'];
       }
-      const list = ['reading', 'hanja_from_clue'];
+      const list = ['reading', 'hanja_from_sound', 'hanja_from_clue'];
+      if (getActiveUnitPool(SYNONYM_PAIRS).length || getActiveUnitPool(HOMOPHONE_GROUPS, g => g.chars.map(ch => ch.u)).length) list.push('same_sound_or_meaning');
       if (getActiveUnitPool(HOMOPHONE_GROUPS, g => g.chars.map(ch => ch.u)).length) list.push('homophone');
       if (getActiveUnitPool(SIMILAR_HANJA_GROUPS, g => g.units).length) list.push('similar_hanja');
       if (selectedUnits.includes('01')) list.push('char_struct');
       if (getActiveUnitPool(WORD_STRUCT_ITEMS).length) list.push('word_struct');
       if (getActiveUnitPool(IDIOMS_DB).length) { list.push('idiom_meaning'); list.push('situation'); }
+      if (getActiveUnitPool(IDIOMS_DB.filter(x => x.proverb)).length) list.push('idiom_proverb');
+      if (getActiveUnitPool(IDIOMS_DB.filter(x => x.person)).length) list.push('idiom_person');
+      if (getActiveUnitPool(HANJA_SITUATION_QUESTIONS).length) list.push('hanja_situation');
       if (getActiveUnitPool(CONTEXT_QUESTIONS).length) list.push('context_grammar');
       if (getActiveUnitPool(ORDER_QUESTIONS).length) list.push('order');
       return list;
@@ -1637,12 +2103,17 @@
         reading: genReadingQuestion,
         reading_sound: (d) => genReadingQuestion(d, 'sound'),
         reading_both: (d) => genReadingQuestion(d, 'both'),
+        hanja_from_sound: genHanjaFromSoundQuestion,
         hanja_from_clue: genHanjaFromClueQuestion,
+        same_sound_or_meaning: genSameSoundOrMeaningQuestion,
         homophone: genHomophoneQuestion,
         similar_hanja: genSimilarHanjaQuestion,
         char_struct: genCharStructQuestion,
         word_struct: genWordStructQuestion,
         idiom_meaning: genIdiomMeaningQuestion,
+        idiom_proverb: genIdiomProverbQuestion,
+        idiom_person: genIdiomPersonQuestion,
+        hanja_situation: genHanjaSituationQuestion,
         situation: genSituationQuestion,
         context_grammar: genContextGrammarQuestion,
         order: genOrderQuestion
@@ -1674,8 +2145,31 @@
     }
 
     // =========================================================================
-    // 3. 상태 관리 및 오답/다시 맞춤 저장소
+    // 3. 즐겨찾기 & 오답/다시 맞춤 저장소
     // =========================================================================
+    const FAV_STORAGE = 'hanmun_favorites_v1';
+    let favorites = []; // ['hanja:山', 'idiom:登龍門']
+    try {
+      const savedFav = localStorage.getItem(FAV_STORAGE);
+      if (savedFav) favorites = JSON.parse(savedFav);
+    } catch (e) {}
+
+    function saveFavorites() {
+      try { localStorage.setItem(FAV_STORAGE, JSON.stringify(favorites)); } catch (e) {}
+      document.getElementById('fav-badge').textContent = String(favorites.length);
+    }
+
+    function isFavorited(key) {
+      return !!key && favorites.includes(key);
+    }
+
+    function toggleFavorite(key) {
+      if (!key) return;
+      if (favorites.includes(key)) favorites = favorites.filter(k => k !== key);
+      else favorites.unshift(key);
+      saveFavorites();
+    }
+
     let quizState = {
       questions: [],
       idx: 0,
@@ -1698,13 +2192,13 @@
       if (savedW) wrongNotes = JSON.parse(savedW);
       const savedR = localStorage.getItem('hanmun_recovered_notes_v1');
       if (savedR) recoveredNotes = JSON.parse(savedR);
-    } catch (e) { /* sandbox safe */ }
+    } catch (e) {}
 
     function saveAllNotes() {
       try {
         localStorage.setItem('hanmun_wrong_notes_v1', JSON.stringify(wrongNotes));
         localStorage.setItem('hanmun_recovered_notes_v1', JSON.stringify(recoveredNotes));
-      } catch (e) { /* sandbox safe */ }
+      } catch (e) {}
       document.getElementById('wrong-badge').textContent = String(wrongNotes.length);
     }
 
@@ -1714,7 +2208,6 @@
 
     function recordWrongNote(q, chosenText, chosenReason) {
       const sig = getQuestionSig(q);
-      // 만약 다시 맞춘 문제에 있었는데 또 틀렸으면 다시 틀린 문제로 이동
       recoveredNotes = recoveredNotes.filter(r => r.sig !== sig);
       const existing = wrongNotes.findIndex(w => w.sig === sig);
       const entry = { sig, q, chosenText, chosenReason };
@@ -1728,11 +2221,26 @@
       const idx = wrongNotes.findIndex(w => w.sig === sig);
       if (idx >= 0) {
         const item = wrongNotes.splice(idx, 1)[0];
-        if (!recoveredNotes.some(r => r.sig === sig)) {
-          recoveredNotes.unshift(item);
-        }
+        if (!recoveredNotes.some(r => r.sig === sig)) recoveredNotes.unshift(item);
         saveAllNotes();
       }
+    }
+
+    function goNextQuestion() {
+      if (quizState.isUnlimited) {
+        const typeFilter = document.getElementById('quiz-type').value;
+        const diff = document.getElementById('quiz-diff').value || 'normal';
+        if (quizState.recentSigs.size > 40) quizState.recentSigs.clear();
+        const nextItem = generateSingleQuestion(typeFilter, diff, quizState.recentSigs);
+        quizState.recentSigs.add(nextItem.sig);
+        quizState.questions.push(nextItem.q);
+      }
+      quizState.idx += 1;
+      quizState.answered = false;
+      quizState.selectedIdx = -1;
+      quizState.userTextAnswer = '';
+      quizState.userTextCorrect = false;
+      renderQuizQuestion();
     }
 
     function startQuiz(customQuestions = null, isRetryMode = false) {
@@ -1830,7 +2338,7 @@
         document.getElementById('quiz-score-text').textContent = `현재 정답: ${quizState.score} / ${quizState.answeredCount}`;
         document.getElementById('quiz-progress-bar').style.width = '100%';
       } else {
-        document.getElementById('quiz-progress-text').textContent = `${quizState.isRetryMode ? '[오답 복습] ' : ''}문제 ${quizState.idx + 1} / ${total}`;
+        document.getElementById('quiz-progress-text').textContent = `${quizState.isRetryMode ? '[복습] ' : ''}문제 ${quizState.idx + 1} / ${total}`;
         document.getElementById('quiz-score-text').textContent = `현재 정답: ${quizState.score}개`;
         document.getElementById('quiz-progress-bar').style.width = `${Math.round((quizState.idx / total) * 100)}%`;
       }
@@ -1889,7 +2397,7 @@
           const displayAns = (q.directAnswers && q.directAnswers[0]) ? q.directAnswers[0] : correctOpt.text;
           feedbackHtml = `
             <div class="feedback-box ${isCorrect ? 'ok' : 'err'}">
-              <div class="feedback-title">${isCorrect ? '정답입니다!' : '틀렸습니다! 확인해 보세요.'}</div>
+              <div class="feedback-title">${isCorrect ? '정답입니다! (Enter로 다음 문제)' : '틀렸습니다! 확인해 보세요. (Enter로 다음 문제)'}</div>
               ${!isCorrect ? `<div class="why-wrong"><strong>내가 입력한 답:</strong> ${quizState.userTextAnswer || '(빈 칸)'}</div>` : ''}
               <div class="why-right"><strong>정답(${displayAns}) 해설:</strong> ${q.exp}</div>
               <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
@@ -1903,7 +2411,7 @@
           const isCorrect = chosen && chosen.isAns;
           feedbackHtml = `
             <div class="feedback-box ${isCorrect ? 'ok' : 'err'}">
-              <div class="feedback-title">${isCorrect ? '정답입니다!' : '틀렸습니다! 왜 틀렸는지 확인해 보세요.'}</div>
+              <div class="feedback-title">${isCorrect ? '정답입니다! (Enter로 다음 문제)' : '틀렸습니다! 왜 틀렸는지 확인해 보세요. (Enter로 다음 문제)'}</div>
               ${!isCorrect ? `<div class="why-wrong"><strong>내가 고른 답(${chosen.text})이 틀린 이유:</strong> ${chosen.reason}</div>` : ''}
               <div class="why-right"><strong>정답(${correctOpt.text}) 해설:</strong> ${q.exp}</div>
               <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
@@ -1915,6 +2423,7 @@
         }
       }
 
+      const starred = isFavorited(q.favKey);
       stage.innerHTML = `
         <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
           <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
@@ -1922,7 +2431,10 @@
             ${isDirect ? `<span class="q-tag" style="background:var(--accent-soft); color:#92400e;">직접 입력</span>` : ''}
             ${q.sourceHint ? `<span style="font-size:0.82rem; color:var(--primary); background:#e0f2fe; padding:3px 10px; border-radius:999px; font-weight:600;">${q.sourceHint}</span>` : ''}
           </div>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-ask-ai-top">✨ AI 힌트·질문</button>
+          <div style="display:flex; gap:6px; align-items:center;">
+            ${q.favKey ? `<button type="button" class="star-btn ${starred ? 'starred' : ''}" id="btn-quiz-fav" title="즐겨찾기">${starred ? '★ 즐겨찾기됨' : '☆ 즐겨찾기'}</button>` : ''}
+            <button type="button" class="btn btn-outline btn-sm" id="btn-ask-ai-top">✨ AI 힌트·질문</button>
+          </div>
         </div>
         <div class="q-prompt">${activePrompt}</div>
         ${extraHtml}
@@ -1931,14 +2443,18 @@
         ${feedbackHtml}
       `;
 
+      const quizFavBtn = document.getElementById('btn-quiz-fav');
+      if (quizFavBtn && q.favKey) {
+        quizFavBtn.addEventListener('click', () => {
+          toggleFavorite(q.favKey);
+          renderQuizQuestion();
+        });
+      }
+
       const topAiBtn = document.getElementById('btn-ask-ai-top');
-      if (topAiBtn) {
-        topAiBtn.addEventListener('click', () => openAiModalWithPrompt(buildQuestionContextPrompt(q)));
-      }
+      if (topAiBtn) topAiBtn.addEventListener('click', () => openAiModalWithPrompt(buildQuestionContextPrompt(q)));
       const fbAiBtn = document.getElementById('btn-ask-ai-q');
-      if (fbAiBtn) {
-        fbAiBtn.addEventListener('click', () => openAiModalWithPrompt(buildQuestionContextPrompt(q)));
-      }
+      if (fbAiBtn) fbAiBtn.addEventListener('click', () => openAiModalWithPrompt(buildQuestionContextPrompt(q)));
 
       const skipBtn = document.getElementById('btn-skip-q');
       if (skipBtn) {
@@ -1946,20 +2462,7 @@
           if (quizState.answered) return;
           quizState.answeredCount += 1;
           recordWrongNote(q, '건너뜀', '문제를 건너뛰어 오답 노트에 저장되었습니다.');
-          if (quizState.isUnlimited) {
-            const typeFilter = document.getElementById('quiz-type').value;
-            const diff = document.getElementById('quiz-diff').value || 'normal';
-            if (quizState.recentSigs.size > 40) quizState.recentSigs.clear();
-            const nextItem = generateSingleQuestion(typeFilter, diff, quizState.recentSigs);
-            quizState.recentSigs.add(nextItem.sig);
-            quizState.questions.push(nextItem.q);
-          }
-          quizState.idx += 1;
-          quizState.answered = false;
-          quizState.selectedIdx = -1;
-          quizState.userTextAnswer = '';
-          quizState.userTextCorrect = false;
-          renderQuizQuestion();
+          goNextQuestion();
         });
       }
 
@@ -2011,6 +2514,7 @@
           inputEl.addEventListener('keydown', (e) => {
             if (e.key === 'Enter') {
               e.preventDefault();
+              e.stopPropagation();
               submitDirect();
             }
           });
@@ -2019,28 +2523,25 @@
       }
 
       const nextBtn = document.getElementById('btn-next-q');
-      if (nextBtn) {
-        nextBtn.addEventListener('click', () => {
-          if (quizState.isUnlimited) {
-            const typeFilter = document.getElementById('quiz-type').value;
-            const diff = document.getElementById('quiz-diff').value || 'normal';
-            if (quizState.recentSigs.size > 40) quizState.recentSigs.clear();
-            const nextItem = generateSingleQuestion(typeFilter, diff, quizState.recentSigs);
-            quizState.recentSigs.add(nextItem.sig);
-            quizState.questions.push(nextItem.q);
-          }
-          quizState.idx += 1;
-          quizState.answered = false;
-          quizState.selectedIdx = -1;
-          quizState.userTextAnswer = '';
-          quizState.userTextCorrect = false;
-          renderQuizQuestion();
-        });
-      }
+      if (nextBtn) nextBtn.addEventListener('click', goNextQuestion);
     }
 
+    // 전역 Enter 키: 정답 확인 후 Enter를 누르면 다음 문제로 이동
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      const aiOpen = document.getElementById('ai-modal-backdrop').classList.contains('open');
+      const visitorOpen = document.getElementById('visitor-modal-backdrop').classList.contains('open');
+      if (aiOpen || visitorOpen) return;
+      const quizPanelActive = document.getElementById('tab-quiz').classList.contains('active');
+      if (!quizPanelActive) return;
+      if (quizState.answered) {
+        e.preventDefault();
+        goNextQuestion();
+      }
+    });
+
     // =========================================================================
-    // 4. 문법·핵심 총정리 렌더링 (미래엔 교과서 문법 5대 영역)
+    // 4. 문법·핵심 총정리 렌더링
     // =========================================================================
     const GRAMMAR_SECTIONS = {
       'g-char': `
@@ -2062,9 +2563,9 @@
           <thead><tr><th>짜임</th><th>구조 설명</th><th>풀이 방식</th><th>학습지 속 예시</th></tr></thead>
           <tbody>
             <tr><td><strong>주술 관계 (主述)</strong></td><td>주어 + 서술어</td><td>‘~가(은) ~하다’</td><td class="hanja">烏飛(까마귀가 날다), 梨落(배가 떨어지다), 舟止(배가 멈추다), 天高(하늘이 높다), 馬肥(말이 살찌다), 水深(물이 깊다)</td></tr>
-            <tr><td><strong>수식 관계 (修飾)</strong></td><td>수식어 + 피수식어</td><td>앞 글자가 뒷 글자를 꾸며 줌</td><td class="hanja">細流(가느다란 물줄기), 蜜語(달콤한 말), 潛龍(숨어 있는 용), 芳名(꽃다운 이름), 草稿(초벌 원고), 溫/十丈(열 길)</td></tr>
-            <tr><td><strong>병렬 관계 (並列)</strong></td><td>대등한 두 글자의 나열</td><td>유사·반대·대등 관계</td><td class="hanja">智慧(유사), 簡潔(유사), 過程(유사), 記錄(유사), 河海(대등), 江河(대등), 本末(반대), 上下(반대)</td></tr>
-            <tr><td><strong>술목 관계 (述目)</strong></td><td>서술어 + 목적어</td><td>‘~을(를) ~하다’ (우리말과 어순 반대)</td><td class="hanja">求劍(칼을 찾다), 殺牛(소를 죽이다), 涉江(강을 건너다), 登龍門(용문에 오르다), 畫蛇(뱀을 그리다), 添足(발을 더하다), 切齒(이를 갈다)</td></tr>
+            <tr><td><strong>수식 관계 (修飾)</strong></td><td>수식어 + 피수식어</td><td>앞 글자가 뒷 글자를 꾸며 줌</td><td class="hanja">細流(가느다란 물줄기), 蜜語(달콤한 말), 潛龍(숨어 있는 용), 芳名(꽃다운 이름), 草稿(초벌 원고), 校長, 班長</td></tr>
+            <tr><td><strong>병렬 관계 (並列)</strong></td><td>대등한 두 글자의 나열</td><td>유사·반대·대등 관계</td><td class="hanja">智慧(유사), 簡潔(유사), 含蓄(유사), 詠歎(유사), 河海(대등), 本末(반대), 上下(반대), 長短(반대)</td></tr>
+            <tr><td><strong>술목 관계 (述目)</strong></td><td>서술어 + 목적어</td><td>‘~을(를) ~하다’ (우리말과 어순 반대)</td><td class="hanja">求劍(칼을 찾다), 殺牛(소를 죽이다), 涉江(강을 건너다), 登龍門(용문에 오르다), 畫蛇(뱀을 그리다), 添足(발을 더하다), 切齒(이를 갈다), 助長(자람을 돕다)</td></tr>
             <tr><td><strong>술보 관계 (述補)</strong></td><td>서술어 + 보어</td><td>‘~에/에게/에서 ~하다’</td><td class="hanja">墜於水(물에 떨어지다), 適江南(강남에 가다), 入水(물에 들어가다)</td></tr>
           </tbody>
         </table>
@@ -2114,8 +2615,21 @@
     }
 
     // =========================================================================
-    // 5. 사전 렌더링
+    // 5. 사전 & 즐겨찾기 렌더링
     // =========================================================================
+    function bindStarAndAiEvents(container) {
+      container.querySelectorAll('.star-btn[data-fav-key]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          toggleFavorite(btn.getAttribute('data-fav-key'));
+          renderDict();
+          renderFavorites();
+        });
+      });
+      container.querySelectorAll('.dict-ai-btn').forEach(btn => {
+        btn.addEventListener('click', () => openAiModalWithPrompt(btn.getAttribute('data-ai-prompt')));
+      });
+    }
+
     function renderDict() {
       const mode = document.getElementById('dict-mode').value;
       const unit = document.getElementById('dict-unit').value;
@@ -2128,34 +2642,49 @@
           (unit === 'all' || x.u === unit) &&
           (!q || x.c.includes(q) || x.r.includes(q) || x.m.toLowerCase().includes(q))
         );
-        countEl.textContent = `총 ${items.length}자 표시 중 (학습지 18쪽 수록)`;
-        listEl.innerHTML = items.map(x => `
-          <div class="dict-card">
-            <div>
-              <span class="unit-chip">${x.u}단원${x.s ? ' · ' + x.s : ''}</span>
-              <div class="big hanja">${x.c}</div>
-              <div><strong>${x.m} ${x.r}</strong></div>
+        countEl.textContent = `총 ${items.length}자 표시 중`;
+        listEl.innerHTML = items.map(x => {
+          const fk = `hanja:${x.c}`;
+          const st = isFavorited(fk);
+          return `
+            <div class="dict-card">
+              <div>
+                <div class="dict-card-top">
+                  <span class="unit-chip">${x.u}단원${x.s ? ' · ' + x.s : ''}</span>
+                  <button type="button" class="star-btn ${st ? 'starred' : ''}" data-fav-key="${fk}" title="즐겨찾기">${st ? '★' : '☆'}</button>
+                </div>
+                <div class="big hanja">${x.c}</div>
+                <div><strong>${x.m} ${x.r}</strong></div>
+              </div>
+              <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="한자 '${x.c}(${x.m} ${x.r})'의 부수, 짜임, 그리고 이 한자가 들어가는 자주 쓰이는 한자어를 쉽게 설명해 주세요.">✨ AI 질문</button>
             </div>
-            <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="한자 '${x.c}(${x.m} ${x.r})'의 부수, 짜임, 그리고 이 한자가 들어가는 자주 쓰이는 한자어를 쉽게 설명해 주세요.">✨ AI 질문</button>
-          </div>
-        `).join('') || '<p>검색 결과가 없습니다.</p>';
+          `;
+        }).join('') || '<p>검색 결과가 없습니다.</p>';
       } else if (mode === 'idioms') {
         const items = IDIOMS_DB.filter(x =>
           (unit === 'all' || x.u === unit) &&
-          (!q || x.w.includes(q) || x.r.includes(q) || x.surf.includes(q) || x.inner.includes(q))
+          (!q || x.w.includes(q) || x.r.includes(q) || x.surf.includes(q) || x.inner.includes(q) || (x.proverb && x.proverb.includes(q)))
         );
         countEl.textContent = `총 ${items.length}개 성어·어휘 표시 중`;
-        listEl.innerHTML = items.map(x => `
-          <div class="dict-card" style="grid-column: span 1;">
-            <div>
-              <span class="unit-chip">${x.u}단원</span>
-              <div class="big hanja">${x.w} <span style="font-size:0.95rem; font-weight:600; color:var(--muted);">(${x.r})</span></div>
-              <div class="sub"><strong>겉뜻:</strong> ${x.surf}</div>
-              <div class="sub" style="margin-top:4px; color:var(--text);"><strong>속뜻:</strong> ${x.inner}</div>
+        listEl.innerHTML = items.map(x => {
+          const fk = `idiom:${x.w}`;
+          const st = isFavorited(fk);
+          return `
+            <div class="dict-card">
+              <div>
+                <div class="dict-card-top">
+                  <span class="unit-chip">${x.u}단원</span>
+                  <button type="button" class="star-btn ${st ? 'starred' : ''}" data-fav-key="${fk}" title="즐겨찾기">${st ? '★' : '☆'}</button>
+                </div>
+                <div class="big hanja">${x.w} <span style="font-size:0.95rem; font-weight:600; color:var(--muted);">(${x.r})</span></div>
+                <div class="sub"><strong>겉뜻:</strong> ${x.surf}</div>
+                <div class="sub" style="margin-top:4px; color:var(--text);"><strong>속뜻:</strong> ${x.inner}</div>
+                ${x.proverb ? `<div class="sub" style="margin-top:4px; color:var(--primary);"><strong>속담:</strong> ${x.proverb}</div>` : ''}
+              </div>
+              <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="성어/어휘 '${x.w}(${x.r})'의 겉뜻(${x.surf}), 속뜻, 유래, 시험 출제 포인트를 쉽게 설명해 주세요.">✨ AI 질문</button>
             </div>
-            <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="성어/어휘 '${x.w}(${x.r})'의 겉뜻(${x.surf}), 속뜻, 유래, 시험 출제 포인트를 쉽게 설명해 주세요.">✨ AI 질문</button>
-          </div>
-        `).join('') || '<p>검색 결과가 없습니다.</p>';
+          `;
+        }).join('') || '<p>검색 결과가 없습니다.</p>';
       } else if (mode === 'homophones') {
         const items = HOMOPHONE_GROUPS.filter(g =>
           !q || g.r.includes(q) || g.chars.some(ch => ch.c.includes(q) || ch.m.includes(q))
@@ -2165,7 +2694,7 @@
           <div class="dict-card">
             <div>
               <span class="unit-chip">음: ‘${g.r}’</span>
-              <div style="margin-top:4px;">
+              <div style="margin-top:6px;">
                 ${g.chars.map(ch => `<div style="margin-bottom:3px;"><span class="hanja" style="font-size:1.15rem; color:var(--primary);">${ch.c}</span> — ${ch.m} ${g.r}</div>`).join('')}
               </div>
             </div>
@@ -2182,7 +2711,7 @@
           <div class="dict-card">
             <div>
               <span class="unit-chip">${g.units.join('·')}단원</span>
-              <div style="font-weight:800; color:var(--primary); margin-bottom:6px;">${g.title}</div>
+              <div style="font-weight:800; color:var(--primary); margin:6px 0;">${g.title}</div>
               <div style="margin-bottom:6px;">
                 ${g.chars.map(ch => `<div style="margin-bottom:3px;"><span class="hanja" style="font-size:1.15rem; color:var(--primary);">${ch.c}</span> — ${ch.m} ${ch.r}</div>`).join('')}
               </div>
@@ -2193,9 +2722,111 @@
         `).join('') || '<p>검색 결과가 없습니다.</p>';
       }
 
-      listEl.querySelectorAll('.dict-ai-btn').forEach(btn => {
-        btn.addEventListener('click', () => openAiModalWithPrompt(btn.getAttribute('data-ai-prompt')));
+      bindStarAndAiEvents(listEl);
+    }
+
+    function renderFavorites() {
+      const listEl = document.getElementById('fav-list');
+      const countEl = document.getElementById('fav-count');
+      countEl.textContent = `즐겨찾기한 항목: 총 ${favorites.length}개`;
+      if (favorites.length === 0) {
+        listEl.innerHTML = '<p style="color:var(--muted); grid-column: 1 / -1;">아직 즐겨찾기한 한자나 성어가 없습니다. 퀴즈나 사전에서 별표(☆)를 눌러 추가해 보세요!</p>';
+        return;
+      }
+
+      const cards = [];
+      favorites.forEach(fk => {
+        if (fk.startsWith('hanja:')) {
+          const ch = fk.slice(6);
+          const x = HANJA_DB.find(h => h.c === ch);
+          if (x) {
+            cards.push(`
+              <div class="dict-card">
+                <div>
+                  <div class="dict-card-top">
+                    <span class="unit-chip">${x.u}단원${x.s ? ' · ' + x.s : ''}</span>
+                    <button type="button" class="star-btn starred" data-fav-key="${fk}" title="즐겨찾기 해제">★</button>
+                  </div>
+                  <div class="big hanja">${x.c}</div>
+                  <div><strong>${x.m} ${x.r}</strong></div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="한자 '${x.c}(${x.m} ${x.r})'의 부수, 짜임, 예시 어휘를 쉽게 설명해 주세요.">✨ AI 질문</button>
+              </div>
+            `);
+          }
+        } else if (fk.startsWith('idiom:')) {
+          const w = fk.slice(6);
+          const x = IDIOMS_DB.find(i => i.w === w);
+          if (x) {
+            cards.push(`
+              <div class="dict-card">
+                <div>
+                  <div class="dict-card-top">
+                    <span class="unit-chip">${x.u}단원 성어·어휘</span>
+                    <button type="button" class="star-btn starred" data-fav-key="${fk}" title="즐겨찾기 해제">★</button>
+                  </div>
+                  <div class="big hanja">${x.w} <span style="font-size:0.95rem; color:var(--muted);">(${x.r})</span></div>
+                  <div class="sub"><strong>겉뜻:</strong> ${x.surf}</div>
+                  <div class="sub" style="margin-top:4px; color:var(--text);"><strong>속뜻:</strong> ${x.inner}</div>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm dict-ai-btn" style="margin-top:8px;" data-ai-prompt="성어/어휘 '${x.w}(${x.r})'의 뜻과 시험 포인트를 쉽게 설명해 주세요.">✨ AI 질문</button>
+              </div>
+            `);
+          }
+        }
       });
+
+      listEl.innerHTML = cards.join('');
+      bindStarAndAiEvents(listEl);
+    }
+
+    function buildFavoriteQuestions() {
+      const qs = [];
+      favorites.forEach(fk => {
+        if (fk.startsWith('hanja:')) {
+          const ch = fk.slice(6);
+          const target = HANJA_DB.find(h => h.c === ch);
+          if (!target) return;
+          const wrongs = shuffle(HANJA_DB.filter(x => x.c !== target.c)).slice(0, 3);
+          qs.push({
+            type: 'reading',
+            tag: `즐겨찾기 · ${UNIT_NAMES[target.u] || target.u + '과'}`,
+            favKey: fk,
+            prompt: '즐겨찾기한 다음 한자의 뜻과 음으로 바른 것은?',
+            hero: target.c,
+            options: shuffle([
+              { text: `${target.m} ${target.r}`, isAns: true, reason: `정답! ${target.c}는 '${target.m} ${target.r}'입니다.` },
+              ...wrongs.map(p => ({ text: `${p.m} ${p.r}`, isAns: false, reason: `${p.c}의 뜻과 음입니다.` }))
+            ]),
+            directPrompt: '즐겨찾기한 다음 한자의 뜻과 음을 직접 입력하시오.',
+            directAnswers: [`${target.m} ${target.r}`, `${stripParens(target.m)} ${target.r}`, target.r],
+            directHint: '뜻과 음(예: 나무 목) 또는 음을 입력하세요.',
+            exp: `${target.c}는 '${target.m} ${target.r}'입니다.`
+          });
+        } else if (fk.startsWith('idiom:')) {
+          const w = fk.slice(6);
+          const item = IDIOMS_DB.find(i => i.w === w);
+          if (!item) return;
+          const wrongs = shuffle(IDIOMS_DB.filter(x => x.w !== item.w)).slice(0, 3);
+          qs.push({
+            type: 'idiom_meaning',
+            tag: `즐겨찾기 · ${UNIT_NAMES[item.u] || item.u + '과'}`,
+            favKey: fk,
+            prompt: '즐겨찾기한 다음 성어(어휘)의 속뜻으로 바른 것은?',
+            hero: `${item.w} (${item.r})`,
+            options: shuffle([
+              { text: item.inner, isAns: true, reason: `정답! ${item.w}(${item.r})의 속뜻입니다.` },
+              ...wrongs.map(x => ({ text: x.inner, isAns: false, reason: `${x.w}(${x.r})의 속뜻입니다.` }))
+            ]),
+            directHero: item.w,
+            directPrompt: '즐겨찾기한 다음 성어(어휘)의 독음을 입력하시오.',
+            directAnswers: [item.r],
+            directHint: '한글 독음을 입력하세요.',
+            exp: `${item.w}(${item.r}): [겉뜻] ${item.surf} / [속뜻] ${item.inner}`
+          });
+        }
+      });
+      return qs;
     }
 
     // =========================================================================
@@ -2267,20 +2898,19 @@
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab') === name));
       document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
       if (name === 'wrong') renderWrongNotes();
+      if (name === 'fav') renderFavorites();
+      if (name === 'dict') renderDict();
+      if (name === 'exam' && examState.questions.length === 0) startExam();
     }
 
     // =========================================================================
-    // 7. 단원 복수 선택 UI 로직 ('없음'과 개별 단원 상호 배타 처리)
+    // 7. 단원 복수 선택 UI ('없음'과 개별 단원 상호 배타 처리)
     // =========================================================================
     function syncUnitFilterUI() {
-      const pills = document.querySelectorAll('#unit-filter-bar .unit-pill');
-      pills.forEach(p => {
+      document.querySelectorAll('#unit-filter-bar .unit-pill').forEach(p => {
         const u = p.getAttribute('data-unit');
-        if (u === 'none') {
-          p.classList.toggle('active', selectedUnits.length === 0);
-        } else {
-          p.classList.toggle('active', selectedUnits.includes(u));
-        }
+        if (u === 'none') p.classList.toggle('active', selectedUnits.length === 0);
+        else p.classList.toggle('active', selectedUnits.includes(u));
       });
     }
 
@@ -2288,15 +2918,10 @@
       pill.addEventListener('click', () => {
         const u = pill.getAttribute('data-unit');
         if (u === 'none') {
-          // 없음을 누르면 전부 해제(=전체 출제)
           selectedUnits = [];
         } else {
-          // 개별 단원 복수 선택 시 '없음'은 자동 해제
-          if (selectedUnits.includes(u)) {
-            selectedUnits = selectedUnits.filter(x => x !== u);
-          } else {
-            selectedUnits.push(u);
-          }
+          if (selectedUnits.includes(u)) selectedUnits = selectedUnits.filter(x => x !== u);
+          else selectedUnits.push(u);
         }
         syncUnitFilterUI();
         startQuiz();
@@ -2304,13 +2929,50 @@
     });
 
     // =========================================================================
-    // 8. AI 튜터 (화면 내 Gemini API 호출 + 키 없을 때 외부 Gemini 열기)
+    // 8. 방문자 이름 입력 모달
+    // =========================================================================
+    function initVisitorName() {
+      let savedName = '';
+      try { savedName = localStorage.getItem(VISITOR_NAME_STORAGE) || ''; } catch (e) {}
+      const chip = document.getElementById('btn-change-name');
+      const modal = document.getElementById('visitor-modal-backdrop');
+      const input = document.getElementById('visitor-name-input');
+      if (savedName) {
+        chip.textContent = `방문자: ${savedName}`;
+        sendVisitLog(savedName);
+      } else {
+        modal.classList.add('open');
+        setTimeout(() => input.focus(), 50);
+      }
+
+      chip.addEventListener('click', () => {
+        input.value = savedName;
+        modal.classList.add('open');
+        setTimeout(() => input.focus(), 50);
+      });
+
+      const saveName = () => {
+        const val = input.value.trim();
+        if (!val) { input.focus(); return; }
+        savedName = val;
+        try { localStorage.setItem(VISITOR_NAME_STORAGE, val); } catch (e) {}
+        chip.textContent = `방문자: ${val}`;
+        modal.classList.remove('open');
+        sendVisitLog(val);
+      };
+
+      document.getElementById('btn-save-visitor').addEventListener('click', saveName);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); saveName(); }
+      });
+    }
+
+    // =========================================================================
+    // 9. AI 튜터
     // =========================================================================
     const AI_KEY_STORAGE = 'hanmun_gemini_api_key_v1';
     let aiApiKey = '';
-    try {
-      aiApiKey = localStorage.getItem(AI_KEY_STORAGE) || '';
-    } catch (e) { /* sandbox safe */ }
+    try { aiApiKey = localStorage.getItem(AI_KEY_STORAGE) || ''; } catch (e) {}
 
     function updateAiKeyUi() {
       const statusEl = document.getElementById('ai-key-status');
@@ -2375,9 +3037,7 @@
     function openAiModalWithPrompt(prefill = '') {
       document.getElementById('ai-modal-backdrop').classList.add('open');
       const input = document.getElementById('ai-question-input');
-      if (prefill) {
-        input.value = prefill;
-      }
+      if (prefill) input.value = prefill;
       input.focus();
     }
 
@@ -2386,11 +3046,8 @@
       document.getElementById('ai-modal-backdrop').classList.remove('open');
     });
     document.getElementById('ai-modal-backdrop').addEventListener('click', (e) => {
-      if (e.target.id === 'ai-modal-backdrop') {
-        document.getElementById('ai-modal-backdrop').classList.remove('open');
-      }
+      if (e.target.id === 'ai-modal-backdrop') document.getElementById('ai-modal-backdrop').classList.remove('open');
     });
-
     document.getElementById('btn-save-key').addEventListener('click', () => {
       const val = document.getElementById('ai-api-key-input').value.trim();
       if (!val) return;
@@ -2399,36 +3056,27 @@
       updateAiKeyUi();
       appendAiMsg('API 키가 저장되었습니다! 이제 여기에 바로 질문하시면 즉시 답변해 드릴게요.', 'bot');
     });
-
     document.getElementById('btn-clear-key').addEventListener('click', () => {
       aiApiKey = '';
       try { localStorage.removeItem(AI_KEY_STORAGE); } catch (e) {}
       updateAiKeyUi();
     });
-
     document.getElementById('btn-send-ai').addEventListener('click', () => {
       askAiInPage(document.getElementById('ai-question-input').value);
     });
     document.getElementById('ai-question-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        askAiInPage(e.target.value);
-      }
+      if (e.key === 'Enter') { e.preventDefault(); askAiInPage(e.target.value); }
     });
-
     document.getElementById('btn-open-gemini-ext').addEventListener('click', async () => {
       const q = document.getElementById('ai-question-input').value.trim() ||
         (quizState.questions[quizState.idx] ? buildQuestionContextPrompt(quizState.questions[quizState.idx]) : '미래엔 고등학교 한문 기말고사 핵심 내용을 알려주세요.');
-      try {
-        await navigator.clipboard.writeText(q);
-      } catch (e) { /* clipboard optional */ }
+      try { await navigator.clipboard.writeText(q); } catch (e) {}
       window.open('https://gemini.google.com/app', '_blank', 'noopener');
     });
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
     });
-
     document.getElementById('btn-new-quiz').addEventListener('click', () => startQuiz());
     document.getElementById('quiz-type').addEventListener('change', () => startQuiz());
     document.getElementById('quiz-count').addEventListener('change', () => startQuiz());
@@ -2457,6 +3105,22 @@
     document.getElementById('dict-unit').addEventListener('change', renderDict);
     document.getElementById('dict-search').addEventListener('input', renderDict);
 
+    document.getElementById('btn-quiz-fav').addEventListener('click', () => {
+      const qs = buildFavoriteQuestions();
+      if (qs.length === 0) {
+        alert('즐겨찾기한 한자나 성어가 없습니다. 별표(☆)를 눌러 먼저 추가해 주세요!');
+        return;
+      }
+      switchTab('quiz');
+      startQuiz(qs, true);
+    });
+    document.getElementById('btn-clear-fav').addEventListener('click', () => {
+      favorites = [];
+      saveFavorites();
+      renderFavorites();
+      renderDict();
+    });
+
     document.getElementById('btn-retry-all-notes').addEventListener('click', () => {
       const combined = [...wrongNotes, ...recoveredNotes];
       if (combined.length === 0) return;
@@ -2464,33 +3128,356 @@
       switchTab('quiz');
       startQuiz(qs, true);
     });
-
     document.getElementById('btn-retry-wrong-only').addEventListener('click', () => {
       if (wrongNotes.length === 0) return;
       const qs = wrongNotes.map(w => ({ ...w.q, options: shuffle(w.q.options) }));
       switchTab('quiz');
       startQuiz(qs, true);
     });
-
     document.getElementById('btn-clear-wrong').addEventListener('click', () => {
       wrongNotes = [];
       saveAllNotes();
       renderWrongNotes();
     });
-
     document.getElementById('btn-clear-recovered').addEventListener('click', () => {
       recoveredNotes = [];
       saveAllNotes();
       renderWrongNotes();
     });
 
+
+    // =========================================================================
+    // 10. 실전 시험지 (10문제 / 20문제 즉석 생성 · 100점 만점 배점 · 응용 문항)
+    // =========================================================================
+    const APPLIED_EXAM_QUESTIONS = [
+      {
+        u: '10',
+        prompt: '[응용] 다음 중 ‘長’의 쓰임이 나머지 셋과 <u>다른</u> 하나가 들어간 문장은?',
+        box: '① 學校의 校長 선생님께서 훈화를 하셨다.<br>② 우리 班長은 학급 회의를 잘 이끈다.<br>③ 식물이 햇빛을 받아 빠르게 成長하였다.<br>④ 班長 선거에서 친구들의 지지를 받았다.',
+        options: [
+          { text: '③ 成長 (자라다)', isAns: true, reason: '정답! 成長의 長은 ‘자라다’, 나머지 校長·班長의 長은 ‘우두머리’입니다.' },
+          { text: '① 校長', isAns: false, reason: '校長의 長은 ‘우두머리’ 뜻입니다.' },
+          { text: '② 班長', isAns: false, reason: '班長의 長은 ‘우두머리’ 뜻입니다.' },
+          { text: '④ 班長', isAns: false, reason: '班長의 長은 ‘우두머리’ 뜻입니다.' }
+        ],
+        exp: '10단원 어휘력: 成長(자라다) vs 校長·班長(우두머리)의 다의어 구분 응용 문제입니다.'
+      },
+      {
+        u: '10',
+        prompt: '[응용] 다음 두 고사성어의 <strong>공통적인 교훈</strong>으로 가장 알맞은 것은?',
+        hero: '守株待兔 (수주대토)  ·  刻舟求劍 (각주구검)',
+        options: [
+          { text: '상황과 시대의 변화를 보지 못하고 낡은 방식이나 우연만 고집하면 어리석다.', isAns: true, reason: '정답! 두 성어 모두 변화에 적응하지 못하고 융통성 없이 고집하는 태도를 경계합니다.' },
+          { text: '작은 힘이라도 꾸준히 모으면 불가능해 보이는 큰일도 이룰 수 있다.', isAns: false, reason: '이는 愚公移山(우공이산)이나 積功之塔(적공지탑)의 교훈입니다.' },
+          { text: '인생의 복과 화는 예측하기 어려우니 일희일비하지 말아야 한다.', isAns: false, reason: '이는 塞翁之馬(새옹지마)의 교훈입니다.' },
+          { text: '잘 끝난 일에 불필요한 것을 덧붙이면 오히려 일을 망친다.', isAns: false, reason: '이는 畫蛇添足(화사첨족)의 교훈입니다.' }
+        ],
+        exp: '04단원 《수주대토》와 10단원 《각주구검》은 모두 융통성 없이 낡은 생각·우연만 고집하는 어리석음을 경계합니다.'
+      },
+      {
+        u: '08',
+        prompt: '[응용] 다음 한문 문장의 빈칸 ㉠, ㉡에 들어갈 글자와 그 풀이가 바르게 짝지어진 것은?',
+        hero: '河海( ㉠ )擇細流 故로 能成其( ㉡ )',
+        options: [
+          { text: '㉠ 不(불: 가리지 않다) — ㉡ 大(대: 큼)', isAns: true, reason: '정답! 강과 바다는 작은 물줄기를 가리지(不擇) 않으므로 그 큼(其大)을 이룰 수 있습니다.' },
+          { text: '㉠ 無(무: 없다) — ㉡ 小(소: 작음)', isAns: false, reason: '동사 擇(가리다) 앞의 부정은 不을 쓰며, 뒤에는 其大(그 큼)가 와야 합니다.' },
+          { text: '㉠ 不(부: 가리지 않다) — ㉡ 大(대: 큼)', isAns: false, reason: '擇(택)의 첫소리가 ㄷ·ㅈ이 아니므로 不은 ‘부’가 아니라 ‘불’로 읽어야 합니다.' },
+          { text: '㉠ 而(이: 그리고) — ㉡ 細(세: 가늘다)', isAns: false, reason: '문맥상 부정어 不과 ‘큼’을 뜻하는 大가 들어가야 합니다.' }
+        ],
+        exp: '08단원 본문 응용: 不擇(불택)의 독음 규칙과 문맥 빈칸을 함께 묻는 고난도 문제입니다.'
+      },
+      {
+        u: '10',
+        prompt: '[응용] 다음 문장에서 밑줄 친 <strong>‘之’</strong>와 문법적 쓰임(품사)이 <u>같은</u> 것은?',
+        hero: '趨而往視<u>之</u> (10단원 《조장》)',
+        options: [
+          { text: '入水求<u>之</u>라 (물에 들어가 그것을 찾았다)', isAns: true, reason: '정답! 두 문장 모두 동사 뒤 목적어 자리에 쓰여 ‘그것(싹 / 칼)’을 가리키는 대명사입니다.' },
+          { text: '塞翁<u>之</u>馬 (변방 늙은이의 말)', isAns: false, reason: '명사 사이를 잇는 관형격 어조사(‘~의’)입니다.' },
+          { text: '積功<u>之</u>塔 (공을 들여 쌓은 탑)', isAns: false, reason: '앞말이 뒤 명사를 꾸미게 하는 관형격 어조사(‘~하는’)입니다.' },
+          { text: '無名<u>之</u>草 (이름 없는 풀)', isAns: false, reason: '관형격 어조사(‘~하는’)로 쓰였습니다.' }
+        ],
+        exp: '‘趨而往視之’와 ‘入水求之’의 之는 모두 앞의 사물을 가리키는 대명사(‘그것’)입니다.'
+      },
+      {
+        u: '06',
+        prompt: '[응용] 단어의 짜임이 <strong>‘서술어 + 목적어(술목 관계)’</strong>로 이루어진 것끼리만 묶인 것은?',
+        options: [
+          { text: '求劍(구검), 畫蛇(화사), 助長(조장)', isAns: true, reason: '정답! 칼을 찾다(求+劍), 뱀을 그리다(畫+蛇), 자람을 돕다(助+長) 모두 술목 관계입니다.' },
+          { text: '烏飛(오비), 天高(천고), 馬肥(마비)', isAns: false, reason: '모두 ‘주어 + 서술어’인 주술 관계입니다.' },
+          { text: '細流(세류), 蜜語(밀어), 校長(교장)', isAns: false, reason: '모두 앞 글자가 뒤 글자를 꾸미는 수식 관계입니다.' },
+          { text: '智慧(지혜), 長短(장단), 河海(하해)', isAns: false, reason: '모두 대등·유사·반대 글자가 나란히 놓인 병렬 관계입니다.' }
+        ],
+        exp: '단어의 5가지 짜임(주술·수식·병렬·술목·술보)을 한 번에 구분하는 응용 문항입니다.'
+      },
+      {
+        u: '04',
+        prompt: '[응용] 다음 상황에 어울리는 <strong>단어(성어)</strong>와 <strong>유래 인물</strong>이 바르게 짝지어진 것은?',
+        box: '모두가 불가능하다며 비웃었지만, 대를 이어서라도 목표를 이루겠다는 각오로 끝내 해냈다.',
+        options: [
+          { text: '愚公移山(우공이산) — 우공', isAns: true, reason: '정답! 90세 노인 우공이 자손 대대로 산을 옮기려 한 이야기에서 유래했습니다.' },
+          { text: '守株待兔(수주대토) — 이응', isAns: false, reason: '이응은 登龍門(등용문)의 유래 인물입니다.' },
+          { text: '畫蛇添足(화사첨족) — 혜소', isAns: false, reason: '혜소는 群鷄一鶴(군계일학)의 유래 인물입니다.' },
+          { text: '刻舟求劍(각주구검) — 새옹', isAns: false, reason: '새옹은 塞翁之馬(새옹지마)의 유래 인물입니다.' }
+        ],
+        exp: '상황 추론과 고사성어 유래 인물을 결합한 응용 문제입니다.'
+      }
+    ];
+
+    let examState = {
+      questions: [],
+      answers: {},
+      graded: false,
+      seconds: 0,
+      timerId: null
+    };
+
+    function formatExamTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function stopExamTimer() {
+      if (examState.timerId) {
+        clearInterval(examState.timerId);
+        examState.timerId = null;
+      }
+    }
+
+    function buildExamQuestionByDiff(diff, usedSigs) {
+      const easyTypes = ['reading', 'reading_sound', 'hanja_from_sound', 'hanja_from_clue', 'char_struct'];
+      const normalTypes = ['reading_both', 'same_sound_or_meaning', 'homophone', 'similar_hanja', 'word_struct', 'idiom_meaning', 'situation'];
+      const hardTypes = ['applied', 'idiom_proverb', 'idiom_person', 'hanja_situation', 'context_grammar', 'order'];
+
+      for (let tries = 0; tries < 25; tries++) {
+        let q;
+        if (diff === 'hard' && Math.random() < 0.45) {
+          const pool = getActiveUnitPool(APPLIED_EXAM_QUESTIONS);
+          const src = pool.length ? pool : APPLIED_EXAM_QUESTIONS;
+          const base = src[Math.floor(Math.random() * src.length)];
+          q = {
+            ...base,
+            type: 'applied',
+            tag: '응용 문항',
+            options: shuffle(base.options)
+          };
+        } else {
+          const list = diff === 'easy' ? easyTypes : (diff === 'normal' ? normalTypes : hardTypes.filter(t => t !== 'applied'));
+          const avail = getAvailableAllTypesForSelectedUnits();
+          const filtered = list.filter(t => t.startsWith('reading') || avail.includes(t));
+          const chosenType = (filtered.length ? filtered : avail)[Math.floor(Math.random() * (filtered.length ? filtered : avail).length)];
+          const res = generateSingleQuestion(chosenType, diff, usedSigs);
+          q = res.q;
+        }
+        const sig = getQuestionSig(q);
+        if (!usedSigs.has(sig) || tries > 18) {
+          usedSigs.add(sig);
+          return q;
+        }
+      }
+      return generateSingleQuestion('all', diff, usedSigs).q;
+    }
+
+    function startExam() {
+      stopExamTimer();
+      const count = parseInt(document.getElementById('exam-count').value, 10) || 10;
+      // 100점 만점 배점 분산: 10문제 = 쉬움3(8점)+보통4(10점)+어려움3(12점)=100점 / 20문제 = 쉬움6(4점)+보통8(5점)+어려움6(6점)=100점
+      const plan = count === 20
+        ? [
+            ...Array(6).fill({ diff: 'easy', label: '쉬움', pts: 4 }),
+            ...Array(8).fill({ diff: 'normal', label: '보통', pts: 5 }),
+            ...Array(6).fill({ diff: 'hard', label: '어려움(응용)', pts: 6 })
+          ]
+        : [
+            ...Array(3).fill({ diff: 'easy', label: '쉬움', pts: 8 }),
+            ...Array(4).fill({ diff: 'normal', label: '보통', pts: 10 }),
+            ...Array(3).fill({ diff: 'hard', label: '어려움(응용)', pts: 12 })
+          ];
+
+      const usedSigs = new Set();
+      const questions = plan.map((slot, idx) => {
+        const q = buildExamQuestionByDiff(slot.diff, usedSigs);
+        return { ...q, examNum: idx + 1, diff: slot.diff, diffLabel: slot.label, pts: slot.pts };
+      });
+
+      examState = {
+        questions,
+        answers: {},
+        graded: false,
+        seconds: 0,
+        timerId: setInterval(() => {
+          examState.seconds += 1;
+          const el = document.getElementById('exam-timer');
+          if (el) el.textContent = `경과 시간: ${formatExamTime(examState.seconds)}`;
+        }, 1000)
+      };
+      document.getElementById('exam-timer').textContent = '경과 시간: 00:00';
+      renderExamPaper();
+    }
+
+    function renderExamPaper() {
+      const wrap = document.getElementById('exam-paper-wrap');
+      const qs = examState.questions;
+      const totalCount = qs.length;
+      const circleNums = ['①', '②', '③', '④', '⑤'];
+
+      let scoreBannerHtml = '';
+      if (examState.graded) {
+        let earned = 0;
+        let correctCnt = 0;
+        qs.forEach((q, idx) => {
+          const sel = examState.answers[idx];
+          if (sel !== undefined && q.options[sel] && q.options[sel].isAns) {
+            earned += q.pts;
+            correctCnt += 1;
+          }
+        });
+        scoreBannerHtml = `
+          <div class="exam-score-banner">
+            <div style="font-size:0.95rem; opacity:0.9;">실전 모의고사 채점 결과</div>
+            <div style="font-size:2.1rem; font-weight:900; margin:4px 0;">${earned}점 / 100점</div>
+            <div style="font-size:0.92rem; opacity:0.92;">정답 ${correctCnt} / ${totalCount}문항 · 소요 시간 ${formatExamTime(examState.seconds)}</div>
+            <div style="margin-top:12px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+              <button type="button" class="btn btn-accent" id="btn-exam-new-after">새 시험지 풀기</button>
+              <button type="button" class="btn btn-outline" id="btn-exam-go-wrong" style="background:#fff;">오답 노트 확인 (${wrongNotes.length})</button>
+            </div>
+          </div>
+        `;
+      }
+
+      const itemsHtml = qs.map((q, idx) => {
+        const sel = examState.answers[idx];
+        const diffCls = q.diff === 'easy' ? 'diff-easy' : (q.diff === 'normal' ? 'diff-normal' : 'diff-hard');
+        let itemCls = 'exam-q-item';
+        if (examState.graded) {
+          const ok = sel !== undefined && q.options[sel] && q.options[sel].isAns;
+          itemCls += ok ? ' graded-ok' : ' graded-err';
+        }
+
+        let extraHtml = '';
+        if (q.hero) extraHtml += `<div class="q-hanja-hero hanja" style="font-size:1.75rem; padding:10px;">${q.hero}</div>`;
+        if (q.box) extraHtml += `<div class="q-box">${q.box}</div>`;
+        if (q.orderChars) {
+          const cells = q.orderChars.map((ch, i) => `
+            <div class="order-cell"><span class="ch hanja">${ch}</span><span class="ix">${['①','②','③','④','⑤','⑥','⑦'][i]}</span></div>
+          `).join('');
+          extraHtml += `<div class="q-box"><div class="order-chip-row">${cells}</div></div>`;
+        }
+
+        const optsHtml = q.options.map((opt, oi) => {
+          let cls = 'opt-btn';
+          if (examState.graded) {
+            if (opt.isAns) cls += ' correct';
+            else if (sel === oi) cls += ' wrong';
+          } else if (sel === oi) {
+            cls += ' correct';
+          }
+          return `
+            <button type="button" class="${cls}" data-qidx="${idx}" data-oidx="${oi}" ${examState.graded ? 'disabled' : ''}>
+              <span class="opt-num">${circleNums[oi]}</span>
+              <span class="hanja-opt">${opt.text}</span>
+            </button>
+          `;
+        }).join('');
+
+        let gradedFeedback = '';
+        if (examState.graded) {
+          const correctOpt = q.options.find(o => o.isAns);
+          const chosen = sel !== undefined ? q.options[sel] : null;
+          const isOk = chosen && chosen.isAns;
+          gradedFeedback = `
+            <div class="feedback-box ${isOk ? 'ok' : 'err'}" style="margin-top:12px;">
+              <div class="feedback-title">${isOk ? `정답 (+${q.pts}점)` : `오답 (0점 / 배점 ${q.pts}점)`}</div>
+              ${!isOk ? `<div class="why-wrong"><strong>내 선택(${chosen ? chosen.text : '미선택'}):</strong> ${chosen ? chosen.reason : '답안을 선택하지 않았습니다.'}</div>` : ''}
+              <div class="why-right"><strong>정답(${correctOpt.text}) 해설:</strong> ${q.exp}</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="${itemCls}">
+            <div class="exam-q-top">
+              <span class="exam-q-num">${q.examNum}번</span>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <span class="q-tag">${q.tag}</span>
+                <span class="diff-badge ${diffCls}">${q.diffLabel} · ${q.pts}점</span>
+              </div>
+            </div>
+            <div class="q-prompt" style="margin-top:4px;">${q.prompt}</div>
+            ${extraHtml}
+            <div class="options-list">${optsHtml}</div>
+            ${gradedFeedback}
+          </div>
+        `;
+      }).join('');
+
+      const unitSummary = selectedUnits.length ? selectedUnits.map(u => u + '단원').join(', ') : '전 범위';
+      wrap.innerHTML = `
+        <div class="exam-paper">
+          ${scoreBannerHtml}
+          <div class="exam-header-box">
+            <div>
+              <h2 style="margin:0 0 4px; color:var(--primary); font-size:1.25rem;">고등학교 한문 기말고사 실전 시험지</h2>
+              <div style="font-size:0.86rem; color:var(--muted);">출제 범위: ${unitSummary} · 총 ${totalCount}문항 · 100점 만점</div>
+            </div>
+            <div style="font-size:0.86rem; font-weight:700; color:var(--primary);">응답 완료: ${Object.keys(examState.answers).length} / ${totalCount}</div>
+          </div>
+          ${itemsHtml}
+          ${!examState.graded ? `
+            <div style="text-align:center; margin-top:20px;">
+              <button type="button" class="btn btn-accent" id="btn-grade-exam" style="padding:13px 28px; font-size:1.05rem;">시험지 제출하고 100점 채점하기</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      if (!examState.graded) {
+        wrap.querySelectorAll('.opt-btn[data-qidx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qi = parseInt(btn.getAttribute('data-qidx'), 10);
+            const oi = parseInt(btn.getAttribute('data-oidx'), 10);
+            examState.answers[qi] = oi;
+            renderExamPaper();
+          });
+        });
+        const gradeBtn = document.getElementById('btn-grade-exam');
+        if (gradeBtn) {
+          gradeBtn.addEventListener('click', () => {
+            stopExamTimer();
+            examState.graded = true;
+            qs.forEach((q, idx) => {
+              const sel = examState.answers[idx];
+              const chosen = sel !== undefined ? q.options[sel] : null;
+              if (chosen && chosen.isAns) {
+                markQuestionRecovered(q);
+              } else {
+                recordWrongNote(q, chosen ? chosen.text : '미선택(시험지)', chosen ? chosen.reason : '시험지에서 답을 고르지 않았습니다.');
+              }
+            });
+            renderExamPaper();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+      } else {
+        const newAfter = document.getElementById('btn-exam-new-after');
+        if (newAfter) newAfter.addEventListener('click', startExam);
+        const goWrong = document.getElementById('btn-exam-go-wrong');
+        if (goWrong) goWrong.addEventListener('click', () => switchTab('wrong'));
+      }
+    }
+
+    document.getElementById('btn-new-exam').addEventListener('click', startExam);
+    document.getElementById('exam-count').addEventListener('change', startExam);
+
     // 초기화
     updateAiKeyUi();
+    saveFavorites();
     saveAllNotes();
     syncUnitFilterUI();
     renderGrammar('g-char');
     renderDict();
     startQuiz();
+    initVisitorName();
   </script>
 </body>
 </html>
