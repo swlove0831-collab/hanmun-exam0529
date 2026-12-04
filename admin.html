@@ -62,7 +62,7 @@
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
     th { background: var(--primary); color: #fff; }
     tr:nth-child(even) td { background: var(--surface); }
     pre {
@@ -82,7 +82,7 @@
     <div class="inner" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
       <div>
         <h1>🔐 운영자 전용 페이지</h1>
-        <p>방문자 기록(Google Sheets 연동) 및 학습 현황 관리</p>
+        <p>방문자 기록 · 오류 신고 확인 (운영자 전용)</p>
       </div>
       <a href="./index.html" class="btn btn-accent" style="text-decoration:none;">학습 사이트로 이동 ↗</a>
     </div>
@@ -104,18 +104,39 @@
     <section id="admin-dashboard" class="hidden">
       <div class="card">
         <h3 style="margin-top:0;">1. 구글 시트(Google Apps Script) 연동 설정</h3>
-        <p style="font-size:0.88rem; color:var(--muted);">다른 친구들이 폰이나 PC에서 접속한 이름과 시간을 확인하려면 아래 구글 시트 웹 앱 URL을 연결하세요.</p>
         <div class="row">
           <input type="text" id="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec">
           <button type="button" class="btn btn-primary" id="btn-save-sheet">연동 URL 저장</button>
-          <button type="button" class="btn btn-accent" id="btn-refresh-sheet">시트에서 불러오기</button>
+          <button type="button" class="btn btn-accent" id="btn-refresh-sheet">시트에서 새로고침</button>
         </div>
         <p id="sheet-status" style="font-size:0.85rem; color:var(--muted); margin:8px 0 0;"></p>
       </div>
 
       <div class="card">
         <div class="row" style="justify-content:space-between;">
-          <h3 style="margin:0;">2. 방문자 목록 (<span id="visitor-total">0</span>명)</h3>
+          <h3 style="margin:0; color:var(--ok);">👏 칭찬·응원 내역 (<span id="praise-total">0</span>건 · 욕설 자동 숨김)</h3>
+          <button type="button" class="btn btn-outline" id="btn-clear-local-praises">이 기기 칭찬 비우기</button>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>작성자</th><th>칭찬 내용</th><th>시간</th><th>기기</th><th>출처</th></tr></thead>
+          <tbody id="praise-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h3 style="margin:0; color:var(--err);">🚨 2. 오류 신고 내역 (<span id="report-total">0</span>건 · 욕설 자동 숨김)</h3>
+          <button type="button" class="btn btn-outline" id="btn-clear-local-reports">이 기기 신고 비우기</button>
+        </div>
+        <table>
+          <thead><tr><th>#</th><th>신고자</th><th>오류 내용</th><th>시간</th><th>기기</th><th>출처</th></tr></thead>
+          <tbody id="report-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h3 style="margin:0;">👥 3. 방문자 목록 (<span id="visitor-total">0</span>명)</h3>
           <button type="button" class="btn btn-outline" id="btn-clear-local-logs">이 기기 기록 비우기</button>
         </div>
         <table>
@@ -125,28 +146,55 @@
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0;">3. 구글 시트 무료 연동 방법 (3단계)</h3>
-        <ol style="font-size:0.9rem; padding-left:20px; margin-bottom:12px;">
-          <li><a href="https://sheets.new" target="_blank" rel="noopener">새 구글 시트(sheets.new)</a>를 만들고, 상단 메뉴 <strong>확장 프로그램 → Apps Script</strong>를 엽니다.</li>
-          <li>아래 코드를 전부 복사해서 붙여넣고 저장한 뒤, 오른쪽 위 <strong>배포 → 새 배포 → 웹 앱</strong>을 선택합니다. (실행 주체: <strong>나</strong>, 액세스 권한: <strong>모든 사용자</strong>)</li>
-          <li>배포 완료 후 나오는 <strong>웹 앱 URL</strong>(`/exec`로 끝나는 주소)을 위 1번 칸에 붙여넣으면 됩니다! (모든 방문자가 시트에 기록되려면 <code>index.html</code>의 <code>DEFAULT_SHEET_WEBHOOK_URL</code>에도 같은 주소를 넣어 주세요.)</li>
-        </ol>
+        <h3 style="margin-top:0;">4. 오류 신고까지 시트에 받기 (Apps Script 업데이트 코드)</h3>
+        <p style="font-size:0.88rem; color:var(--muted);">오류 신고도 구글 시트(<code>오류신고</code> 탭)에서 받아보시려면, Apps Script 코드를 아래 코드로 바꿔 저장(<code>Ctrl+S</code>)한 뒤 <strong>배포 관리 → 연필 아이콘 → 새 버전 → 배포</strong>를 눌러주세요.</p>
         <div class="row" style="justify-content:flex-end; margin-bottom:6px;">
           <button type="button" class="btn btn-outline" id="btn-copy-gas">Apps Script 코드 복사</button>
         </div>
         <pre id="gas-code">function doPost(e) {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
   var data = JSON.parse(e.postData.contents);
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(["이름", "접속시간", "기기", "ISO"]);
+  if (data.kind === "report") {
+    var rSheet = ss.getSheetByName("오류신고") || ss.insertSheet("오류신고");
+    if (rSheet.getLastRow() === 0) rSheet.appendRow(["이름", "내용", "시간", "기기", "ISO"]);
+    rSheet.appendRow([data.name, data.message, data.time, data.device, data.iso]);
+  } else if (data.kind === "praise") {
+    var pSheet = ss.getSheetByName("칭찬") || ss.insertSheet("칭찬");
+    if (pSheet.getLastRow() === 0) pSheet.appendRow(["이름", "내용", "시간", "기기", "ISO"]);
+    pSheet.appendRow([data.name, data.message, data.time, data.device, data.iso]);
+  } else {
+    var sheet = ss.getSheets()[0];
+    if (sheet.getLastRow() === 0) sheet.appendRow(["이름", "접속시간", "기기", "ISO"]);
+    sheet.appendRow([data.name, data.time, data.device, data.iso]);
   }
-  sheet.appendRow([data.name, data.time, data.device, data.iso]);
   return ContentService.createTextOutput(JSON.stringify({ ok: true }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
-function doGet() {
-  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+function doGet(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var type = (e && e.parameter && e.parameter.type) ? e.parameter.type : "visitors";
+  if (type === "praises") {
+    var pSheet = ss.getSheetByName("칭찬");
+    if (!pSheet) return ContentService.createTextOutput("[]").setMimeType(ContentService.MimeType.JSON);
+    var pRows = pSheet.getDataRange().getValues();
+    var pList = [];
+    for (var k = pRows.length - 1; k >= 1; k--) {
+      pList.push({ name: pRows[k][0], message: pRows[k][1], time: pRows[k][2], device: pRows[k][3] });
+    }
+    return ContentService.createTextOutput(JSON.stringify(pList)).setMimeType(ContentService.MimeType.JSON);
+  }
+  if (type === "reports") {
+    var rSheet = ss.getSheetByName("오류신고");
+    if (!rSheet) return ContentService.createTextOutput("[]").setMimeType(ContentService.MimeType.JSON);
+    var rRows = rSheet.getDataRange().getValues();
+    var rList = [];
+    for (var j = rRows.length - 1; j >= 1; j--) {
+      rList.push({ name: rRows[j][0], message: rRows[j][1], time: rRows[j][2], device: rRows[j][3] });
+    }
+    return ContentService.createTextOutput(JSON.stringify(rList)).setMimeType(ContentService.MimeType.JSON);
+  }
+  var sheet = ss.getSheets()[0];
   var rows = sheet.getDataRange().getValues();
   var list = [];
   for (var i = rows.length - 1; i >= 1; i--) {
@@ -158,10 +206,11 @@ function doGet() {
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0;">4. 운영자 비밀번호 변경</h3>
+        <h3 style="margin-top:0;">5. 운영자 비밀번호 변경 &amp; 테스트 잠금 해제</h3>
         <div class="row">
           <input type="password" id="new-pw-input" placeholder="새 비밀번호 입력">
           <button type="button" class="btn btn-outline" id="btn-change-pw">비밀번호 변경</button>
+          <button type="button" class="btn btn-outline" id="btn-unlock-self">내 기기 1시간 잠금 해제</button>
         </div>
       </div>
     </section>
@@ -171,12 +220,32 @@ function doGet() {
     const PW_STORAGE = 'hanmun_admin_pw_v1';
     const SHEET_URL_STORAGE = 'hanmun_sheet_webhook_url_v1';
     const VISITOR_LOGS_STORAGE = 'hanmun_visitor_logs_v1';
+    const REPORT_LOGS_STORAGE = 'hanmun_bug_reports_v1';
+    const PRAISE_LOGS_STORAGE = 'hanmun_praise_logs_v1';
+    const LOCK_UNTIL_STORAGE = 'hanmun_profanity_lock_until_v1';
+
+    const BAD_WORDS = [
+      '시발', '씨발', '씨팔', '시팔', 'ㅅㅂ', 'ㅆㅂ', 'ㅂㅅ', '병신', '븅신',
+      '지랄', 'ㅈㄹ', '미친', 'ㅁㅊ', '개새끼', '새끼', 'ㅅㄲ', '꺼져', 'ㄲㅈ',
+      '닥쳐', 'ㄷㅊ', '존나', 'ㅈㄴ', '졸라', '느금', 'ㄴㄱㅁ', '엄창', '애미',
+      '창녀', '걸레', '썅', '엿먹', '호로', '쌍년', '쌍놈', '개년', '개놈',
+      '뒤져', '뒈져', '죽어라', 'fuck', 'shit', 'bitch', 'asshole'
+    ];
+
+    function hasProfanity(text) {
+      const cleaned = String(text || '').toLowerCase().replace(/[\s\d.,!?~@#$%^&*()_+=\-]/g, '');
+      return BAD_WORDS.some(w => cleaned.includes(w));
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
 
     function getAdminPw() {
       try { return localStorage.getItem(PW_STORAGE) || 'hanmun2026'; } catch (e) { return 'hanmun2026'; }
     }
 
-    function renderLocalVisitors(remoteList = []) {
+    function renderVisitors(remoteList = []) {
       let localList = [];
       try { localList = JSON.parse(localStorage.getItem(VISITOR_LOGS_STORAGE) || '[]'); } catch (e) {}
       const combined = [
@@ -192,10 +261,61 @@ function doGet() {
       tbody.innerHTML = combined.map((v, i) => `
         <tr>
           <td>${i + 1}</td>
-          <td><strong>${v.name || '익명'}</strong></td>
-          <td>${v.time || '-'}</td>
-          <td>${v.device || '-'}</td>
+          <td><strong>${escapeHtml(v.name || '익명')}</strong></td>
+          <td>${escapeHtml(v.time || '-')}</td>
+          <td>${escapeHtml(v.device || '-')}</td>
           <td>${v.src}</td>
+        </tr>
+      `).join('');
+    }
+
+    
+    function renderPraises(remoteList = []) {
+      let localList = [];
+      try { localList = JSON.parse(localStorage.getItem(PRAISE_LOGS_STORAGE) || '[]'); } catch (e) {}
+      const combined = [
+        ...remoteList.map(x => ({ ...x, src: '구글 시트' })),
+        ...localList.map(x => ({ ...x, src: '이 기기' }))
+      ].filter(r => !hasProfanity(r.message) && !hasProfanity(r.name));
+      document.getElementById('praise-total').textContent = String(combined.length);
+      const tbody = document.getElementById('praise-tbody');
+      if (combined.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">접수된 칭찬이 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = combined.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(r.name || '익명')}</strong></td>
+          <td>${escapeHtml(r.message || '-')}</td>
+          <td>${escapeHtml(r.time || '-')}</td>
+          <td>${escapeHtml(r.device || '-')}</td>
+          <td>${r.src}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderReports(remoteList = []) {
+      let localList = [];
+      try { localList = JSON.parse(localStorage.getItem(REPORT_LOGS_STORAGE) || '[]'); } catch (e) {}
+      const combined = [
+        ...remoteList.map(x => ({ ...x, src: '구글 시트' })),
+        ...localList.map(x => ({ ...x, src: '이 기기' }))
+      ].filter(r => !hasProfanity(r.message) && !hasProfanity(r.name));
+      document.getElementById('report-total').textContent = String(combined.length);
+      const tbody = document.getElementById('report-tbody');
+      if (combined.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">접수된 오류 신고가 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = combined.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(r.name || '익명')}</strong></td>
+          <td>${escapeHtml(r.message || '-')}</td>
+          <td>${escapeHtml(r.time || '-')}</td>
+          <td>${escapeHtml(r.device || '-')}</td>
+          <td>${r.src}</td>
         </tr>
       `).join('');
     }
@@ -203,18 +323,30 @@ function doGet() {
     async function loadFromSheet() {
       const url = document.getElementById('sheet-url-input').value.trim();
       const status = document.getElementById('sheet-status');
-      if (!url) { renderLocalVisitors([]); return; }
-      status.textContent = '구글 시트에서 방문자 기록을 불러오는 중...';
+      if (!url) { renderVisitors([]); renderReports([]); renderPraises([]); return; }
+      status.textContent = '구글 시트에서 방문자, 칭찬, 오류 신고를 불러오는 중...';
       try {
-        const res = await fetch(url);
-        const list = await res.json();
-        status.textContent = `구글 시트에서 ${list.length}건의 기록을 불러왔습니다.`;
+        const sep = url.includes('?') ? '&' : '?';
+        const [vRes, rRes, pRes] = await Promise.all([
+          fetch(url),
+          fetch(url + sep + 'type=reports').catch(() => null),
+          fetch(url + sep + 'type=praises').catch(() => null)
+        ]);
+        const vList = await vRes.json();
+        let rList = [], pList = [];
+        if (rRes && rRes.ok) { try { rList = await rRes.json(); } catch (e) { rList = []; } }
+        if (pRes && pRes.ok) { try { pList = await pRes.json(); } catch (e) { pList = []; } }
+        status.textContent = `구글 시트에서 방문자 ${Array.isArray(vList) ? vList.length : 0}건, 칭찬 ${Array.isArray(pList) ? pList.length : 0}건, 오류 신고 ${Array.isArray(rList) ? rList.length : 0}건을 불러왔습니다.`;
         status.style.color = 'var(--ok)';
-        renderLocalVisitors(Array.isArray(list) ? list : []);
+        renderVisitors(Array.isArray(vList) ? vList : []);
+        renderReports(Array.isArray(rList) ? rList : []);
+        renderPraises(Array.isArray(pList) ? pList : []);
       } catch (e) {
         status.textContent = '시트 불러오기에 실패했습니다. Apps Script 배포 권한이 "모든 사용자"인지 확인해 주세요.';
         status.style.color = 'var(--err)';
-        renderLocalVisitors([]);
+        renderVisitors([]);
+        renderReports([]);
+        renderPraises([]);
       }
     }
 
@@ -222,18 +354,15 @@ function doGet() {
       document.getElementById('login-card').classList.add('hidden');
       document.getElementById('admin-dashboard').classList.remove('hidden');
       let savedUrl = '';
-      try { savedUrl = localStorage.getItem(SHEET_URL_STORAGE) || ''; } catch (e) {}
+      try { savedUrl = localStorage.getItem(SHEET_URL_STORAGE) || 'https://script.google.com/macros/s/AKfycbw6PGxMxTtxnRim8-Z9OKRuqIXGiwiZcW9FFvQuBDFUFiGaMiUFgJXC1JlspJ8m3I4YpQ/exec'; } catch (e) {}
       document.getElementById('sheet-url-input').value = savedUrl;
       loadFromSheet();
     }
 
     document.getElementById('btn-admin-login').addEventListener('click', () => {
       const val = document.getElementById('admin-pw-input').value;
-      if (val === getAdminPw()) {
-        openDashboard();
-      } else {
-        document.getElementById('login-err').textContent = '비밀번호가 일치하지 않습니다.';
-      }
+      if (val === getAdminPw()) openDashboard();
+      else document.getElementById('login-err').textContent = '비밀번호가 일치하지 않습니다.';
     });
     document.getElementById('admin-pw-input').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') document.getElementById('btn-admin-login').click();
@@ -249,7 +378,15 @@ function doGet() {
 
     document.getElementById('btn-clear-local-logs').addEventListener('click', () => {
       try { localStorage.removeItem(VISITOR_LOGS_STORAGE); } catch (e) {}
-      renderLocalVisitors([]);
+      renderVisitors([]);
+    });
+    document.getElementById('btn-clear-local-praises').addEventListener('click', () => {
+      try { localStorage.removeItem(PRAISE_LOGS_STORAGE); } catch (e) {}
+      renderPraises([]);
+    });
+    document.getElementById('btn-clear-local-reports').addEventListener('click', () => {
+      try { localStorage.removeItem(REPORT_LOGS_STORAGE); } catch (e) {}
+      renderReports([]);
     });
 
     document.getElementById('btn-copy-gas').addEventListener('click', async () => {
@@ -265,6 +402,11 @@ function doGet() {
       try { localStorage.setItem(PW_STORAGE, npw); } catch (e) {}
       alert('운영자 비밀번호가 변경되었습니다.');
       document.getElementById('new-pw-input').value = '';
+    });
+
+    document.getElementById('btn-unlock-self').addEventListener('click', () => {
+      try { localStorage.removeItem(LOCK_UNTIL_STORAGE); } catch (e) {}
+      alert('이 기기의 1시간 이용 제한이 해제되었습니다.');
     });
   </script>
 </body>

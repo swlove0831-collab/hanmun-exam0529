@@ -520,7 +520,11 @@
           <h1>미래엔 고등학교 한문 마스터 (학습지 18쪽 100% 연동)</h1>
           <p>01·02·04·06·08·10단원 한자·성어·속담·어휘력 무한 변형 퀴즈 &amp; 문법 총정리</p>
         </div>
-        <button type="button" class="visitor-chip" id="btn-change-name">방문자: 이름 입력</button>
+        <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="visitor-chip" id="btn-open-praise" style="background:rgba(21,128,61,0.35); border-color:rgba(134,239,172,0.6);">👏 칭찬하기</button>
+          <button type="button" class="visitor-chip" id="btn-open-report" style="background:rgba(217,119,6,0.28); border-color:rgba(251,191,36,0.6);">🚨 오류 신고</button>
+          <button type="button" class="visitor-chip" id="btn-change-name">방문자: 이름 입력</button>
+        </div>
       </div>
       <nav class="tabs" role="tablist">
         <button type="button" class="tab-btn active" data-tab="quiz">무한 실전 퀴즈</button>
@@ -725,6 +729,50 @@
     </div>
   </div>
 
+
+
+  <!-- 칭찬하기 모달 -->
+  <div class="modal-backdrop" id="praise-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="ai-modal" style="max-width:460px;">
+      <div class="ai-modal-header">
+        <h3>👏 칭찬·응원 남기기</h3>
+        <button type="button" class="ai-close-btn" id="btn-close-praise">닫기 ✕</button>
+      </div>
+      <div style="padding:18px 20px;">
+        <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">만든 사람에게 전하고 싶은 칭찬이나 응원 한마디를 남겨 주세요!<br><strong style="color:var(--err);">※ 욕설·비속어 입력 시 전송이 차단되며 1시간 동안 이용이 제한됩니다.</strong></p>
+        <textarea id="praise-text-input" rows="4" placeholder="칭찬이나 응원 메시지를 적어 주세요..." style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.94rem; font-family:inherit; resize:vertical; margin-bottom:10px;"></textarea>
+        <div id="praise-msg" style="font-size:0.86rem; margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-primary" id="btn-submit-praise" style="width:100%;">칭찬 보내기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 오류 신고 모달 -->
+  <div class="modal-backdrop" id="report-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="ai-modal" style="max-width:460px;">
+      <div class="ai-modal-header">
+        <h3>🚨 오류 신고 (운영자에게 전달)</h3>
+        <button type="button" class="ai-close-btn" id="btn-close-report">닫기 ✕</button>
+      </div>
+      <div style="padding:18px 20px;">
+        <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">문제 오타, 정답 오류, 개선할 점을 적어주시면 운영자 페이지에만 전달됩니다.<br><strong style="color:var(--err);">※ 욕설·비속어 입력 시 신고가 차단되며 1시간 동안 이용이 제한됩니다.</strong></p>
+        <textarea id="report-text-input" rows="4" placeholder="오류 내용을 자세히 적어 주세요 (예: 4단원 문제 정답이 이상해요)..." style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.94rem; font-family:inherit; resize:vertical; margin-bottom:10px;"></textarea>
+        <div id="report-msg" style="font-size:0.86rem; margin-bottom:10px;"></div>
+        <button type="button" class="btn btn-accent" id="btn-submit-report" style="width:100%;">운영자에게 오류 신고 보내기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 욕설 사용 시 1시간 잠금 오버레이 -->
+  <div class="modal-backdrop" id="lockout-backdrop" style="z-index:2000; background:rgba(15,23,42,0.9);">
+    <div class="ai-modal" style="max-width:420px; text-align:center; padding:26px 22px;">
+      <div style="font-size:2.4rem; margin-bottom:8px;">⛔</div>
+      <h2 style="margin:0 0 8px; color:var(--err);">이용이 일시 제한되었습니다</h2>
+      <p style="margin:0 0 14px; font-size:0.94rem; color:var(--muted);">부적절한 언어(욕설·비속어)가 감지되어 1시간 동안 사이트 이용이 잠겼습니다.</p>
+      <div id="lockout-timer" style="font-size:1.4rem; font-weight:800; color:var(--primary); background:var(--surface); padding:10px 16px; border-radius:10px;">남은 시간: 60:00</div>
+    </div>
+  </div>
+
   <!-- 플로팅 AI 튜터 버튼 -->
   <button type="button" class="ai-fab" id="btn-open-ai">✨ AI에게 질문하기</button>
 
@@ -766,7 +814,7 @@
     // =========================================================================
     // 0. 구글 시트(Apps Script) 연동 URL 설정 (운영자 페이지에서 설정한 값 또는 기본값)
     // =========================================================================
-    const DEFAULT_SHEET_WEBHOOK_URL = '';
+    const DEFAULT_SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw6PGxMxTtxnRim8-Z9OKRuqIXGiwiZcW9FFvQuBDFUFiGaMiUFgJXC1JlspJ8m3I4YpQ/exec';
     const SHEET_URL_STORAGE = 'hanmun_sheet_webhook_url_v1';
     const VISITOR_NAME_STORAGE = 'hanmun_visitor_name_v1';
     const VISITOR_LOGS_STORAGE = 'hanmun_visitor_logs_v1';
@@ -2531,6 +2579,10 @@
       if (e.key !== 'Enter') return;
       const aiOpen = document.getElementById('ai-modal-backdrop').classList.contains('open');
       const visitorOpen = document.getElementById('visitor-modal-backdrop').classList.contains('open');
+      const reportOpen = document.getElementById('report-modal-backdrop').classList.contains('open');
+      const praiseOpen = document.getElementById('praise-modal-backdrop').classList.contains('open');
+      const lockOpen = document.getElementById('lockout-backdrop').classList.contains('open');
+      if (reportOpen || praiseOpen || lockOpen) return;
       if (aiOpen || visitorOpen) return;
       const quizPanelActive = document.getElementById('tab-quiz').classList.contains('active');
       if (!quizPanelActive) return;
@@ -3469,6 +3521,195 @@
     document.getElementById('btn-new-exam').addEventListener('click', startExam);
     document.getElementById('exam-count').addEventListener('change', startExam);
 
+
+    // =========================================================================
+    // 11. 오류 신고 & 욕설 필터링 + 1시간 잠금
+    // =========================================================================
+    const REPORT_LOGS_STORAGE = 'hanmun_bug_reports_v1';
+    const LOCK_UNTIL_STORAGE = 'hanmun_profanity_lock_until_v1';
+    const BAD_WORDS = [
+      '시발', '씨발', '씨팔', '시팔', 'ㅅㅂ', 'ㅆㅂ', 'ㅂㅅ', '병신', '븅신',
+      '지랄', 'ㅈㄹ', '미친', 'ㅁㅊ', '개새끼', '새끼', 'ㅅㄲ', '꺼져', 'ㄲㅈ',
+      '닥쳐', 'ㄷㅊ', '존나', 'ㅈㄴ', '졸라', '느금', 'ㄴㄱㅁ', '엄창', '애미',
+      '창녀', '걸레', '썅', '엿먹', '호로', '쌍년', '쌍놈', '개년', '개놈',
+      '뒤져', '뒈져', '죽어라', 'fuck', 'shit', 'bitch', 'asshole'
+    ];
+
+    function containsProfanity(text) {
+      const cleaned = String(text || '').toLowerCase().replace(/[\s\d.,!?~@#$%^&*()_+=\-]/g, '');
+      return BAD_WORDS.some(w => cleaned.includes(w));
+    }
+
+    let lockIntervalId = null;
+    function checkProfanityLock() {
+      let until = 0;
+      try { until = parseInt(localStorage.getItem(LOCK_UNTIL_STORAGE) || '0', 10); } catch (e) {}
+      const backdrop = document.getElementById('lockout-backdrop');
+      const timerEl = document.getElementById('lockout-timer');
+      if (until > Date.now()) {
+        backdrop.classList.add('open');
+        const updateTimer = () => {
+          const rem = Math.max(0, until - Date.now());
+          if (rem <= 0) {
+            clearInterval(lockIntervalId);
+            lockIntervalId = null;
+            try { localStorage.removeItem(LOCK_UNTIL_STORAGE); } catch (e) {}
+            backdrop.classList.remove('open');
+            return;
+          }
+          const mins = String(Math.floor(rem / 60000)).padStart(2, '0');
+          const secs = String(Math.floor((rem % 60000) / 1000)).padStart(2, '0');
+          timerEl.textContent = `남은 시간: ${mins}:${secs}`;
+        };
+        updateTimer();
+        if (!lockIntervalId) lockIntervalId = setInterval(updateTimer, 1000);
+        return true;
+      } else {
+        backdrop.classList.remove('open');
+        return false;
+      }
+    }
+
+    function lockUserOneHour() {
+      const until = Date.now() + 60 * 60 * 1000;
+      try { localStorage.setItem(LOCK_UNTIL_STORAGE, String(until)); } catch (e) {}
+      checkProfanityLock();
+    }
+
+    document.getElementById('btn-open-report').addEventListener('click', () => {
+      if (checkProfanityLock()) return;
+      document.getElementById('report-msg').textContent = '';
+      document.getElementById('report-text-input').value = '';
+      document.getElementById('report-modal-backdrop').classList.add('open');
+      setTimeout(() => document.getElementById('report-text-input').focus(), 50);
+    });
+    document.getElementById('btn-close-report').addEventListener('click', () => {
+      document.getElementById('report-modal-backdrop').classList.remove('open');
+    });
+    document.getElementById('report-modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'report-modal-backdrop') document.getElementById('report-modal-backdrop').classList.remove('open');
+    });
+
+    document.getElementById('btn-submit-report').addEventListener('click', () => {
+      if (checkProfanityLock()) return;
+      const input = document.getElementById('report-text-input');
+      const msgEl = document.getElementById('report-msg');
+      const text = input.value.trim();
+      if (!text) {
+        msgEl.textContent = '신고 내용을 입력해 주세요.';
+        msgEl.style.color = 'var(--err)';
+        input.focus();
+        return;
+      }
+      if (containsProfanity(text)) {
+        input.value = '';
+        document.getElementById('report-modal-backdrop').classList.remove('open');
+        lockUserOneHour();
+        return;
+      }
+
+      let visitorName = '익명';
+      try { visitorName = localStorage.getItem(VISITOR_NAME_STORAGE) || '익명'; } catch (e) {}
+      const entry = {
+        kind: 'report',
+        name: visitorName,
+        message: text,
+        time: new Date().toLocaleString('ko-KR'),
+        iso: new Date().toISOString(),
+        device: /Mobile|Android|iPhone|iPad/i.test(navigator.userAgent) ? '모바일' : 'PC'
+      };
+      try {
+        const prev = JSON.parse(localStorage.getItem(REPORT_LOGS_STORAGE) || '[]');
+        prev.unshift(entry);
+        localStorage.setItem(REPORT_LOGS_STORAGE, JSON.stringify(prev.slice(0, 200)));
+      } catch (e) {}
+
+      const webhook = getSheetWebhookUrl();
+      if (webhook) {
+        try {
+          fetch(webhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(entry)
+          }).catch(() => {});
+        } catch (e) {}
+      }
+
+      msgEl.textContent = '운영자에게 오류 신고가 정상적으로 전달되었습니다! 감사합니다.';
+      msgEl.style.color = 'var(--ok)';
+      input.value = '';
+      setTimeout(() => {
+        document.getElementById('report-modal-backdrop').classList.remove('open');
+      }, 1200);
+    });
+
+
+    const PRAISE_LOGS_STORAGE = 'hanmun_praise_logs_v1';
+    document.getElementById('btn-open-praise').addEventListener('click', () => {
+      if (checkProfanityLock()) return;
+      document.getElementById('praise-msg').textContent = '';
+      document.getElementById('praise-text-input').value = '';
+      document.getElementById('praise-modal-backdrop').classList.add('open');
+      setTimeout(() => document.getElementById('praise-text-input').focus(), 50);
+    });
+    document.getElementById('btn-close-praise').addEventListener('click', () => {
+      document.getElementById('praise-modal-backdrop').classList.remove('open');
+    });
+    document.getElementById('praise-modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'praise-modal-backdrop') document.getElementById('praise-modal-backdrop').classList.remove('open');
+    });
+    document.getElementById('btn-submit-praise').addEventListener('click', () => {
+      if (checkProfanityLock()) return;
+      const input = document.getElementById('praise-text-input');
+      const msgEl = document.getElementById('praise-msg');
+      const text = input.value.trim();
+      if (!text) {
+        msgEl.textContent = '칭찬 내용을 입력해 주세요.';
+        msgEl.style.color = 'var(--err)';
+        input.focus();
+        return;
+      }
+      if (containsProfanity(text)) {
+        input.value = '';
+        document.getElementById('praise-modal-backdrop').classList.remove('open');
+        lockUserOneHour();
+        return;
+      }
+      let visitorName = '익명';
+      try { visitorName = localStorage.getItem(VISITOR_NAME_STORAGE) || '익명'; } catch (e) {}
+      const entry = {
+        kind: 'praise',
+        name: visitorName,
+        message: text,
+        time: new Date().toLocaleString('ko-KR'),
+        iso: new Date().toISOString(),
+        device: /Mobile|Android|iPhone|iPad/i.test(navigator.userAgent) ? '모바일' : 'PC'
+      };
+      try {
+        const prev = JSON.parse(localStorage.getItem(PRAISE_LOGS_STORAGE) || '[]');
+        prev.unshift(entry);
+        localStorage.setItem(PRAISE_LOGS_STORAGE, JSON.stringify(prev.slice(0, 200)));
+      } catch (e) {}
+      const webhook = getSheetWebhookUrl();
+      if (webhook) {
+        try {
+          fetch(webhook, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(entry)
+          }).catch(() => {});
+        } catch (e) {}
+      }
+      msgEl.textContent = '따뜻한 칭찬이 운영자에게 전달되었습니다! 감사합니다.';
+      msgEl.style.color = 'var(--ok)';
+      input.value = '';
+      setTimeout(() => {
+        document.getElementById('praise-modal-backdrop').classList.remove('open');
+      }, 1200);
+    });
+
     // 초기화
     updateAiKeyUi();
     saveFavorites();
@@ -3478,6 +3719,7 @@
     renderDict();
     startQuiz();
     initVisitorName();
+    checkProfanityLock();
   </script>
 </body>
 </html>
