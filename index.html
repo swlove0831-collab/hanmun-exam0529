@@ -825,6 +825,24 @@
       } catch (e) { return DEFAULT_SHEET_WEBHOOK_URL; }
     }
 
+    function sendToGoogleSheet(payload) {
+      const webhook = getSheetWebhookUrl();
+      if (!webhook) return;
+      try {
+        const params = new URLSearchParams({
+          action: 'log',
+          kind: payload.kind || 'visit',
+          name: payload.name || '익명',
+          message: payload.message || '',
+          time: payload.time || '',
+          device: payload.device || '',
+          iso: payload.iso || ''
+        });
+        const sep = webhook.includes('?') ? '&' : '?';
+        fetch(webhook + sep + params.toString(), { mode: 'no-cors', keepalive: true }).catch(() => {});
+      } catch (e) {}
+    }
+
     function sendVisitLog(name) {
       const entry = {
         name: name || '익명',
@@ -838,17 +856,7 @@
         localStorage.setItem(VISITOR_LOGS_STORAGE, JSON.stringify(prev.slice(0, 200)));
       } catch (e) {}
 
-      const webhook = getSheetWebhookUrl();
-      if (webhook) {
-        try {
-          fetch(webhook, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(entry)
-          }).catch(() => {});
-        } catch (e) {}
-      }
+      sendToGoogleSheet(entry);
     }
 
     // =========================================================================
@@ -3633,17 +3641,7 @@
         localStorage.setItem(REPORT_LOGS_STORAGE, JSON.stringify(prev.slice(0, 200)));
       } catch (e) {}
 
-      const webhook = getSheetWebhookUrl();
-      if (webhook) {
-        try {
-          fetch(webhook, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(entry)
-          }).catch(() => {});
-        } catch (e) {}
-      }
+      sendToGoogleSheet(entry);
 
       msgEl.textContent = '운영자에게 오류 신고가 정상적으로 전달되었습니다! 감사합니다.';
       msgEl.style.color = 'var(--ok)';
@@ -3700,17 +3698,7 @@
         prev.unshift(entry);
         localStorage.setItem(PRAISE_LOGS_STORAGE, JSON.stringify(prev.slice(0, 200)));
       } catch (e) {}
-      const webhook = getSheetWebhookUrl();
-      if (webhook) {
-        try {
-          fetch(webhook, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(entry)
-          }).catch(() => {});
-        } catch (e) {}
-      }
+      sendToGoogleSheet(entry);
       msgEl.textContent = '따뜻한 칭찬이 운영자에게 전달되었습니다! 감사합니다.';
       msgEl.style.color = 'var(--ok)';
       input.value = '';

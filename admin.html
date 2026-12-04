@@ -151,9 +151,7 @@
         <div class="row" style="justify-content:flex-end; margin-bottom:6px;">
           <button type="button" class="btn btn-outline" id="btn-copy-gas">Apps Script 코드 복사</button>
         </div>
-        <pre id="gas-code">function doPost(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var data = JSON.parse(e.postData.contents);
+        <pre id="gas-code">function saveEntryToSheet(ss, data) {
   if (data.kind === "report") {
     var rSheet = ss.getSheetByName("오류신고") || ss.insertSheet("오류신고");
     if (rSheet.getLastRow() === 0) rSheet.appendRow(["이름", "내용", "시간", "기기", "ISO"]);
@@ -167,13 +165,25 @@
     if (sheet.getLastRow() === 0) sheet.appendRow(["이름", "접속시간", "기기", "ISO"]);
     sheet.appendRow([data.name, data.time, data.device, data.iso]);
   }
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = JSON.parse(e.postData.contents);
+  saveEntryToSheet(ss, data);
   return ContentService.createTextOutput(JSON.stringify({ ok: true }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
 function doGet(e) {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var type = (e && e.parameter && e.parameter.type) ? e.parameter.type : "visitors";
+  var p = (e && e.parameter) ? e.parameter : {};
+  if (p.action === "log") {
+    saveEntryToSheet(ss, p);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  var type = p.type || "visitors";
   if (type === "praises") {
     var pSheet = ss.getSheetByName("칭찬");
     if (!pSheet) return ContentService.createTextOutput("[]").setMimeType(ContentService.MimeType.JSON);
