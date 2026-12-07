@@ -1578,6 +1578,28 @@
       return `출처: ${uStr}${wStr}`;
     }
 
+
+    function explainHanjaChars(str) {
+      const chars = Array.from(String(str || '')).filter(ch => /[\u4e00-\u9fff]/.test(ch));
+      if (!chars.length) return '';
+      const parts = [];
+      chars.forEach(ch => {
+        const found = HANJA_DB.find(h => h.c === ch);
+        if (found) parts.push(`${ch}(${found.m} ${found.r})`);
+      });
+      return parts.length ? `글자 풀이: ${parts.join(' · ')}` : '';
+    }
+
+    function formatIdiomExp(item) {
+      const charBreak = explainHanjaChars(item.w);
+      const extra = [];
+      if (item.proverb) extra.push(`속담: ${item.proverb}`);
+      if (item.person) extra.push(`인물: ${item.person.split(' — ')[0]}`);
+      return `${item.w}(${item.r}) — [겉뜻] ${item.surf} / [속뜻] ${item.inner}`
+        + (charBreak ? ` | ${charBreak}` : '')
+        + (extra.length ? ` | ${extra.join(' · ')}` : '');
+    }
+
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
@@ -1929,14 +1951,14 @@
           ...wrongs.map(w => ({
             text: mode === 'inner' ? w.inner : w.surf,
             isAns: false,
-            reason: `고르신 설명은 '${w.w}(${w.r})'의 뜻입니다. (${item.w}의 ${mode === 'inner' ? '속뜻' : '겉뜻'}: ${mode === 'inner' ? item.inner : item.surf})`
+            reason: `고르신 설명은 '${w.w}(${w.r})'의 뜻입니다. ([겉뜻] ${w.surf} / [속뜻] ${w.inner}${explainHanjaChars(w.w) ? ' · ' + explainHanjaChars(w.w) : ''})`
           }))
         ]),
         directHero: item.w,
         directPrompt: '다음 성어(어휘)의 독음(한글 읽기)을 직접 입력하시오.',
         directAnswers: [item.r],
         directHint: '성어의 한글 독음(예: 등용문)을 입력하세요.',
-        exp: `${item.w}(${item.r}): [겉뜻] ${item.surf} / [속뜻] ${item.inner}`
+        exp: formatIdiomExp(item)
       };
     }
 
@@ -1959,13 +1981,13 @@
             ...wrongs.map(w => ({
               text: w.proverb,
               isAns: false,
-              reason: `‘${w.proverb}’는 ${w.w}(${w.r})에 해당하는 속담입니다.`
+              reason: `‘${w.proverb}’는 ${w.w}(${w.r})에 해당하는 속담입니다. ([겉뜻] ${w.surf} / [속뜻] ${w.inner})`
             }))
           ]),
           directPrompt: `‘${item.proverb}’와 뜻이 통하는 한자성어의 독음(예: 오비이락)을 입력하시오.`,
           directAnswers: [item.r, item.w],
           directHint: '한자성어의 한글 독음 또는 한자를 입력하세요.',
-          exp: `${item.w}(${item.r}) ↔ ${item.proverb}`
+          exp: formatIdiomExp(item)
         };
       } else {
         const fmt = x => diff === 'easy' ? `${x.w} (${x.r})` : x.w;
@@ -1981,13 +2003,13 @@
             ...wrongs.map(w => ({
               text: fmt(w),
               isAns: false,
-              reason: `${w.w}(${w.r})는 ‘${w.proverb}’와 관련 있습니다.`
+              reason: `${w.w}(${w.r})는 ‘${w.proverb}’와 관련 있습니다. ([겉뜻] ${w.surf} / [속뜻] ${w.inner})`
             }))
           ]),
           directPrompt: '위 속담과 뜻이 같은 한자성어를 직접 입력하시오.',
           directAnswers: [item.r, item.w],
           directHint: '한글 독음(예: 오비이락) 또는 한자를 입력하세요.',
-          exp: `‘${item.proverb}’ ↔ ${item.w}(${item.r}): ${item.inner}`
+          exp: formatIdiomExp(item)
         };
       }
     }
@@ -2012,13 +2034,13 @@
             ...wrongs.map(w => ({
               text: shortPerson(w),
               isAns: false,
-              reason: `${shortPerson(w)}은(는) ${w.w}(${w.r})의 유래 인물입니다.`
+              reason: `${shortPerson(w)}은(는) ${w.w}(${w.r})의 유래 인물입니다. ([겉뜻] ${w.surf} / [속뜻] ${w.inner})`
             }))
           ]),
           directPrompt: `'${item.w}(${item.r})'에서 유래된 인물(주인공) 이름을 입력하시오.`,
           directAnswers: [shortPerson(item), shortPerson(item).replace(/\([^)]*\)/g, '').trim()],
           directHint: '인물 이름 또는 주인공 명칭(예: 우공, 이응, 새옹)을 입력하세요.',
-          exp: `${item.w}(${item.r}) 유래 인물: ${item.person}`
+          exp: formatIdiomExp(item)
         };
       } else {
         const fmt = x => diff === 'easy' ? `${x.w} (${x.r})` : x.w;
@@ -2034,13 +2056,13 @@
             ...wrongs.map(w => ({
               text: fmt(w),
               isAns: false,
-              reason: `${w.w}(${w.r})는 ${shortPerson(w)} 이야기에서 유래했습니다.`
+              reason: `${w.w}(${w.r})는 ${shortPerson(w)} 이야기에서 유래했습니다. ([겉뜻] ${w.surf} / [속뜻] ${w.inner})`
             }))
           ]),
           directPrompt: '위 인물과 관련된 고사성어를 직접 입력하시오.',
           directAnswers: [item.r, item.w],
           directHint: '한글 독음(예: 우공이산) 또는 한자를 입력하세요.',
-          exp: `${item.person} → ${item.w}(${item.r})`
+          exp: formatIdiomExp(item)
         };
       }
     }
@@ -2085,13 +2107,13 @@
           ...wrongs.map(w => ({
             text: fmt(w),
             isAns: false,
-            reason: `${w.w}(${w.r})는 '${w.inner}'이라는 뜻이므로 위 상황에 맞지 않습니다.`
+            reason: `${w.w}(${w.r})는 [겉뜻] ${w.surf} / [속뜻] ${w.inner}이라는 뜻이므로 위 상황에 맞지 않습니다.${explainHanjaChars(w.w) ? ' (' + explainHanjaChars(w.w) + ')' : ''}`
           }))
         ]),
         directPrompt: '다음 상황에 가장 잘 어울리는 성어(또는 한자어)를 직접 입력하시오.',
         directAnswers: [item.r, item.w],
         directHint: '한글 독음(예: 새옹지마) 또는 한자로 입력하세요.',
-        exp: `위 상황에 맞는 표현은 '${item.w}(${item.r})'입니다. (${item.inner})`
+        exp: formatIdiomExp(item)
       };
     }
 
@@ -2112,7 +2134,7 @@
         directPrompt: q.q + ' (해당 번호를 입력하시오)',
         directAnswers: [ansNum],
         directHint: '정답 번호(1~4 중 숫자 하나)를 입력하세요.',
-        exp: q.exp
+        exp: `${q.exp}${explainHanjaChars(q.chars.join('')) ? ' | ' + explainHanjaChars(q.chars.join('')) : ''}`
       };
     }
 
@@ -2134,7 +2156,7 @@
         directPrompt: '다음 한문(또는 성어)의 올바른 풀이 순서를 숫자로 직접 입력하시오.',
         directAnswers: [q.ans],
         directHint: `원문자 아래 숫자 순서만 이어서 입력하세요 (예: ${q.chars.map((_, i) => i + 1).join('')}).`,
-        exp: q.exp
+        exp: `${q.exp}${explainHanjaChars(q.chars.join('')) ? ' | ' + explainHanjaChars(q.chars.join('')) : ''}`
       };
     }
 
@@ -2885,7 +2907,7 @@
             directPrompt: '즐겨찾기한 다음 성어(어휘)의 독음을 입력하시오.',
             directAnswers: [item.r],
             directHint: '한글 독음을 입력하세요.',
-            exp: `${item.w}(${item.r}): [겉뜻] ${item.surf} / [속뜻] ${item.inner}`
+            exp: formatIdiomExp(item)
           });
         }
       });
@@ -3611,25 +3633,56 @@
         localStorage.setItem(LOCK_LOG_STORAGE, JSON.stringify(prev.slice(0, 100)));
       } catch (e) {}
       sendToGoogleSheet(entry);
-      if (checkProfanityLock()) checkRemoteUnlock();
+      checkProfanityLock();
+    syncRemoteLockStatus();
+    setInterval(syncRemoteLockStatus, 20000);
     }
 
-    async function checkRemoteUnlock() {
+    const DISMISSED_LOCK_STORAGE = 'hanmun_dismissed_lock_time_v1';
+
+    async function syncRemoteLockStatus() {
       const webhook = getSheetWebhookUrl();
       if (!webhook) return false;
-      let visitorName = '익명';
-      try { visitorName = localStorage.getItem(VISITOR_NAME_STORAGE) || '익명'; } catch (e) {}
+      let visitorName = '';
+      try { visitorName = (localStorage.getItem(VISITOR_NAME_STORAGE) || '').trim(); } catch (e) {}
+      if (!visitorName) return false;
       try {
         const sep = webhook.includes('?') ? '&' : '?';
-        const res = await fetch(webhook + sep + 'type=is_unlocked&name=' + encodeURIComponent(visitorName));
-        const data = await res.json();
-        if (data && data.unlocked) {
-          try { localStorage.removeItem(LOCK_UNTIL_STORAGE); } catch (e) {}
+        const res = await fetch(webhook + sep + 'type=locks');
+        const list = await res.json();
+        if (!Array.isArray(list)) return false;
+        const latest = list.find(x => String(x.name || '').trim() === visitorName);
+        if (!latest) return false;
+        if (latest.status === '해제됨') {
+          try {
+            localStorage.removeItem(LOCK_UNTIL_STORAGE);
+            localStorage.setItem(DISMISSED_LOCK_STORAGE, String(latest.time || ''));
+          } catch (e) {}
           checkProfanityLock();
           return true;
         }
+        if (latest.status === '잠금') {
+          let dismissed = '';
+          try { dismissed = localStorage.getItem(DISMISSED_LOCK_STORAGE) || ''; } catch (e) {}
+          if (dismissed !== String(latest.time || '')) {
+            let curUntil = 0;
+            try { curUntil = parseInt(localStorage.getItem(LOCK_UNTIL_STORAGE) || '0', 10); } catch (e) {}
+            if (curUntil <= Date.now()) {
+              try {
+                localStorage.setItem(LOCK_UNTIL_STORAGE, String(Date.now() + 60 * 60 * 1000));
+                localStorage.setItem(DISMISSED_LOCK_STORAGE, String(latest.time || ''));
+              } catch (e) {}
+              checkProfanityLock();
+            }
+          }
+        }
       } catch (e) {}
       return false;
+    }
+
+    async function checkRemoteUnlock() {
+      const unlocked = await syncRemoteLockStatus();
+      return unlocked;
     }
 
     document.getElementById('btn-check-remote-unlock').addEventListener('click', async () => {
