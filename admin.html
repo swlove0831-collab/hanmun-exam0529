@@ -350,6 +350,18 @@ function doGet(e) {
       return BAD_WORDS.some(w => cleaned.includes(w) || rawLowerNoSpace.includes(w));
     }
 
+
+    function maskProfanity(text) {
+      let s = String(text || '');
+      if (/[ㅗ凸🖕]/.test(s)) s = s.replace(/[ㅗ凸🖕]+/g, '***');
+      BAD_WORDS.forEach(w => {
+        if (!w) return;
+        const re = new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+        s = s.replace(re, '***');
+      });
+      return s;
+    }
+
     function escapeHtml(s) {
       return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
     }
@@ -440,37 +452,39 @@ function doGet(e) {
         </tr>
       `).join('') : '<tr><td colspan="5" style="text-align:center; color:var(--muted);">표시할 잠금 기록이 없습니다.</td></tr>';
 
-      // 2. Praises
+      // 2. Praises (항상 내용 표시, 욕설은 *** 마스킹)
       let localPraises = [];
       try { localPraises = JSON.parse(localStorage.getItem(PRAISE_LOGS_STORAGE) || '[]').map(x => ({ ...x, _local: true })); } catch (e) {}
-      const praises = [...lastRemoteData.praises, ...localPraises].filter(r =>
-        !isOwnerHidden(r.name, r._local) && !hasProfanity(r.message) && !hasProfanity(r.name) && !hidden.has(rowSig('praises', r))
+      const remotePraises = (lastRemoteData.praises || []).filter(r => r && r.message !== undefined);
+      const praises = [...remotePraises, ...localPraises].filter(r =>
+        !hidden.has(rowSig('praises', r))
       );
       document.getElementById('praise-total').textContent = String(praises.length);
       const praiseTbody = document.getElementById('praise-tbody');
       praiseTbody.innerHTML = praises.length ? praises.map((r, i) => `
         <tr>
           <td>${i + 1}</td>
-          <td><strong>${escapeHtml(r.name || '익명')}</strong></td>
-          <td>${escapeHtml(r.message || '-')}</td>
+          <td><strong>${escapeHtml(maskProfanity(r.name || '익명'))}</strong></td>
+          <td>${escapeHtml(maskProfanity(r.message || '(내용 없음)'))}</td>
           <td>${escapeHtml(r.time || '-')}</td>
           <td><button type="button" class="btn btn-danger btn-sm btn-del-row" data-type="praises" data-sig="${escapeHtml(rowSig('praises', r))}" data-name="${escapeHtml(r.name || '')}" data-time="${escapeHtml(r.time || '')}">지우기</button></td>
         </tr>
       `).join('') : '<tr><td colspan="5" style="text-align:center; color:var(--muted);">접수된 칭찬이 없습니다.</td></tr>';
 
-      // 3. Reports
+      // 3. Reports (항상 내용 표시, 욕설은 *** 마스킹)
       let localReports = [];
       try { localReports = JSON.parse(localStorage.getItem(REPORT_LOGS_STORAGE) || '[]').map(x => ({ ...x, _local: true })); } catch (e) {}
-      const reports = [...lastRemoteData.reports, ...localReports].filter(r =>
-        !isOwnerHidden(r.name, r._local) && !hasProfanity(r.message) && !hasProfanity(r.name) && !hidden.has(rowSig('reports', r))
+      const remoteReports = (lastRemoteData.reports || []).filter(r => r && r.message !== undefined);
+      const reports = [...remoteReports, ...localReports].filter(r =>
+        !hidden.has(rowSig('reports', r))
       );
       document.getElementById('report-total').textContent = String(reports.length);
       const reportTbody = document.getElementById('report-tbody');
       reportTbody.innerHTML = reports.length ? reports.map((r, i) => `
         <tr>
           <td>${i + 1}</td>
-          <td><strong>${escapeHtml(r.name || '익명')}</strong></td>
-          <td>${escapeHtml(r.message || '-')}</td>
+          <td><strong>${escapeHtml(maskProfanity(r.name || '익명'))}</strong></td>
+          <td>${escapeHtml(maskProfanity(r.message || '(내용 없음)'))}</td>
           <td>${escapeHtml(r.time || '-')}</td>
           <td><button type="button" class="btn btn-danger btn-sm btn-del-row" data-type="reports" data-sig="${escapeHtml(rowSig('reports', r))}" data-name="${escapeHtml(r.name || '')}" data-time="${escapeHtml(r.time || '')}">지우기</button></td>
         </tr>
