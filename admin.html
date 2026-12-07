@@ -62,6 +62,8 @@
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-accent { background: var(--accent); color: #fff; }
     .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .btn-danger { background: #fff; color: var(--err); border: 1px solid #fca5a5; }
+    .btn-danger:hover { background: #fee2e2; }
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
     th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
     th { background: var(--primary); color: #fff; }
@@ -103,12 +105,19 @@
     <!-- 운영자 대시보드 -->
     <section id="admin-dashboard" class="hidden">
       <div class="card">
-        <h3 style="margin-top:0;">1. 구글 시트(Google Apps Script) 연동 상태 &amp; 테스트</h3>
-        <div class="row">
+        <h3 style="margin-top:0;">1. 구글 시트 연동 &amp; 내 기록 숨기기</h3>
+        <div class="row" style="margin-bottom:10px;">
           <input type="text" id="sheet-url-input" placeholder="https://script.google.com/macros/s/.../exec">
           <button type="button" class="btn btn-primary" id="btn-save-sheet">URL 저장</button>
           <button type="button" class="btn btn-accent" id="btn-refresh-sheet">시트 새로고침</button>
           <button type="button" class="btn btn-outline" id="btn-test-sheet">저장 작동 테스트</button>
+        </div>
+        <div class="row" style="background:var(--surface); padding:10px 12px; border-radius:8px;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:0.88rem; font-weight:700; cursor:pointer;">
+            <input type="checkbox" id="chk-hide-owner" checked> 내 기록 숨기기
+          </label>
+          <input type="text" id="exclude-names-input" placeholder="제외할 이름 (쉼표 구분)" style="min-width:160px; padding:6px 10px; font-size:0.86rem;">
+          <button type="button" class="btn btn-outline btn-sm" id="btn-save-exclude">적용</button>
         </div>
         <p id="sheet-status" style="font-size:0.85rem; color:var(--muted); margin:8px 0 0;"></p>
       </div>
@@ -116,10 +125,13 @@
       <div class="card">
         <div class="row" style="justify-content:space-between;">
           <h3 style="margin:0; color:var(--err);">⛔ 2. 1시간 잠금된 사용자 (<span id="lock-total">0</span>명)</h3>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-unlock-self">내 기기 잠금 즉시 해제</button>
+          <div class="row">
+            <button type="button" class="btn btn-outline btn-sm" id="btn-unlock-self">내 기기 잠금 해제</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btn-clear-locks">전체 지우기</button>
+          </div>
         </div>
         <table>
-          <thead><tr><th>#</th><th>이름(별명)</th><th>잠금 시간</th><th>기기</th><th>상태 / 관리</th></tr></thead>
+          <thead><tr><th>#</th><th>이름</th><th>잠금 시간</th><th>기기</th><th>관리</th></tr></thead>
           <tbody id="lock-tbody"></tbody>
         </table>
       </div>
@@ -127,10 +139,10 @@
       <div class="card">
         <div class="row" style="justify-content:space-between;">
           <h3 style="margin:0; color:var(--ok);">👏 3. 칭찬·응원 내역 (<span id="praise-total">0</span>건)</h3>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-clear-local-praises">이 기기 칭찬 비우기</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-clear-praises">전체 지우기</button>
         </div>
         <table>
-          <thead><tr><th>#</th><th>작성자</th><th>칭찬 내용</th><th>시간</th><th>기기</th><th>출처</th></tr></thead>
+          <thead><tr><th>#</th><th>작성자</th><th>칭찬 내용</th><th>시간</th><th>관리</th></tr></thead>
           <tbody id="praise-tbody"></tbody>
         </table>
       </div>
@@ -138,10 +150,10 @@
       <div class="card">
         <div class="row" style="justify-content:space-between;">
           <h3 style="margin:0; color:var(--err);">🚨 4. 오류 신고 내역 (<span id="report-total">0</span>건)</h3>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-clear-local-reports">이 기기 신고 비우기</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-clear-reports">전체 지우기</button>
         </div>
         <table>
-          <thead><tr><th>#</th><th>신고자</th><th>오류 내용</th><th>시간</th><th>기기</th><th>출처</th></tr></thead>
+          <thead><tr><th>#</th><th>신고자</th><th>오류 내용</th><th>시간</th><th>관리</th></tr></thead>
           <tbody id="report-tbody"></tbody>
         </table>
       </div>
@@ -149,21 +161,48 @@
       <div class="card">
         <div class="row" style="justify-content:space-between;">
           <h3 style="margin:0;">👥 5. 방문자 목록 (<span id="visitor-total">0</span>명)</h3>
-          <button type="button" class="btn btn-outline btn-sm" id="btn-clear-local-logs">이 기기 기록 비우기</button>
+          <button type="button" class="btn btn-danger btn-sm" id="btn-clear-visitors">전체 지우기</button>
         </div>
         <table>
-          <thead><tr><th>#</th><th>이름(별명)</th><th>접속 시간</th><th>기기</th><th>출처</th></tr></thead>
+          <thead><tr><th>#</th><th>이름(별명)</th><th>접속 시간</th><th>기기</th><th>관리</th></tr></thead>
           <tbody id="visitor-tbody"></tbody>
         </table>
       </div>
 
       <div class="card">
-        <h3 style="margin-top:0;">6. Google Apps Script 최신 코드 (방문자·칭찬·오류신고·잠금해제 모두 지원)</h3>
-        <p style="font-size:0.88rem; color:var(--muted);">만약 위 <strong>저장 작동 테스트</strong>에서 옛날 버전 경고가 뜨면, 아래 코드를 복사해 Apps Script에 덮어쓰고 <code>Ctrl+S</code> 저장 후 <strong>배포 관리 → 연필 아이콘 → 새 버전 → 배포</strong>를 눌러주세요.</p>
+        <h3 style="margin-top:0;">6. Google Apps Script 코드 (시트에서 영구 삭제까지 지원)</h3>
         <div class="row" style="justify-content:flex-end; margin-bottom:6px;">
           <button type="button" class="btn btn-outline" id="btn-copy-gas">Apps Script 코드 복사</button>
         </div>
-        <pre id="gas-code">function saveEntryToSheet(ss, data) {
+        <pre id="gas-code">function getTargetSheet(ss, sheetType) {
+  if (sheetType === "reports") return ss.getSheetByName("오류신고");
+  if (sheetType === "praises") return ss.getSheetByName("칭찬");
+  if (sheetType === "locks") return ss.getSheetByName("잠금목록");
+  return ss.getSheets()[0];
+}
+
+function saveEntryToSheet(ss, data) {
+  if (data.kind === "clear_sheet") {
+    var s = getTargetSheet(ss, data.sheetType);
+    if (s && s.getLastRow() > 1) s.deleteRows(2, s.getLastRow() - 1);
+    return;
+  }
+  if (data.kind === "delete_row") {
+    var s2 = getTargetSheet(ss, data.sheetType);
+    if (!s2) return;
+    var rows = s2.getDataRange().getValues();
+    for (var r = rows.length - 1; r >= 1; r--) {
+      if (String(rows[r][0]) === String(data.name) && String(rows[r][2]) === String(data.time || rows[r][1])) {
+        s2.deleteRow(r + 1);
+        break;
+      }
+      if (String(rows[r][0]) === String(data.name) && String(rows[r][1]) === String(data.time)) {
+        s2.deleteRow(r + 1);
+        break;
+      }
+    }
+    return;
+  }
   if (data.kind === "report") {
     var rSheet = ss.getSheetByName("오류신고") || ss.insertSheet("오류신고");
     if (rSheet.getLastRow() === 0) rSheet.appendRow(["이름", "내용", "시간", "기기", "ISO"]);
@@ -179,9 +218,9 @@
   } else if (data.kind === "unlock") {
     var uSheet = ss.getSheetByName("잠금목록") || ss.insertSheet("잠금목록");
     if (uSheet.getLastRow() === 0) uSheet.appendRow(["이름", "상태", "시간", "기기", "ISO"]);
-    var rows = uSheet.getDataRange().getValues();
-    for (var i = 1; i < rows.length; i++) {
-      if (String(rows[i][0]) === String(data.name)) {
+    var rows2 = uSheet.getDataRange().getValues();
+    for (var i = 1; i < rows2.length; i++) {
+      if (String(rows2[i][0]) === String(data.name)) {
         uSheet.getRange(i + 1, 2).setValue("해제됨");
       }
     }
@@ -281,6 +320,9 @@ function doGet(e) {
     const PRAISE_LOGS_STORAGE = 'hanmun_praise_logs_v1';
     const LOCK_LOG_STORAGE = 'hanmun_lock_logs_v1';
     const LOCK_UNTIL_STORAGE = 'hanmun_profanity_lock_until_v1';
+    const HIDDEN_ROWS_STORAGE = 'hanmun_admin_hidden_rows_v1';
+    const EXCLUDE_NAMES_STORAGE = 'hanmun_admin_exclude_names_v1';
+    const HIDE_OWNER_STORAGE = 'hanmun_admin_hide_owner_v1';
 
     const BAD_WORDS = [
       '시발', '씨발', '씨팔', '시팔', '씨바', '시바', '씨빨', '시빨', '씨뻘', '시뻘',
@@ -312,126 +354,174 @@ function doGet(e) {
       try { return localStorage.getItem(PW_STORAGE) || '0529'; } catch (e) { return '0529'; }
     }
 
-    function renderLocks(remoteList = []) {
-      let localList = [];
-      try { localList = JSON.parse(localStorage.getItem(LOCK_LOG_STORAGE) || '[]'); } catch (e) {}
-      const combined = [
-        ...remoteList,
-        ...localList.map(x => ({ name: x.name, status: '잠금(이 기기)', time: x.time, device: x.device }))
-      ];
-      document.getElementById('lock-total').textContent = String(combined.length);
-      const tbody = document.getElementById('lock-tbody');
-      if (combined.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">현재 잠금 기록이 없습니다.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = combined.map((item, i) => `
+    function getHiddenSet() {
+      try { return new Set(JSON.parse(localStorage.getItem(HIDDEN_ROWS_STORAGE) || '[]')); } catch (e) { return new Set(); }
+    }
+
+    function addHiddenSig(sig) {
+      const set = getHiddenSet();
+      set.add(sig);
+      try { localStorage.setItem(HIDDEN_ROWS_STORAGE, JSON.stringify(Array.from(set).slice(-1000))); } catch (e) {}
+    }
+
+    function getExcludeNames() {
+      let hideOn = true;
+      let raw = '전시우, 연동테스트';
+      try {
+        const h = localStorage.getItem(HIDE_OWNER_STORAGE);
+        if (h !== null) hideOn = (h === '1');
+        const ex = localStorage.getItem(EXCLUDE_NAMES_STORAGE);
+        if (ex !== null) raw = ex;
+      } catch (e) {}
+      if (!hideOn) return [];
+      return raw.split(',').map(x => x.trim()).filter(Boolean);
+    }
+
+    function isOwnerHidden(name, isLocal) {
+      let hideOn = true;
+      try {
+        const h = localStorage.getItem(HIDE_OWNER_STORAGE);
+        if (h !== null) hideOn = (h === '1');
+      } catch (e) {}
+      if (!hideOn) return false;
+      if (isLocal) return true;
+      const excludes = getExcludeNames();
+      return excludes.includes(String(name || '').trim());
+    }
+
+    function rowSig(type, item) {
+      return `${type}|${item.name || ''}|${item.time || ''}|${item.message || ''}`;
+    }
+
+    function postAdminAction(payload) {
+      const url = document.getElementById('sheet-url-input').value.trim();
+      if (!url) return;
+      try {
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).catch(() => {});
+      } catch (e) {}
+    }
+
+    let lastRemoteData = { visitors: [], praises: [], reports: [], locks: [] };
+
+    function renderAllTables() {
+      const hidden = getHiddenSet();
+
+      // 1. Locks
+      let localLocks = [];
+      try { localLocks = JSON.parse(localStorage.getItem(LOCK_LOG_STORAGE) || '[]').map(x => ({ ...x, status: '잠금', _local: true })); } catch (e) {}
+      const locks = [...lastRemoteData.locks, ...localLocks].filter(item =>
+        !isOwnerHidden(item.name, item._local) && !hidden.has(rowSig('locks', item))
+      );
+      document.getElementById('lock-total').textContent = String(locks.length);
+      const lockTbody = document.getElementById('lock-tbody');
+      lockTbody.innerHTML = locks.length ? locks.map((item, i) => `
         <tr>
           <td>${i + 1}</td>
           <td><strong>${escapeHtml(item.name || '익명')}</strong></td>
           <td>${escapeHtml(item.time || '-')}</td>
           <td>${escapeHtml(item.device || '-')}</td>
           <td>
-            ${item.status === '해제됨'
-              ? '<span style="color:var(--ok); font-weight:700;">해제됨</span>'
-              : `<button type="button" class="btn btn-primary btn-sm btn-remote-unlock" data-name="${escapeHtml(item.name || '익명')}">잠금 해제</button>`}
+            <div class="row" style="gap:4px;">
+              ${item.status === '해제됨'
+                ? '<span style="color:var(--ok); font-weight:700;">해제됨</span>'
+                : `<button type="button" class="btn btn-primary btn-sm btn-remote-unlock" data-name="${escapeHtml(item.name || '익명')}">해제</button>`}
+              <button type="button" class="btn btn-danger btn-sm btn-del-row" data-type="locks" data-sig="${escapeHtml(rowSig('locks', item))}" data-name="${escapeHtml(item.name || '')}" data-time="${escapeHtml(item.time || '')}">지우기</button>
+            </div>
           </td>
         </tr>
-      `).join('');
+      `).join('') : '<tr><td colspan="5" style="text-align:center; color:var(--muted);">표시할 잠금 기록이 없습니다.</td></tr>';
 
-      tbody.querySelectorAll('.btn-remote-unlock').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const targetName = btn.getAttribute('data-name');
-          const url = document.getElementById('sheet-url-input').value.trim();
-          if (url) {
-            const sep = url.includes('?') ? '&' : '?';
-            await fetch(url + sep + 'action=log&kind=unlock&name=' + encodeURIComponent(targetName)).catch(() => {});
-          }
-          try { localStorage.removeItem(LOCK_UNTIL_STORAGE); } catch (e) {}
-          alert(`${targetName} 님의 잠금을 해제했습니다!`);
-          loadFromSheet();
-        });
-      });
-    }
+      // 2. Praises
+      let localPraises = [];
+      try { localPraises = JSON.parse(localStorage.getItem(PRAISE_LOGS_STORAGE) || '[]').map(x => ({ ...x, _local: true })); } catch (e) {}
+      const praises = [...lastRemoteData.praises, ...localPraises].filter(r =>
+        !isOwnerHidden(r.name, r._local) && !hasProfanity(r.message) && !hasProfanity(r.name) && !hidden.has(rowSig('praises', r))
+      );
+      document.getElementById('praise-total').textContent = String(praises.length);
+      const praiseTbody = document.getElementById('praise-tbody');
+      praiseTbody.innerHTML = praises.length ? praises.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(r.name || '익명')}</strong></td>
+          <td>${escapeHtml(r.message || '-')}</td>
+          <td>${escapeHtml(r.time || '-')}</td>
+          <td><button type="button" class="btn btn-danger btn-sm btn-del-row" data-type="praises" data-sig="${escapeHtml(rowSig('praises', r))}" data-name="${escapeHtml(r.name || '')}" data-time="${escapeHtml(r.time || '')}">지우기</button></td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center; color:var(--muted);">접수된 칭찬이 없습니다.</td></tr>';
 
-    function renderVisitors(remoteList = []) {
-      let localList = [];
-      try { localList = JSON.parse(localStorage.getItem(VISITOR_LOGS_STORAGE) || '[]'); } catch (e) {}
-      const combined = [
-        ...remoteList.map(x => ({ ...x, src: '구글 시트' })),
-        ...localList.map(x => ({ ...x, src: '이 기기' }))
-      ];
-      document.getElementById('visitor-total').textContent = String(combined.length);
-      const tbody = document.getElementById('visitor-tbody');
-      if (combined.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">아직 기록된 방문자가 없습니다.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = combined.map((v, i) => `
+      // 3. Reports
+      let localReports = [];
+      try { localReports = JSON.parse(localStorage.getItem(REPORT_LOGS_STORAGE) || '[]').map(x => ({ ...x, _local: true })); } catch (e) {}
+      const reports = [...lastRemoteData.reports, ...localReports].filter(r =>
+        !isOwnerHidden(r.name, r._local) && !hasProfanity(r.message) && !hasProfanity(r.name) && !hidden.has(rowSig('reports', r))
+      );
+      document.getElementById('report-total').textContent = String(reports.length);
+      const reportTbody = document.getElementById('report-tbody');
+      reportTbody.innerHTML = reports.length ? reports.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(r.name || '익명')}</strong></td>
+          <td>${escapeHtml(r.message || '-')}</td>
+          <td>${escapeHtml(r.time || '-')}</td>
+          <td><button type="button" class="btn btn-danger btn-sm btn-del-row" data-type="reports" data-sig="${escapeHtml(rowSig('reports', r))}" data-name="${escapeHtml(r.name || '')}" data-time="${escapeHtml(r.time || '')}">지우기</button></td>
+        </tr>
+      `).join('') : '<tr><td colspan="5" style="text-align:center; color:var(--muted);">접수된 오류 신고가 없습니다.</td></tr>';
+
+      // 4. Visitors
+      let localVisitors = [];
+      try { localVisitors = JSON.parse(localStorage.getItem(VISITOR_LOGS_STORAGE) || '[]').map(x => ({ ...x, _local: true })); } catch (e) {}
+      const visitors = [...lastRemoteData.visitors, ...localVisitors].filter(v =>
+        !isOwnerHidden(v.name, v._local) && !hidden.has(rowSig('visitors', v))
+      );
+      document.getElementById('visitor-total').textContent = String(visitors.length);
+      const visitorTbody = document.getElementById('visitor-tbody');
+      visitorTbody.innerHTML = visitors.length ? visitors.map((v, i) => `
         <tr>
           <td>${i + 1}</td>
           <td><strong>${escapeHtml(v.name || '익명')}</strong></td>
           <td>${escapeHtml(v.time || '-')}</td>
           <td>${escapeHtml(v.device || '-')}</td>
-          <td>${v.src}</td>
+          <td><button type="button" class="btn btn-danger btn-sm btn-del-row" data-type="visitors" data-sig="${escapeHtml(rowSig('visitors', v))}" data-name="${escapeHtml(v.name || '')}" data-time="${escapeHtml(v.time || '')}">지우기</button></td>
         </tr>
-      `).join('');
-    }
+      `).join('') : '<tr><td colspan="5" style="text-align:center; color:var(--muted);">표시할 방문자 기록이 없습니다.</td></tr>';
 
-    function renderPraises(remoteList = []) {
-      let localList = [];
-      try { localList = JSON.parse(localStorage.getItem(PRAISE_LOGS_STORAGE) || '[]'); } catch (e) {}
-      const combined = [
-        ...remoteList.map(x => ({ ...x, src: '구글 시트' })),
-        ...localList.map(x => ({ ...x, src: '이 기기' }))
-      ].filter(r => !hasProfanity(r.message) && !hasProfanity(r.name));
-      document.getElementById('praise-total').textContent = String(combined.length);
-      const tbody = document.getElementById('praise-tbody');
-      if (combined.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">접수된 칭찬이 없습니다.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = combined.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${escapeHtml(r.name || '익명')}</strong></td>
-          <td>${escapeHtml(r.message || '-')}</td>
-          <td>${escapeHtml(r.time || '-')}</td>
-          <td>${escapeHtml(r.device || '-')}</td>
-          <td>${r.src}</td>
-        </tr>
-      `).join('');
-    }
+      // Bind row unlock & delete buttons
+      document.querySelectorAll('.btn-remote-unlock').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const targetName = btn.getAttribute('data-name');
+          postAdminAction({ kind: 'unlock', name: targetName });
+          try { localStorage.removeItem(LOCK_UNTIL_STORAGE); } catch (e) {}
+          alert(`${targetName} 님의 잠금을 해제했습니다!`);
+          setTimeout(loadFromSheet, 1000);
+        });
+      });
 
-    function renderReports(remoteList = []) {
-      let localList = [];
-      try { localList = JSON.parse(localStorage.getItem(REPORT_LOGS_STORAGE) || '[]'); } catch (e) {}
-      const combined = [
-        ...remoteList.map(x => ({ ...x, src: '구글 시트' })),
-        ...localList.map(x => ({ ...x, src: '이 기기' }))
-      ].filter(r => !hasProfanity(r.message) && !hasProfanity(r.name));
-      document.getElementById('report-total').textContent = String(combined.length);
-      const tbody = document.getElementById('report-tbody');
-      if (combined.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">접수된 오류 신고가 없습니다.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = combined.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${escapeHtml(r.name || '익명')}</strong></td>
-          <td>${escapeHtml(r.message || '-')}</td>
-          <td>${escapeHtml(r.time || '-')}</td>
-          <td>${escapeHtml(r.device || '-')}</td>
-          <td>${r.src}</td>
-        </tr>
-      `).join('');
+      document.querySelectorAll('.btn-del-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-type');
+          const sig = btn.getAttribute('data-sig');
+          const name = btn.getAttribute('data-name');
+          const time = btn.getAttribute('data-time');
+          addHiddenSig(sig);
+          postAdminAction({ kind: 'delete_row', sheetType: type, name, time });
+          renderAllTables();
+        });
+      });
     }
 
     async function loadFromSheet() {
       const url = document.getElementById('sheet-url-input').value.trim();
       const status = document.getElementById('sheet-status');
-      if (!url) { renderVisitors([]); renderReports([]); renderPraises([]); renderLocks([]); return; }
+      if (!url) {
+        lastRemoteData = { visitors: [], praises: [], reports: [], locks: [] };
+        renderAllTables();
+        return;
+      }
       status.textContent = '구글 시트에서 데이터를 불러오는 중...';
       try {
         const sep = url.includes('?') ? '&' : '?';
@@ -446,17 +536,30 @@ function doGet(e) {
         if (rRes && rRes.ok) { try { rList = await rRes.json(); } catch (e) {} }
         if (pRes && pRes.ok) { try { pList = await pRes.json(); } catch (e) {} }
         if (lRes && lRes.ok) { try { lList = await lRes.json(); } catch (e) {} }
-        status.textContent = `구글 시트 연결됨 (방문자 ${Array.isArray(vList) ? vList.length : 0}건 · 칭찬 ${Array.isArray(pList) ? pList.length : 0}건 · 오류신고 ${Array.isArray(rList) ? rList.length : 0}건)`;
+        lastRemoteData = {
+          visitors: Array.isArray(vList) ? vList : [],
+          reports: Array.isArray(rList) ? rList : [],
+          praises: Array.isArray(pList) ? pList : [],
+          locks: Array.isArray(lList) ? lList : []
+        };
+        status.textContent = '✅ 구글 시트 연결됨 (내 기록 자동 숨김 적용 중)';
         status.style.color = 'var(--ok)';
-        renderVisitors(Array.isArray(vList) ? vList : []);
-        renderReports(Array.isArray(rList) ? rList : []);
-        renderPraises(Array.isArray(pList) ? pList : []);
-        renderLocks(Array.isArray(lList) ? lList : []);
+        renderAllTables();
       } catch (e) {
         status.textContent = '시트 불러오기에 실패했습니다. Apps Script 배포 권한이 "모든 사용자"인지 확인해 주세요.';
         status.style.color = 'var(--err)';
-        renderVisitors([]); renderReports([]); renderPraises([]); renderLocks([]);
+        renderAllTables();
       }
+    }
+
+    function clearSection(sheetType, localKey) {
+      if (!confirm('이 항목의 기록을 모두 지울까요?')) return;
+      try { localStorage.removeItem(localKey); } catch (e) {}
+      const list = lastRemoteData[sheetType] || [];
+      list.forEach(item => addHiddenSig(rowSig(sheetType, item)));
+      lastRemoteData[sheetType] = [];
+      postAdminAction({ kind: 'clear_sheet', sheetType });
+      renderAllTables();
     }
 
     function openDashboard() {
@@ -465,6 +568,18 @@ function doGet(e) {
       let savedUrl = '';
       try { savedUrl = localStorage.getItem(SHEET_URL_STORAGE) || 'https://script.google.com/macros/s/AKfycbxx0_k1UR-I0CxwFqCb8QRTgTDB5y_i9RzH7pkJGWvV6Wqzu49bpJt57BixAd3oE0Rt/exec'; } catch (e) {}
       document.getElementById('sheet-url-input').value = savedUrl;
+
+      let hideOn = true;
+      let ex = '전시우, 연동테스트';
+      try {
+        const h = localStorage.getItem(HIDE_OWNER_STORAGE);
+        if (h !== null) hideOn = (h === '1');
+        const s = localStorage.getItem(EXCLUDE_NAMES_STORAGE);
+        if (s !== null) ex = s;
+      } catch (e) {}
+      document.getElementById('chk-hide-owner').checked = hideOn;
+      document.getElementById('exclude-names-input').value = ex;
+
       loadFromSheet();
     }
 
@@ -484,11 +599,24 @@ function doGet(e) {
     });
     document.getElementById('btn-refresh-sheet').addEventListener('click', loadFromSheet);
 
+    document.getElementById('btn-save-exclude').addEventListener('click', () => {
+      const hideOn = document.getElementById('chk-hide-owner').checked;
+      const ex = document.getElementById('exclude-names-input').value;
+      try {
+        localStorage.setItem(HIDE_OWNER_STORAGE, hideOn ? '1' : '0');
+        localStorage.setItem(EXCLUDE_NAMES_STORAGE, ex);
+      } catch (e) {}
+      renderAllTables();
+    });
+    document.getElementById('chk-hide-owner').addEventListener('change', () => {
+      document.getElementById('btn-save-exclude').click();
+    });
+
     document.getElementById('btn-test-sheet').addEventListener('click', async () => {
       const url = document.getElementById('sheet-url-input').value.trim();
       const status = document.getElementById('sheet-status');
       if (!url) return;
-      status.textContent = '저장 작동 테스트 중... (2초 후 시트 확인)';
+      status.textContent = '저장 작동 테스트 중...';
       try {
         await fetch(url, {
           method: 'POST',
@@ -504,27 +632,19 @@ function doGet(e) {
         });
         setTimeout(async () => {
           await loadFromSheet();
-          status.textContent = '✅ 테스트 전송 완료! 아래 5번 방문자 목록에 "연동테스트"가 뜨면 정상입니다.';
+          status.textContent = '✅ 테스트 전송 완료! (내 기록 숨기기를 끄면 "연동테스트" 기록도 확인 가능합니다)';
           status.style.color = 'var(--ok)';
-        }, 1800);
+        }, 1500);
       } catch (e) {
         status.textContent = '❌ 테스트 실패: Apps Script 배포 설정을 확인해 주세요.';
         status.style.color = 'var(--err)';
       }
     });
 
-    document.getElementById('btn-clear-local-logs').addEventListener('click', () => {
-      try { localStorage.removeItem(VISITOR_LOGS_STORAGE); } catch (e) {}
-      loadFromSheet();
-    });
-    document.getElementById('btn-clear-local-praises').addEventListener('click', () => {
-      try { localStorage.removeItem(PRAISE_LOGS_STORAGE); } catch (e) {}
-      loadFromSheet();
-    });
-    document.getElementById('btn-clear-local-reports').addEventListener('click', () => {
-      try { localStorage.removeItem(REPORT_LOGS_STORAGE); } catch (e) {}
-      loadFromSheet();
-    });
+    document.getElementById('btn-clear-locks').addEventListener('click', () => clearSection('locks', LOCK_LOG_STORAGE));
+    document.getElementById('btn-clear-praises').addEventListener('click', () => clearSection('praises', PRAISE_LOGS_STORAGE));
+    document.getElementById('btn-clear-reports').addEventListener('click', () => clearSection('reports', REPORT_LOGS_STORAGE));
+    document.getElementById('btn-clear-visitors').addEventListener('click', () => clearSection('visitors', VISITOR_LOGS_STORAGE));
 
     document.getElementById('btn-copy-gas').addEventListener('click', async () => {
       try {

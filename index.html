@@ -844,7 +844,9 @@
       } catch (e) {}
     }
 
+    const OWNER_NAMES = ['전시우'];
     function sendVisitLog(name) {
+      if (OWNER_NAMES.includes(String(name || '').trim())) return;
       const entry = {
         name: name || '익명',
         time: new Date().toLocaleString('ko-KR'),
