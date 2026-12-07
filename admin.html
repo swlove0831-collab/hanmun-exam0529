@@ -488,19 +488,25 @@ function doGet(e) {
       const url = document.getElementById('sheet-url-input').value.trim();
       const status = document.getElementById('sheet-status');
       if (!url) return;
-      status.textContent = '저장 작동 테스트 중...';
+      status.textContent = '저장 작동 테스트 중... (2초 후 시트 확인)';
       try {
-        const sep = url.includes('?') ? '&' : '?';
-        const res = await fetch(url + sep + 'action=log&kind=visit&name=' + encodeURIComponent('연동테스트') + '&time=' + encodeURIComponent(new Date().toLocaleString('ko-KR')) + '&device=테스트');
-        const data = await res.json();
-        if (data && data.ok === true) {
-          status.textContent = '✅ 시트 저장 테스트 성공! 이제 다른 사람 방문 기록도 정상 저장됩니다.';
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            kind: 'visit',
+            name: '연동테스트',
+            time: new Date().toLocaleString('ko-KR'),
+            device: '테스트',
+            iso: new Date().toISOString()
+          })
+        });
+        setTimeout(async () => {
+          await loadFromSheet();
+          status.textContent = '✅ 테스트 전송 완료! 아래 5번 방문자 목록에 "연동테스트"가 뜨면 정상입니다.';
           status.style.color = 'var(--ok)';
-          loadFromSheet();
-        } else {
-          status.textContent = '⚠️ Apps Script가 아직 옛날 코드입니다! 아래 6번 코드를 복사해 Apps Script에 덮어쓰고 "새 버전"으로 배포해 주세요.';
-          status.style.color = 'var(--err)';
-        }
+        }, 1800);
       } catch (e) {
         status.textContent = '❌ 테스트 실패: Apps Script 배포 설정을 확인해 주세요.';
         status.style.color = 'var(--err)';
