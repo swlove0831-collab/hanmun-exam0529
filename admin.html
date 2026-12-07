@@ -275,7 +275,7 @@ function doGet(e) {
 
   <script>
     const PW_STORAGE = 'hanmun_admin_pw_v2';
-    const SHEET_URL_STORAGE = 'hanmun_sheet_webhook_url_v1';
+    const SHEET_URL_STORAGE = 'hanmun_sheet_webhook_url_v2';
     const VISITOR_LOGS_STORAGE = 'hanmun_visitor_logs_v1';
     const REPORT_LOGS_STORAGE = 'hanmun_bug_reports_v1';
     const PRAISE_LOGS_STORAGE = 'hanmun_praise_logs_v1';
@@ -463,7 +463,7 @@ function doGet(e) {
       document.getElementById('login-card').classList.add('hidden');
       document.getElementById('admin-dashboard').classList.remove('hidden');
       let savedUrl = '';
-      try { savedUrl = localStorage.getItem(SHEET_URL_STORAGE) || 'https://script.google.com/macros/s/AKfycbw6PGxMxTtxnRim8-Z9OKRuqIXGiwiZcW9FFvQuBDFUFiGaMiUFgJXC1JlspJ8m3I4YpQ/exec'; } catch (e) {}
+      try { savedUrl = localStorage.getItem(SHEET_URL_STORAGE) || 'https://script.google.com/macros/s/AKfycbxx0_k1UR-I0CxwFqCb8QRTgTDB5y_i9RzH7pkJGWvV6Wqzu49bpJt57BixAd3oE0Rt/exec'; } catch (e) {}
       document.getElementById('sheet-url-input').value = savedUrl;
       loadFromSheet();
     }
