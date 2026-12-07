@@ -739,7 +739,7 @@
         <button type="button" class="ai-close-btn" id="btn-close-praise">닫기 ✕</button>
       </div>
       <div style="padding:18px 20px;">
-        <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">만든 사람에게 전하고 싶은 칭찬이나 응원 한마디를 남겨 주세요!<br><strong style="color:var(--err);">※ 욕설·비속어 입력 시 전송이 차단되며 1시간 동안 이용이 제한됩니다.</strong></p>
+        <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">만든 사람에게 전하고 싶은 칭찬이나 응원 한마디를 남겨 주세요!</p>
         <textarea id="praise-text-input" rows="4" placeholder="칭찬이나 응원 메시지를 적어 주세요..." style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.94rem; font-family:inherit; resize:vertical; margin-bottom:10px;"></textarea>
         <div id="praise-msg" style="font-size:0.86rem; margin-bottom:10px;"></div>
         <button type="button" class="btn btn-primary" id="btn-submit-praise" style="width:100%;">칭찬 보내기</button>
@@ -755,7 +755,7 @@
         <button type="button" class="ai-close-btn" id="btn-close-report">닫기 ✕</button>
       </div>
       <div style="padding:18px 20px;">
-        <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">문제 오타, 정답 오류, 개선할 점을 적어주시면 운영자 페이지에만 전달됩니다.<br><strong style="color:var(--err);">※ 욕설·비속어 입력 시 신고가 차단되며 1시간 동안 이용이 제한됩니다.</strong></p>
+        <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">문제 오타, 정답 오류, 개선할 점을 적어주시면 운영자 페이지에만 전달됩니다.</p>
         <textarea id="report-text-input" rows="4" placeholder="오류 내용을 자세히 적어 주세요 (예: 4단원 문제 정답이 이상해요)..." style="width:100%; padding:10px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.94rem; font-family:inherit; resize:vertical; margin-bottom:10px;"></textarea>
         <div id="report-msg" style="font-size:0.86rem; margin-bottom:10px;"></div>
         <button type="button" class="btn btn-accent" id="btn-submit-report" style="width:100%;">운영자에게 오류 신고 보내기</button>
@@ -768,8 +768,13 @@
     <div class="ai-modal" style="max-width:420px; text-align:center; padding:26px 22px;">
       <div style="font-size:2.4rem; margin-bottom:8px;">⛔</div>
       <h2 style="margin:0 0 8px; color:var(--err);">이용이 일시 제한되었습니다</h2>
-      <p style="margin:0 0 14px; font-size:0.94rem; color:var(--muted);">부적절한 언어(욕설·비속어)가 감지되어 1시간 동안 사이트 이용이 잠겼습니다.</p>
-      <div id="lockout-timer" style="font-size:1.4rem; font-weight:800; color:var(--primary); background:var(--surface); padding:10px 16px; border-radius:10px;">남은 시간: 60:00</div>
+      <p style="margin:0 0 14px; font-size:0.94rem; color:var(--muted);">부적절한 언어가 감지되어 1시간 동안 사이트 이용이 잠겼습니다.</p>
+      <div id="lockout-timer" style="font-size:1.4rem; font-weight:800; color:var(--primary); background:var(--surface); padding:10px 16px; border-radius:10px; margin-bottom:12px;">남은 시간: 60:00</div>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-check-remote-unlock" style="margin-bottom:10px;">🔄 운영자 잠금 해제 확인</button>
+      <div style="display:flex; gap:6px; margin-top:4px;">
+        <input type="password" id="lockout-code-input" placeholder="운영자 해제 코드" style="flex:1; min-width:120px; padding:7px 10px;">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-lockout-code">해제</button>
+      </div>
     </div>
   </div>
 
@@ -3587,11 +3592,63 @@
       }
     }
 
-    function lockUserOneHour() {
+    const LOCK_LOG_STORAGE = 'hanmun_lock_logs_v1';
+
+    function lockUserOneHour(reasonText = '') {
       const until = Date.now() + 60 * 60 * 1000;
       try { localStorage.setItem(LOCK_UNTIL_STORAGE, String(until)); } catch (e) {}
-      checkProfanityLock();
+      let visitorName = '익명';
+      try { visitorName = localStorage.getItem(VISITOR_NAME_STORAGE) || '익명'; } catch (e) {}
+      const entry = {
+        kind: 'lock',
+        name: visitorName,
+        message: '1시간 잠금',
+        time: new Date().toLocaleString('ko-KR'),
+        iso: new Date().toISOString(),
+        device: /Mobile|Android|iPhone|iPad/i.test(navigator.userAgent) ? '모바일' : 'PC'
+      };
+      try {
+        const prev = JSON.parse(localStorage.getItem(LOCK_LOG_STORAGE) || '[]');
+        prev.unshift(entry);
+        localStorage.setItem(LOCK_LOG_STORAGE, JSON.stringify(prev.slice(0, 100)));
+      } catch (e) {}
+      sendToGoogleSheet(entry);
+      if (checkProfanityLock()) checkRemoteUnlock();
     }
+
+    async function checkRemoteUnlock() {
+      const webhook = getSheetWebhookUrl();
+      if (!webhook) return false;
+      let visitorName = '익명';
+      try { visitorName = localStorage.getItem(VISITOR_NAME_STORAGE) || '익명'; } catch (e) {}
+      try {
+        const sep = webhook.includes('?') ? '&' : '?';
+        const res = await fetch(webhook + sep + 'type=is_unlocked&name=' + encodeURIComponent(visitorName));
+        const data = await res.json();
+        if (data && data.unlocked) {
+          try { localStorage.removeItem(LOCK_UNTIL_STORAGE); } catch (e) {}
+          checkProfanityLock();
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+
+    document.getElementById('btn-check-remote-unlock').addEventListener('click', async () => {
+      const ok = await checkRemoteUnlock();
+      if (!ok) alert('아직 운영자가 잠금을 해제하지 않았습니다.');
+    });
+
+    document.getElementById('btn-lockout-code').addEventListener('click', () => {
+      const code = document.getElementById('lockout-code-input').value.trim();
+      if (code === '0529') {
+        try { localStorage.removeItem(LOCK_UNTIL_STORAGE); } catch (e) {}
+        document.getElementById('lockout-code-input').value = '';
+        checkProfanityLock();
+      } else {
+        alert('해제 코드가 올바르지 않습니다.');
+      }
+    });
 
     document.getElementById('btn-open-report').addEventListener('click', () => {
       if (checkProfanityLock()) return;
