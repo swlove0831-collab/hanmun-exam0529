@@ -1602,6 +1602,19 @@
         + (extra.length ? ` | ${extra.join(' · ')}` : '');
     }
 
+
+    function renderAllOptionsBreakdown(q, circleNums) {
+      if (!q || !Array.isArray(q.options) || q.options.length === 0) return '';
+      const rows = q.options.map((opt, i) => {
+        const badge = opt.isAns
+          ? '<span style="color:var(--ok); font-weight:800;">[정답]</span>'
+          : '<span style="color:var(--muted); font-weight:700;">[오답]</span>';
+        const reason = opt.reason ? opt.reason.replace(/^정답!\s*/, '') : '';
+        return `<div style="margin-top:5px; font-size:0.88rem; line-height:1.45;"><strong>${circleNums[i] || (i + 1)}</strong> ${badge} ${opt.text}${reason ? ' → ' + reason : ''}</div>`;
+      }).join('');
+      return `<div style="background:#fff; border-left:3px solid var(--primary); padding:8px 12px; margin-top:8px; border-radius:0 6px 6px 0;"><strong>전체 보기 풀이:</strong>${rows}</div>`;
+    }
+
     function shuffle(arr) {
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
@@ -2483,6 +2496,7 @@
               <div class="feedback-title">${isCorrect ? '정답입니다! (Enter로 다음 문제)' : '틀렸습니다! 확인해 보세요. (Enter로 다음 문제)'}</div>
               ${!isCorrect ? `<div class="why-wrong"><strong>내가 입력한 답:</strong> ${quizState.userTextAnswer || '(빈 칸)'}</div>` : ''}
               <div class="why-right"><strong>정답(${displayAns}) 해설:</strong> ${q.exp}</div>
+              ${renderAllOptionsBreakdown(q, circleNums)}
               <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
                 <button type="button" class="btn btn-outline btn-sm" id="btn-ask-ai-q">✨ 이 문제 AI에게 물어보기</button>
                 <button type="button" class="btn btn-primary" id="btn-next-q">${quizState.isUnlimited || quizState.idx + 1 < total ? '다음 문제 →' : '결과 보기'}</button>
@@ -2497,6 +2511,7 @@
               <div class="feedback-title">${isCorrect ? '정답입니다! (Enter로 다음 문제)' : '틀렸습니다! 왜 틀렸는지 확인해 보세요. (Enter로 다음 문제)'}</div>
               ${!isCorrect ? `<div class="why-wrong"><strong>내가 고른 답(${chosen.text})이 틀린 이유:</strong> ${chosen.reason}</div>` : ''}
               <div class="why-right"><strong>정답(${correctOpt.text}) 해설:</strong> ${q.exp}</div>
+              ${renderAllOptionsBreakdown(q, circleNums)}
               <div style="margin-top:12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
                 <button type="button" class="btn btn-outline btn-sm" id="btn-ask-ai-q">✨ 이 문제 AI에게 물어보기</button>
                 <button type="button" class="btn btn-primary" id="btn-next-q">${quizState.isUnlimited || quizState.idx + 1 < total ? '다음 문제 →' : '결과 보기'}</button>
@@ -3477,6 +3492,7 @@
               <div class="feedback-title">${isOk ? `정답 (+${q.pts}점)` : `오답 (0점 / 배점 ${q.pts}점)`}</div>
               ${!isOk ? `<div class="why-wrong"><strong>내 선택(${chosen ? chosen.text : '미선택'}):</strong> ${chosen ? chosen.reason : '답안을 선택하지 않았습니다.'}</div>` : ''}
               <div class="why-right"><strong>정답(${correctOpt.text}) 해설:</strong> ${q.exp}</div>
+              ${renderAllOptionsBreakdown(q, circleNums)}
             </div>
           `;
         }
