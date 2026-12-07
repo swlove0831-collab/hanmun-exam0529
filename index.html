@@ -1126,7 +1126,7 @@
       { c: '校', r: '교', m: '학교', u: '10' },
       { c: '班', r: '반', m: '나누다(반)', u: '10' },
       { c: '情', r: '정', m: '뜻(감정)', u: '10' },
-      { c: '緖', r: '서', m: '실마리', u: '10' },
+      { c: '緒', r: '서', m: '실마리', u: '10' },
       { c: '象', r: '상', m: '모양(코끼리)', u: '10' },
       { c: '徵', r: '징', m: '징조(부르다)', u: '10' },
       { c: '倒', r: '도', m: '넘어지다(거꾸로)', u: '10' },
@@ -1580,11 +1580,13 @@
 
 
     function explainHanjaChars(str) {
-      const chars = Array.from(String(str || '')).filter(ch => /[\u4e00-\u9fff]/.test(ch));
+      const alias = { '緖': '緒' };
+      const chars = Array.from(String(str || '')).filter(ch => /[\u4e00-\u9fff\uf900-\ufaff]/.test(ch));
       if (!chars.length) return '';
       const parts = [];
       chars.forEach(ch => {
-        const found = HANJA_DB.find(h => h.c === ch);
+        const key = alias[ch] || ch;
+        const found = HANJA_DB.find(h => h.c === key || h.c === ch);
         if (found) parts.push(`${ch}(${found.m} ${found.r})`);
       });
       return parts.length ? `글자 풀이: ${parts.join(' · ')}` : '';
@@ -1922,13 +1924,13 @@
           ...wrongTypes.map(wt => ({
             text: wt,
             isAns: false,
-            reason: `${item.w}(${item.m})는 '${wt}'가 아니라 '${item.type}'입니다. (${item.desc})`
+            reason: `${item.w}(${item.r}: ${item.m})는 '${wt}'가 아니라 '${item.type}'입니다. (${item.desc}${explainHanjaChars(item.w) ? ' | ' + explainHanjaChars(item.w) : ''})`
           }))
         ]),
         directPrompt: '다음 단어(구절)의 짜임(구조)을 직접 입력하시오.',
         directAnswers: [item.type, shortType, ...shortType.split('/')],
         directHint: '주술, 수식, 병렬, 술목, 술보 중 하나를 입력하세요.',
-        exp: `${item.w}(${item.m}) → ${item.type}: ${item.desc}`
+        exp: `${item.w}(${item.r}: ${item.m}) → ${item.type}: ${item.desc}${explainHanjaChars(item.w) ? ' | ' + explainHanjaChars(item.w) : ''}`
       };
     }
 
